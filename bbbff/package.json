@@ -1,0 +1,19 @@
+{
+  "name": "bbbff-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static website for the Belize Body Building & Fitness Federation (BBBFF). Zero runtime dependencies.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "art": "node scripts/art.mjs",
+    "build": "node scripts/art.mjs && node build.mjs && node scripts/og.mjs && node build.mjs",
+    "build:production": "node scripts/art.mjs && node build.mjs --production && node scripts/og.mjs && node build.mjs --production",
+    "preview": "node scripts/preview.mjs",
+    "package": "node scripts/package.mjs",
+    "serve": "node scripts/serve.mjs dist 8080",
+    "test:template": "node scripts/test-template.mjs",
+    "test": "node scripts/test-template.mjs && node scripts/check.mjs",
+    "release": "npm run build && npm run preview && npm run package && npm test && node scripts/handoff.mjs"
+  }
+}

@@ -1,0 +1,653 @@
+#!/usr/bin/env node
+// BBBFF static site generator. Zero dependencies: Node 18+ only.
+// Reads content/*.json, writes a complete static site to dist/ (or --out <dir>).
+//
+//   node build.mjs                       preview build (noindex) into dist/
+//   node build.mjs --production          public build (indexable; requires SITE_URL or settings.baseUrl)
+//   node build.mjs --drafts              include draft articles (never use for a release)
+//   node build.mjs --extra-articles f    merge extra federation article records (used by the template test)
+//   SITE_URL=https://example.org node build.mjs   absolute URLs for canonical, Open Graph and sitemap
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(name);
+const opt = (name, def) => (args.includes(name) ? args[args.indexOf(name) + 1] : def);
+
+const OUT = path.resolve(ROOT, opt('--out', 'dist'));
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'content', f), 'utf8'));
+
+const settings = read('settings.json');
+const sources = Object.fromEntries(read('sources.json').map((s) => [s.id, s]));
+const events = read('events.json');
+const federation = read('federation.json');
+const articles = read('articles.json');
+const news = read('news.json');
+const videos = read('videos.json').filter((v) => v.status !== 'draft');
+const media = read('media.json');
+const pages = read('pages.json');
+
+if (flag('--production')) settings.preview = false;
+const BASE = (process.env.SITE_URL || settings.baseUrl || '').replace(/\/$/, '');
+if (!settings.preview && !BASE) {
+  console.error('Production builds need SITE_URL (or settings.baseUrl) for canonical and share URLs.');
+  process.exit(1);
+}
+
+let fedArticles = articles.federation.slice();
+const extra = opt('--extra-articles');
+if (extra) fedArticles = fedArticles.concat(JSON.parse(fs.readFileSync(path.resolve(extra), 'utf8')));
+fedArticles = fedArticles.filter((a) => flag('--drafts') || a.status !== 'draft');
+
+const heroes = Object.fromEntries(media.heroes.map((h) => [h.id, h]));
+const albums = media.albums;
+const eventById = Object.fromEntries(events.map((e) => [e.id, e]));
+const sortedEvents = events.slice().sort((a, b) => b.date.localeCompare(a.date));
+const mrBelize = sortedEvents.filter((e) => e.series === 'Mr. Belize');
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = sortedEvents.filter((e) => e.status === 'announced' || e.status === 'changed' || e.status === 'cancelled').filter((e) => e.date >= today).reverse();
+const latest = mrBelize.find((e) => e.status === 'completed');
+
+// ---------- helpers ----------
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function fmtDate(iso, opts = {}) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!m) return String(y);
+  if (!d || opts.monthOnly) return `${MONTHS[m - 1]} ${y}`;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+const eventDate = (e) => e.dateDisplay || fmtDate(e.date);
+const abs = (p) => (BASE ? BASE + p : p);
+const ext = (url, text, cls = '') => `<a class="${cls}" href="${esc(url)}" rel="noopener" target="_blank">${text}<span class="ext" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>`;
+const mailto = (subject, body = '') => `mailto:${settings.email}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`;
+const ATHLETE_BODY = 'Hello BBBFF,\n\nI’m interested in competing at a future BBBFF event. Could you send me the current divisions, eligibility requirements and entry process?\n\nName:\nTown or district:\nDivision I’m considering:\nPhone (optional):\n\nThank you.';
+const statusLabel = { completed: 'Completed', announced: 'Announced', changed: 'Changed', cancelled: 'Cancelled' };
+const resultsLabel = { reported: 'Press-reported results', confirmed: 'Board-confirmed results', selected: 'Selected results' };
+
+function sourceLine(id, prefix = '') {
+  const s = sources[id];
+  if (!s) return '';
+  const meta = `${esc(s.publisher)}${s.date ? ' · ' + esc(s.date.length > 4 ? fmtDate(s.date) : s.date) : ''}`;
+  if (!s.url) return `<li>${prefix}${esc(s.title)} <span class="muted">(${meta}; link to be supplied)</span></li>`;
+  return `<li>${prefix}${ext(s.url, esc(s.title))} <span class="muted">${meta}</span></li>`;
+}
+const sourcesBlock = (ids, heading = 'Sources') =>
+  ids && ids.length ? `<section class="sources" aria-labelledby="src-h"><h2 id="src-h" class="h-small">${heading}</h2><ul>${ids.map((i) => sourceLine(i)).join('')}</ul></section>` : '';
+const flagsBlock = (items) =>
+  settings.preview && items && items.length
+    ? `<aside class="editor-note" aria-label="Editorial checks"><p class="editor-note-title">Editorial checks · preview only</p><ul>${items.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></aside>`
+    : '';
+
+function picture(hero, { eager = false, home = false, cls = '', sizes = '100vw' } = {}) {
+  if (!hero) return '';
+  const dW = 1920, dH = home ? 1080 : 960, mW = 1080, mH = home ? 1920 : 1350;
+  let desktop, mobile, sources = '';
+  if (hero.status === 'approved') {
+    desktop = hero.desktop; mobile = hero.mobile;
+    for (const fmt of ['avif', 'webp']) {
+      if (hero[fmt]) {
+        sources += `<source type="image/${fmt}" media="(max-width: 700px)" srcset="${esc(hero[fmt].mobile)}">`;
+        sources += `<source type="image/${fmt}" srcset="${esc(hero[fmt].desktop)}">`;
+      }
+    }
+  } else {
+    desktop = `/assets/art/${hero.id}-d.svg`; mobile = `/assets/art/${hero.id}-m.svg`;
+  }
+  const style = `--focal:${hero.focal || '50% 50%'};--focal-m:${hero.focalMobile || hero.focal || '50% 50%'}`;
+  return `<picture class="${cls}">${sources}<source media="(max-width: 700px)" srcset="${esc(mobile)}" width="${mW}" height="${mH}"><img src="${esc(desktop)}" width="${dW}" height="${dH}" alt="${esc(hero.alt)}" style="${style}" sizes="${sizes}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+}
+const provChip = (hero) =>
+  hero && hero.status !== 'approved' ? `<span class="prov-chip" title="${esc('Photo to request: ' + hero.request)}">Preview artwork · photo pending</span>` : hero && hero.credit ? `<span class="photo-credit">Photo: ${esc(hero.credit)}</span>` : '';
+
+function shareBar(route, title) {
+  const url = abs(route);
+  const fb = BASE ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` : 'https://www.facebook.com/sharer/sharer.php';
+  const wa = BASE ? `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}` : 'https://wa.me/';
+  return `<div class="share" data-share data-title="${esc(title)}" data-url="${esc(BASE ? url : '')}">
+<span class="share-label">Share</span>
+<button type="button" class="share-btn" data-share-native hidden>Share…</button>
+<a class="share-btn" data-share-fb href="${esc(fb)}" rel="noopener" target="_blank">Facebook</a>
+<a class="share-btn" data-share-wa href="${esc(wa)}" rel="noopener" target="_blank">WhatsApp</a>
+<button type="button" class="share-btn" data-share-copy>Copy link</button>
+<span class="share-status" role="status" aria-live="polite"></span></div>`;
+}
+
+const crumbs = (items) =>
+  `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map(([label, href], i) => (i === items.length - 1 ? `<li><span aria-current="page">${esc(label)}</span></li>` : `<li><a href="${href}">${esc(label)}</a></li>`)).join('')}</ol></nav>`;
+
+function pageHero({ hero, title, kicker = '', intro = '', crumbsHtml = '', meta = '' }) {
+  return `<section class="page-hero">
+${picture(hero, { eager: true })}
+<div class="page-hero-shade" aria-hidden="true"></div>
+<div class="wrap page-hero-text">${crumbsHtml}${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${esc(title)}</h1>${intro ? `<p class="lede">${intro}</p>` : ''}${meta}</div>
+${provChip(hero)}
+</section>`;
+}
+
+const related = (eventId) => ({
+  news: news.filter((n) => n.event === eventId || (n.relatedEvents || []).includes(eventId)),
+  albums: albums.filter((a) => a.event === eventId),
+  videos: videos.filter((v) => v.event === eventId)
+});
+
+// ---------- cards ----------
+const thumb = (heroOrId, alt = '') => {
+  const h = typeof heroOrId === 'string' ? heroes[heroOrId] : heroOrId;
+  return h ? `<img src="${h.status === 'approved' ? esc(h.thumb || h.desktop) : `/assets/art/${h.id}-d.svg`}" alt="${esc(alt)}" loading="lazy" decoding="async" width="640" height="360">` : '';
+};
+const newsCard = (n) => `<article class="card">
+<a class="card-media" href="/news/${n.slug}/" tabindex="-1" aria-hidden="true">${thumb(n.hero)}</a>
+<div class="card-body"><p class="label">${esc(n.category)}</p><h3><a href="/news/${n.slug}/">${esc(n.title)}</a></h3><p>${esc(n.summary)}</p><p class="meta"><time datetime="${n.publishedOn}">${fmtDate(n.publishedOn)}</time></p></div></article>`;
+const videoCard = (v) => `<article class="card">
+<a class="card-media video-thumb" href="/videos/${v.slug}/" tabindex="-1" aria-hidden="true">${thumb(v.poster)}<span class="play-badge"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+<div class="card-body"><p class="label">${esc(v.label)}</p><h3><a href="/videos/${v.slug}/">${esc(v.title)}</a></h3><p class="meta">${esc(v.publisher)} · <time datetime="${v.date}">${fmtDate(v.date)}</time></p></div></article>`;
+const albumCard = (a) => `<article class="card">
+<a class="card-media" href="/gallery/${a.slug}/" tabindex="-1" aria-hidden="true">${thumb(a.hero)}</a>
+<div class="card-body"><p class="label">${esc(a.year)} · ${a.photos.length} ${a.photos.length === 1 ? 'photo' : 'photos'}</p><h3><a href="/gallery/${a.slug}/">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></div></article>`;
+const eventCard = (e) => `<article class="card event-card">
+<a class="card-media" href="/competitions/${e.slug}/" tabindex="-1" aria-hidden="true">${thumb(e.hero)}</a>
+<div class="card-body"><p class="label"><span class="status status-${e.status}">${statusLabel[e.status]}</span> <time datetime="${e.date}">${eventDate(e)}</time></p>
+<h3><a href="/competitions/${e.slug}/">${esc(e.name)}</a></h3>
+<p class="meta">${esc(e.venue)}, ${esc(e.city)}</p>
+${e.champion ? `<p><strong>${esc(e.championTitle)}:</strong> ${esc(e.champion)}</p>` : ''}
+<p><a class="text-link" href="/competitions/${e.slug}/#results">Results</a></p></div></article>`;
+const relatedBlock = (eventId, { exclude = '' } = {}) => {
+  const r = related(eventId);
+  const cards = [...r.news.filter((n) => '/news/' + n.slug + '/' !== exclude).map(newsCard), ...r.albums.map(albumCard), ...r.videos.filter((v) => '/videos/' + v.slug + '/' !== exclude).map(videoCard)];
+  return cards.length ? `<section class="section" aria-labelledby="rel-h"><div class="wrap"><h2 id="rel-h">Stories, photos and video</h2><div class="grid cards-3">${cards.join('')}</div></div></section>` : '';
+};
+
+function resultsTables(e) {
+  const hasPoints = (d) => d.results.some((r) => r.points);
+  return e.divisions
+    .map((d) => `<div class="division"><table class="results-table"><caption>${esc(d.name)}</caption>
+<thead><tr><th scope="col">Place</th><th scope="col">Athlete</th>${hasPoints(d) ? '<th scope="col" class="num">Points</th>' : ''}</tr></thead>
+<tbody>${d.results.map((r) => `<tr${r.place === '1' ? ' class="first"' : ''}><td>${esc(r.place)}</td><td>${esc(r.athlete)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}${settings.preview && r.flag ? `<span class="flag">Check: ${esc(r.flag)}</span>` : ''}</td>${hasPoints(d) ? `<td class="num">${esc(r.points || '–')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`)
+    .join('');
+}
+
+// ---------- layout ----------
+const NAV = [
+  { label: 'Federation', href: '/federation/' },
+  { label: 'Competitions', id: 'comp', children: [{ label: 'Events', href: '/competitions/' }, { label: 'Results', href: '/results/' }] },
+  { label: 'Athlete Guide', href: '/athlete-guide/' },
+  { label: 'Articles', href: '/articles/' },
+  { label: 'Media', id: 'media', children: [{ label: 'News', href: '/news/' }, { label: 'Photo Gallery', href: '/gallery/' }, { label: 'Videos', href: '/videos/' }] },
+  { label: 'Contact', href: '/contact/', cta: true }
+];
+const inSection = (route, href) => href !== '/' && route.startsWith(href);
+function header(route) {
+  const item = (n) => {
+    if (!n.children) {
+      const cur = route === n.href ? ' aria-current="page"' : inSection(route, n.href) ? ' data-section="true"' : '';
+      return `<li><a class="nav-link${n.cta ? ' nav-cta' : ''}" href="${n.href}"${cur}>${n.label}</a></li>`;
+    }
+    const active = n.children.some((c) => inSection(route, c.href));
+    return `<li class="has-sub"><button type="button" class="nav-link sub-toggle" aria-expanded="false" aria-controls="sub-${n.id}"${active ? ' data-section="true"' : ''}>${n.label}<svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+<ul class="sub" id="sub-${n.id}">${n.children.map((c) => `<li><a href="${c.href}"${route === c.href ? ' aria-current="page"' : inSection(route, c.href) ? ' data-section="true"' : ''}>${c.label}</a></li>`).join('')}</ul></li>`;
+  };
+  return `<a class="skip-link" href="#main">Skip to main content</a>
+${settings.preview ? '<div class="preview-bar" role="note">Board review preview · not yet public · placeholder artwork marked “photo pending”</div>' : ''}
+<header class="site-header"><div class="wrap header-bar">
+<a class="brand" href="/" aria-label="${esc(settings.siteName)} home"><picture><source srcset="${settings.logo.badgeWebp}" type="image/webp"><img src="${settings.logo.badge}" width="48" height="48" alt=""></picture><span class="brand-text"><span class="brand-abbr">${settings.shortName}</span><span class="brand-name">Belize Body Building &amp; Fitness Federation</span></span></a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span></button>
+<nav id="site-nav" class="site-nav" aria-label="Main"><ul class="nav-list">${NAV.map(item).join('')}</ul></nav>
+</div></header>`;
+}
+const ALL_PAGES = [['Home', '/'], ['Federation', '/federation/'], ['Competitions', '/competitions/'], ['Results', '/results/'], ['Athlete Guide', '/athlete-guide/'], ['Articles', '/articles/'], ['News', '/news/'], ['Photo Gallery', '/gallery/'], ['Videos', '/videos/'], ['Contact', '/contact/']];
+function socialLinks(cls = 'social') {
+  const s = settings.social;
+  const items = ['facebook', 'messenger', 'instagram', 'youtube'].filter((k) => s[k] && s[k].url);
+  return items.length ? `<ul class="${cls}">${items.map((k) => `<li>${ext(s[k].url, s[k].label, 'social-link')}</li>`).join('')}</ul>` : '';
+}
+function footer() {
+  return `<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><img src="${settings.logo.mark}" width="44" height="46" alt="" loading="lazy"><p class="footer-name">${esc(settings.siteName)}</p><p>${esc(federation.purpose)}</p></div>
+<nav aria-label="Footer"><h2 class="h-small">Explore</h2><ul class="footer-links">${ALL_PAGES.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
+<div><h2 class="h-small">Contact</h2><p><a class="email-link" href="mailto:${settings.email}">${settings.email}</a></p><p>${esc(settings.location)}</p>${socialLinks('social footer-social')}</div>
+</div><div class="wrap footer-base"><p>© ${new Date().getFullYear()} ${esc(settings.siteName)} (${settings.shortName}). Press reports are summarised with links to their original publishers.</p>${settings.preview ? '<p>Preview build for board review.</p>' : ''}</div></footer>`;
+}
+
+const routes = [];
+function page({ route, title, description, body, hero, ogKicker = '', type = 'website', bodyClass = '' }) {
+  const fullTitle = route === '/' ? `${settings.siteName} (${settings.shortName})` : `${title} · ${settings.shortName}`;
+  const ogSlug = route === '/' ? 'home' : route.replace(/^\/|\/$/g, '').replace(/\//g, '--').replace(/\.html$/, '');
+  const ogPath = fs.existsSync(path.join(ROOT, 'assets/og', ogSlug + '.jpg')) ? `/assets/og/${ogSlug}.jpg` : '/assets/og/home.jpg';
+  routes.push({ route, title, ogSlug, kicker: ogKicker, hero: hero ? hero.id : 'home-1' });
+  const html = `<!DOCTYPE html>
+<html lang="en-BZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(description)}">
+${settings.preview ? '<meta name="robots" content="noindex, nofollow">' : ''}
+${BASE ? `<link rel="canonical" href="${esc(abs(route))}">` : ''}
+<meta property="og:site_name" content="${esc(settings.siteName)}">
+<meta property="og:type" content="${type}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${esc(abs(ogPath))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+${BASE ? `<meta property="og:url" content="${esc(abs(route))}">` : ''}
+<meta property="og:locale" content="en_BZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a3a">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/brand/favicon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="${bodyClass}">
+${header(route)}
+<main id="main" tabindex="-1">
+${body}
+</main>
+${footer()}
+</body>
+</html>
+`;
+  const file = route.endsWith('.html') ? path.join(OUT, route) : path.join(OUT, route, 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+
+// ---------- pages ----------
+function home() {
+  const slides = pages.home.slides;
+  const slideHtml = slides
+    .map((s, i) => {
+      const h = heroes[s.hero];
+      return `<div class="slide${i === 0 ? ' is-active' : ''}" id="slide-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(s.title)}"${i === 0 ? '' : ' aria-hidden="true"'}>
+${picture(h, { eager: i === 0, home: true })}
+<div class="slide-shade" aria-hidden="true"></div>
+<div class="wrap slide-text"><p class="kicker"><span class="slide-num">0${i + 1}</span> ${esc(s.kicker)}</p><h2 class="slide-title">${esc(s.title)}</h2><p class="slide-lede">${esc(s.text)}</p><a class="btn btn-gold" href="${s.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(s.cta)}</a></div>
+${provChip(h)}</div>`;
+    })
+    .join('');
+  const top = latest.divisions.filter((d) => !/^Overall/.test(d.name)).slice(0, 6);
+  const spotlight = news.find((n) => n.category === 'Athlete spotlight');
+  const album = albums[0];
+  const video = videos.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+  const body = `<section class="home-hero" aria-labelledby="home-h1">
+<h1 id="home-h1" class="home-h1"><span class="visually-hidden">${esc(settings.siteName)}: </span>${esc(pages.home.h1)}</h1>
+<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Featured stories">
+<div class="slides" aria-live="off">${slideHtml}</div>
+<div class="carousel-controls wrap">
+<button type="button" class="cc-btn" data-prev aria-label="Previous story"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+<div class="cc-dots">${slides.map((s, i) => `<button type="button" class="cc-dot" data-go="${i}" aria-label="Show story ${i + 1}: ${esc(s.title)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>
+<button type="button" class="cc-btn" data-next aria-label="Next story"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+<button type="button" class="cc-btn cc-pause" data-pause aria-label="Pause rotation" hidden><svg class="i-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+</div></div>
+<div class="quick-strip"><div class="wrap quick-grid">
+<a class="quick-link" href="/competitions/${latest.slug}/#results"><span class="quick-k">Latest results</span><span class="quick-v">${esc(latest.name)} · ${esc(latest.champion)}</span></a>
+<a class="quick-link" href="/athlete-guide/"><span class="quick-k">How to compete</span><span class="quick-v">First-time competitor guide</span></a>
+</div></div>
+</section>
+
+<section class="section" aria-labelledby="latest-h"><div class="wrap feature-result">
+<div class="feature-head"><p class="kicker">Latest championship</p><h2 id="latest-h">${esc(latest.name)}</h2>
+<p class="meta-row"><time datetime="${latest.date}">${eventDate(latest)}</time><span>${esc(latest.venue)}, ${esc(latest.city)}</span></p>
+<div class="champion"><span class="champion-k">${esc(latest.championTitle)}</span><span class="champion-v">${esc(latest.champion)}</span></div>
+<p>${esc(latest.summary)}</p>
+<p class="actions"><a class="btn btn-navy" href="/competitions/${latest.slug}/#results">Full 2026 results</a><a class="btn btn-ghost" href="/results/">All results</a></p></div>
+<ul class="division-winners" aria-label="Division winners">${top.map((d) => `<li><span class="dw-name">${esc(d.name)}</span><span class="dw-athlete">${esc(d.results[0].athlete)}</span></li>`).join('')}</ul>
+</div></section>
+
+${upcoming.length ? `<section class="section alt" aria-labelledby="next-h"><div class="wrap"><h2 id="next-h">Next event</h2><div class="grid cards-3">${upcoming.slice(0, 1).map(eventCard).join('')}</div></div></section>` : ''}
+
+<section class="section band" aria-labelledby="guide-h"><div class="wrap guide-band">
+<div><p class="kicker">Athlete Guide</p><h2 id="guide-h">Thinking about your first show?</h2><p>Find an event, check which divisions it offers and ask the federation to confirm eligibility and entry. It starts with one email.</p></div>
+<p class="actions"><a class="btn btn-gold" href="/athlete-guide/">Read the Athlete Guide</a><a class="btn btn-light" href="${esc(mailto('Athlete enquiry', ATHLETE_BODY))}">Email the federation</a></p>
+</div></section>
+
+${spotlight ? `<section class="section" aria-labelledby="spot-h"><div class="wrap spotlight">
+<a class="spotlight-media" href="/news/${spotlight.slug}/" tabindex="-1" aria-hidden="true">${thumb(spotlight.hero)}</a>
+<div><p class="kicker">Athlete spotlight</p><h2 id="spot-h"><a href="/news/${spotlight.slug}/">${esc(spotlight.title)}</a></h2><p>${esc(spotlight.summary)}</p><p><a class="text-link" href="/news/${spotlight.slug}/">Read the spotlight</a></p></div>
+</div></section>` : ''}
+
+<section class="section alt" aria-labelledby="media-h"><div class="wrap"><div class="section-head"><h2 id="media-h">Photos and video</h2><p><a class="text-link" href="/gallery/">Photo Gallery</a> <a class="text-link" href="/videos/">Videos</a></p></div>
+<div class="grid cards-2">${album ? albumCard(album) : ''}${video ? videoCard(video) : ''}</div></div></section>
+
+<section class="section" aria-labelledby="intro-h"><div class="wrap narrow intro-block">
+<h2 id="intro-h">Belizean bodybuilding, in one place</h2>
+<p>${esc(pages.home.intro)}</p>
+<p><a class="btn btn-ghost" href="/federation/">About the federation</a></p></div></section>`;
+  page({ route: '/', title: pages.home.title, description: pages.home.description, body, hero: heroes['home-1'], ogKicker: 'Official federation website', bodyClass: 'is-home' });
+}
+
+function federationPage() {
+  const p = pages.federation;
+  const people = federation.people
+    .map((m) => `<li class="person"><span class="avatar" aria-hidden="true">${esc(m.name.split(' ').map((w) => w[0]).join('').slice(0, 2))}</span><div><p class="person-name">${esc(m.name)}</p><p class="person-role">${esc(m.role)}</p><p class="muted small">${esc(m.note)}</p>${settings.preview && m.flag ? `<p class="flag">Check: ${esc(m.flag)}</p>` : ''}</div></li>`)
+    .join('');
+  const tl = federation.timeline
+    .map((t) => {
+      const s = sources[t.source];
+      const src = s ? (s.url ? ext(s.url, esc(s.publisher), 'src-link') : `<span class="muted">${esc(s.publisher)}</span>`) : '';
+      return `<li class="tl-item"><p class="tl-year">${esc(t.year)}</p><div class="tl-body"><h3>${t.link ? `<a href="${t.link}">${esc(t.title)}</a>` : esc(t.title)}</h3><p>${esc(t.text)}</p>${src ? `<p class="tl-src">Source: ${src}</p>` : ''}${settings.preview && t.flag ? `<p class="flag">Check: ${esc(t.flag)}</p>` : ''}</div></li>`;
+    })
+    .join('');
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap two-col">
+<div><h2>Our purpose</h2><p class="big">${esc(federation.purpose)}</p><p class="muted small">${esc(federation.purposeSource)}</p></div>
+<aside class="panel"><h2 class="h-small">Federation publications</h2><p>Announcements, archive material and, once supplied, the federation’s approved governing documents.</p><p><a class="btn btn-navy" href="/articles/">Go to Articles</a></p></aside>
+</div></section>
+<section class="section alt" aria-labelledby="people-h"><div class="wrap"><h2 id="people-h">People</h2><p class="muted">${esc(federation.peopleNote)}</p><ul class="people">${people}</ul></div></section>
+<section class="section" aria-labelledby="tl-h"><div class="wrap"><h2 id="tl-h">Milestones</h2><p class="muted">Dated items from published sources. The 45th Mr. Belize in 2026 does not by itself establish the federation’s founding date.</p><ol class="timeline">${tl}</ol></div></section>`;
+  page({ route: '/federation/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+}
+
+function competitionsPage() {
+  const p = pages.competitions;
+  const past = sortedEvents.filter((e) => e.status === 'completed');
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section" aria-labelledby="up-h"><div class="wrap"><h2 id="up-h">Upcoming events</h2>
+${upcoming.length ? `<div class="grid cards-3">${upcoming.map(eventCard).join('')}</div>` : `<div class="empty-state"><p><strong>No upcoming event has been announced yet.</strong> Dates for the next championship will appear here first, in ${esc(settings.timezoneLabel)}.</p><p>The latest edition is <a href="/competitions/${latest.slug}/">${esc(latest.name)}</a>. Athletes can <a href="${esc(mailto('Athlete enquiry', ATHLETE_BODY))}">email the federation</a> about future shows or read the <a href="/athlete-guide/">Athlete Guide</a>.</p></div>`}
+</div></section>
+<section class="section alt" aria-labelledby="past-h"><div class="wrap"><h2 id="past-h">Past editions</h2><div class="grid cards-3">${past.map(eventCard).join('')}</div>
+<p class="muted small">Earlier championships are listed on the <a href="/results/#earlier">Results</a> page while their records are gathered.</p></div></section>`;
+  page({ route: '/competitions/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+}
+
+function eventPage(e) {
+  const route = `/competitions/${e.slug}/`;
+  const facts = [
+    ['Date', `<time datetime="${e.date}">${eventDate(e)}</time>${e.time ? ` · ${esc(e.time)} ${esc(settings.timezoneLabel)}` : ''}`],
+    ['Venue', esc(e.venue)],
+    ['City', esc(e.city)],
+    ['Status', `<span class="status status-${e.status}">${statusLabel[e.status]}</span>`],
+    e.edition ? ['Edition', esc(e.edition)] : null,
+    e.champion ? [esc(e.championTitle), `<strong>${esc(e.champion)}</strong>`] : null
+  ].filter(Boolean);
+  const upcomingInfo = e.status !== 'completed'
+    ? `<section class="section" aria-labelledby="info-h"><div class="wrap"><h2 id="info-h">Spectators and competitors</h2><dl class="facts">${[
+        ['Spectator admission', e.spectatorInfo || 'To be announced'],
+        ['Divisions', (e.divisionList || []).join(', ') || 'To be announced'],
+        ['Athlete check-in', e.checkIn || 'To be announced'],
+        ['How to enter', e.entryRoute || `Email <a href="${esc(mailto('Entry: ' + e.name, ATHLETE_BODY))}">${settings.email}</a>`],
+        ['Entry deadline', e.deadline || 'To be announced']
+      ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>`
+    : '';
+  const body = `${pageHero({ hero: heroes[e.hero], title: e.name, kicker: `<a href="/competitions/">Competitions</a> · ${esc(eventDate(e))}`, intro: esc(e.summary), crumbsHtml: crumbs([['Home', '/'], ['Competitions', '/competitions/'], [e.name, route]]) })}
+<section class="section tight"><div class="wrap"><dl class="facts facts-row">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+${e.spectatorInfo && e.status === 'completed' ? `<p class="muted small">${esc(e.spectatorInfo)}</p>` : ''}
+${shareBar(route, e.name)}</div></section>
+${upcomingInfo}
+${e.divisions && e.divisions.length ? `<section class="section results-section" id="results" aria-labelledby="results-h" tabindex="-1"><div class="wrap">
+<div class="section-head"><h2 id="results-h">Results</h2><p class="badge badge-${e.resultsStatus}">${resultsLabel[e.resultsStatus]}</p></div>
+${e.champion ? `<div class="champion big-champ"><span class="champion-k">${esc(e.championTitle)}</span><span class="champion-v">${esc(e.champion)}</span></div>` : ''}
+<p class="muted">${esc(e.resultsNote)}${e.sources.length ? ` Source: ${ext(sources[e.sources[0]].url, esc(sources[e.sources[0]].publisher))}.` : ''}</p>
+${e.scoreSheet ? `<p><a class="btn btn-ghost" href="${esc(e.scoreSheet.file)}">Official score sheet (${esc(e.scoreSheet.type)}, ${esc(e.scoreSheet.size)})</a></p>` : ''}
+<div class="results-grid">${resultsTables(e)}</div></div></section>` : ''}
+<section class="section alt"><div class="wrap narrow prose"><h2>About this edition</h2>${e.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+${sourcesBlock(e.sources)}${flagsBlock(e.flags)}
+<p class="edition-nav">${(() => {
+    const list = sortedEvents.filter((x) => x.series === e.series);
+    const i = list.indexOf(e);
+    const newer = list[i - 1], older = list[i + 1];
+    return `${older ? `<a class="text-link" href="/competitions/${older.slug}/">← ${esc(older.name)}</a>` : ''}${newer ? `<a class="text-link" href="/competitions/${newer.slug}/">${esc(newer.name)} →</a>` : ''}<a class="text-link" href="/results/">All results</a>`;
+  })()}</p></div></section>
+${relatedBlock(e.id)}`;
+  page({ route, title: e.name, description: `${e.name}: ${e.summary}`, body, hero: heroes[e.hero], ogKicker: `${eventDate(e)} · ${e.venue}`, type: 'article' });
+}
+
+function resultsPage() {
+  const p = pages.results;
+  const done = sortedEvents.filter((e) => e.status === 'completed' && e.divisions && e.divisions.length);
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap">
+<nav class="year-chips" aria-label="Jump to a year"><ul>${done.map((e) => `<li><a href="#y-${e.slug}">${e.date.slice(0, 4)}${e.series !== 'Mr. Belize' ? ' · Intl' : ''}</a></li>`).join('')}<li><a href="#earlier">Earlier</a></li></ul></nav>
+<div class="table-wrap"><table class="archive-table"><caption class="visually-hidden">Championship archive</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Edition</th><th scope="col">Champion</th><th scope="col">Venue</th><th scope="col">Results</th></tr></thead>
+<tbody>${done.map((e) => `<tr><td><time datetime="${e.date}">${eventDate(e)}</time></td><th scope="row"><a href="/competitions/${e.slug}/">${esc(e.name)}</a></th><td>${esc(e.champion)}</td><td>${esc(e.venue)}</td><td><a class="text-link" href="/competitions/${e.slug}/#results" aria-label="${esc(e.name)} results">View<span class="visually-hidden"> results</span></a></td></tr>`).join('')}</tbody></table></div>
+</div></section>
+${done.map((e, i) => `<section class="section ${i % 2 ? '' : 'alt'}" id="y-${e.slug}" aria-labelledby="h-${e.slug}"><div class="wrap">
+<div class="section-head"><h2 id="h-${e.slug}"><a href="/competitions/${e.slug}/">${esc(e.name)}</a></h2><p class="badge badge-${e.resultsStatus}">${resultsLabel[e.resultsStatus]}</p></div>
+<p class="meta-row"><time datetime="${e.date}">${eventDate(e)}</time><span>${esc(e.venue)}, ${esc(e.city)}</span></p>
+<ul class="division-winners">${e.divisions.map((d) => `<li><span class="dw-name">${esc(d.name)}</span><span class="dw-athlete">${esc(d.results[0].athlete)}</span></li>`).join('')}</ul>
+<p><a class="btn btn-navy" href="/competitions/${e.slug}/#results">Full placings</a></p></div></section>`).join('')}
+<section class="section" id="earlier" aria-labelledby="earlier-h"><div class="wrap"><h2 id="earlier-h">Earlier editions on record</h2>
+<div class="table-wrap"><table class="archive-table"><thead><tr><th scope="col">Date</th><th scope="col">Venue</th><th scope="col">Champion</th><th scope="col">Source</th></tr></thead>
+<tbody>${federation.earlierEditions.map((x) => `<tr><td><time datetime="${x.date}">${fmtDate(x.date)}</time></td><td>${esc(x.venue)}</td><td>${esc(x.champion || 'To be sourced')}<span class="note">${esc(x.note)}</span></td><td>${ext(sources[x.source].url, esc(sources[x.source].publisher))}</td></tr>`).join('')}</tbody></table></div>
+<p class="muted small">${esc(federation.earlierEditionsNote)} Hold results sheets or programmes? <a href="${esc(mailto('Archive submission'))}">Send them to the federation</a>.</p></div></section>`;
+  page({ route: '/results/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+}
+
+function athleteGuide() {
+  const p = pages['athlete-guide'];
+  const divisions = latest.divisions.filter((d) => !/^Overall/.test(d.name)).map((d) => d.name);
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap two-col">
+<div><h2>Four steps to your first show</h2><ol class="steps">
+<li><h3>Choose an event</h3><p>Check <a href="/competitions/">Competitions</a> for announced shows. If no date is listed yet, you can still ask about the next championship.</p></li>
+<li><h3>Check the divisions for that edition</h3><p>Divisions are set for each event and can change from year to year. Each event page lists them once they are announced.</p></li>
+<li><h3>Ask the federation to confirm eligibility and entry</h3><p>The federation confirms which division suits you, what you need to enter and the deadline. Email <a href="mailto:${settings.email}">${settings.email}</a>.</p></li>
+<li><h3>Follow the event’s check-in instructions</h3><p>Check-in times, venue and any requirements are published on the event page and sent by the federation.</p></li>
+</ol></div>
+<aside class="panel panel-gold" aria-labelledby="ask-h"><h2 id="ask-h" class="h-small">Start with one email</h2><p>We’ve written the first message for you. Edit it before sending.</p>
+<blockquote class="prefill">${esc(ATHLETE_BODY.split('\n\n')[1])}</blockquote>
+<p><a class="btn btn-navy btn-block" href="${esc(mailto('Athlete enquiry: competing at a BBBFF event', ATHLETE_BODY))}">Email the federation</a></p>
+${settings.social.messenger.url ? `<p class="small">Prefer Messenger? ${ext(settings.social.messenger.url, 'Message the federation')}</p>` : ''}</aside>
+</div></section>
+<section class="section alt" aria-labelledby="faq-h"><div class="wrap narrow"><h2 id="faq-h">Questions first-time competitors ask</h2>
+<div class="faq">
+<details><summary>Which event should I aim for?</summary><p>The national championship, Mr. Belize, is the federation’s main show. Recent editions were held at the Bliss in Belize City. See <a href="/competitions/">Competitions</a> for the next announced date.</p></details>
+<details><summary>Which divisions are offered?</summary><p>That depends on the edition. At <a href="/competitions/${latest.slug}/#results">${esc(latest.name)}</a> the divisions were: ${divisions.map(esc).join('; ')}. Ask the federation for the current list.</p></details>
+<details><summary>Who decides if I’m eligible?</summary><p>The federation confirms eligibility and entry for each event using its own requirements. Email <a href="mailto:${settings.email}">${settings.email}</a> before you commit to a show.</p></details>
+<details><summary>Do I need to be a member?</summary><p>Membership guidance will be published here once the federation approves it. Until then, ask in your first email.</p></details>
+<details><summary>How is judging done?</summary><p>Published results list placings and, for recent editions, points by division. Federation-approved judging guidance will be added to this page.</p></details>
+</div>
+<p class="muted small">This guide will grow as the federation supplies approved membership, judging and participation guidance.</p></div></section>`;
+  page({ route: '/athlete-guide/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+}
+
+function articlesPage() {
+  const p = pages.articles;
+  const fed = fedArticles.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section" aria-labelledby="fed-h"><div class="wrap"><h2 id="fed-h">Federation articles</h2>
+${fed.length ? `<div class="grid cards-3">${fed.map((a) => `<article class="card"><a class="card-media" href="/articles/${a.slug}/" tabindex="-1" aria-hidden="true">${thumb(a.hero)}</a><div class="card-body"><p class="label">${esc(a.issuer || settings.shortName)}${a.date ? ' · ' + fmtDate(a.date) : ''}</p><h3><a href="/articles/${a.slug}/">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></div></article>`).join('')}</div>`
+    : `<div class="empty-state"><p>Federation articles will appear here as they become available.</p><p><a class="btn btn-ghost" href="/contact/">Contact the federation</a></p></div>`}
+</div></section>
+<section class="section alt" aria-labelledby="arch-h"><div class="wrap"><h2 id="arch-h">From the archive</h2><p class="muted">Summaries of published material about Belizean bodybuilding, with links to the original publishers.</p>
+<div class="grid cards-2">${articles.archive.map((a) => {
+    const s = sources[a.source];
+    return `<article class="card reading-card" id="${a.id}"><div class="card-body"><p class="label">${esc(a.label)}</p><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><p class="attribution">${esc(s.publisher)} · <time datetime="${s.date}">${fmtDate(s.date)}</time></p><p>${ext(s.url, esc(a.linkText), 'btn btn-ghost')}</p></div></article>`;
+  }).join('')}</div></div></section>`;
+  page({ route: '/articles/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+
+  for (const a of fed) {
+    const route = `/articles/${a.slug}/`;
+    const hero = heroes[a.hero] || heroes['page-articles'];
+    const b = `${pageHero({ hero, title: a.title, kicker: `<a href="/articles/">Articles</a>`, intro: esc(a.summary), crumbsHtml: crumbs([['Home', '/'], ['Articles', '/articles/'], [a.title, route]]) })}
+<section class="section"><div class="wrap narrow prose">
+<p class="meta-row">${a.issuer ? `<span>${esc(a.issuer)}</span>` : ''}${a.author ? `<span>By ${esc(a.author)}</span>` : ''}${a.date ? `<time datetime="${a.date}">${fmtDate(a.date)}</time>` : ''}${a.version ? `<span>${esc(a.version)}</span>` : ''}</p>
+${(a.body || []).map((t) => (t.startsWith('## ') ? `<h2>${esc(t.slice(3))}</h2>` : `<p>${esc(t)}</p>`)).join('')}
+${a.download ? `<p><a class="btn btn-navy" href="${esc(a.download.file)}" download>Download ${esc(a.download.label || a.title)} (${esc(a.download.type)}, ${esc(a.download.size)}${a.download.version ? ', ' + esc(a.download.version) : ''})</a></p>` : ''}
+${a.event && eventById[a.event] ? `<p>Related edition: <a href="/competitions/${a.event}/">${esc(eventById[a.event].name)}</a></p>` : ''}
+${shareBar(route, a.title)}
+<p><a class="text-link" href="/articles/">← Back to Articles</a></p></div></section>`;
+    page({ route, title: a.title, description: a.summary, body: b, hero, type: 'article' });
+  }
+}
+
+function newsPages() {
+  const p = pages.news;
+  const list = news.slice().sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap"><ul class="news-list">${list.map((n) => `<li>${newsCard(n)}</li>`).join('')}</ul></div></section>`;
+  page({ route: '/news/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+
+  for (const n of list) {
+    const route = `/news/${n.slug}/`;
+    const ev = eventById[n.event];
+    const vids = videos.filter((v) => v.event === n.event || (n.relatedEvents || []).includes(v.event));
+    const b = `${pageHero({ hero: heroes[n.hero], title: n.title, kicker: `<a href="/news/">News</a> · ${esc(n.category)}`, intro: esc(n.summary), crumbsHtml: crumbs([['Home', '/'], ['News', '/news/'], [n.title, route]]) })}
+<article class="section"><div class="wrap narrow prose">
+<p class="meta-row"><span>Published <time datetime="${n.publishedOn}">${fmtDate(n.publishedOn)}</time></span>${n.eventDate ? `<span>Event date <time datetime="${n.eventDate}">${fmtDate(n.eventDate)}</time></span>` : ''}</p>
+${n.body.map((t) => `<p>${esc(t)}</p>`).join('')}
+<p class="attribution">${esc(n.attribution)}</p>
+${ev ? `<div class="panel related-edition"><p class="label">Related edition</p><p><a href="/competitions/${ev.slug}/">${esc(ev.name)}</a> · <a href="/competitions/${ev.slug}/#results">results</a></p>${(n.relatedEvents || []).map((id) => `<p><a href="/competitions/${id}/">${esc(eventById[id].name)}</a></p>`).join('')}${vids.map((v) => `<p>Video: <a href="/videos/${v.slug}/">${esc(v.title)}</a></p>`).join('')}</div>` : ''}
+${sourcesBlock(n.sources)}
+${shareBar(route, n.title)}
+<p><a class="text-link" href="/news/">← All news</a></p></div></article>`;
+    page({ route, title: n.title, description: n.summary, body: b, hero: heroes[n.hero], ogKicker: n.category, type: 'article' });
+  }
+}
+
+function galleryPages() {
+  const p = pages.gallery;
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap"><h2>Albums</h2><div class="grid cards-3">${albums.map(albumCard).join('')}</div>
+<div class="empty-state contributor"><p><strong>Help build the archive.</strong> If you have photographs, prints or programmes from past championships, send them with the year, division and photographer if known.</p><p><a class="btn btn-ghost" href="${esc(mailto('Archive submission: photographs'))}">Contribute photographs</a></p></div></div></section>`;
+  page({ route: '/gallery/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+
+  for (const a of albums) {
+    const route = `/gallery/${a.slug}/`;
+    const ev = eventById[a.event];
+    const grid = a.photos
+      .map((ph, i) => {
+        const src = ph.status === 'approved' ? ph.display : `/assets/art/${ph.id}.svg`;
+        const th = ph.status === 'approved' ? ph.thumb : src;
+        return `<li><a class="thumb" id="${ph.id}" href="${esc(src)}" data-index="${i}" data-caption="${esc(ph.caption)}" data-credit="${esc(ph.credit)}" data-alt="${esc(ph.alt || ph.caption)}"><img src="${esc(th)}" alt="${esc(ph.alt || ph.caption)}" loading="lazy" decoding="async" width="400" height="400">${ph.status !== 'approved' ? '<span class="thumb-chip">Preview</span>' : ''}</a></li>`;
+      })
+      .join('');
+    const b = `${pageHero({ hero: heroes[a.hero], title: a.title, kicker: `<a href="/gallery/">Photo Gallery</a> · ${esc(a.year)}`, intro: '', crumbsHtml: crumbs([['Home', '/'], ['Photo Gallery', '/gallery/'], [a.title, route]]) })}
+<section class="section"><div class="wrap">
+<div class="narrow-left"><p class="big">${esc(a.intro)}</p>${ev ? `<p>Edition: <a href="/competitions/${ev.slug}/">${esc(ev.name)}</a> · <a href="/competitions/${ev.slug}/#results">results</a></p>` : ''}</div>
+<ul class="thumb-grid${a.photos.length === 1 ? ' single' : ''}" data-gallery aria-label="${esc(a.title)} photographs">${grid}</ul>
+<p class="muted small">Select a photograph to see it in full with its caption and credit. Each photo has its own link for sharing.</p>
+${shareBar(route, a.title)}
+</div></section>
+<div class="viewer" data-viewer role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<div class="viewer-stage"><img class="viewer-img" alt=""><div class="viewer-cap"><p class="viewer-caption"></p><p class="viewer-credit"></p><p class="viewer-count" aria-live="polite"></p></div></div>
+<button type="button" class="viewer-btn viewer-close" data-close aria-label="Close viewer"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button type="button" class="viewer-btn viewer-prev" data-vprev aria-label="Previous photo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button type="button" class="viewer-btn viewer-next" data-vnext aria-label="Next photo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</div>`;
+    page({ route, title: `${a.title} · Photos`, description: a.summary, body: b, hero: heroes[a.hero], ogKicker: 'Photo album' });
+  }
+}
+
+function videoPages() {
+  const p = pages.videos;
+  const list = videos.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap"><div class="grid cards-2">${list.map(videoCard).join('')}</div>
+<p class="muted small">Broadcast reports are media coverage from their publishers, not federation statements.</p></div></section>`;
+  page({ route: '/videos/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+
+  for (const v of list) {
+    const route = `/videos/${v.slug}/`;
+    const ev = eventById[v.event];
+    const poster = heroes[v.poster];
+    const player = v.youtubeId
+      ? `<div class="player" data-player data-yt="${esc(v.youtubeId)}" data-title="${esc(v.title)}">${picture(poster, { eager: true, cls: 'player-poster' })}<button type="button" class="player-play" data-play aria-label="Play video: ${esc(v.title)} (loads YouTube)"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Play</span></button><p class="player-note">Plays from YouTube after you press play.</p></div>`
+      : `<div class="player"><a class="player-link" href="${esc(v.watchUrl)}" rel="noopener" target="_blank">${picture(poster, { eager: true, cls: 'player-poster' })}<span class="player-play"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch at publisher</span></span><span class="visually-hidden"> (opens ${esc(v.publisher)} in a new tab)</span></a></div>`;
+    const b = `<section class="watch"><div class="wrap">${crumbs([['Home', '/'], ['Videos', '/videos/'], [v.title, route]])}
+<div class="watch-grid"><div>${player}${provChip(poster)}</div>
+<div class="watch-info"><p class="label">${esc(v.label)}</p><h1>${esc(v.title)}</h1>
+<p class="meta-row"><span>${esc(v.publisher)}</span><time datetime="${v.date}">${fmtDate(v.date)}</time>${v.duration ? `<span>${esc(v.duration)}</span>` : ''}</p>
+<p>${esc(v.summary)}</p>
+<p>${ext(v.watchUrl, esc(v.watchLabel), 'btn btn-navy')}</p>
+${v.captions ? `<p class="small">Captions: ${esc(v.captions)}</p>` : ''}
+${ev ? `<div class="panel related-edition"><p class="label">Related edition</p><p><a href="/competitions/${ev.slug}/">${esc(ev.name)}</a> · <a href="/competitions/${ev.slug}/#results">results</a></p></div>` : ''}
+<p class="muted small">Coverage by ${esc(v.publisher)}. Rights remain with the publisher.</p>
+${flagsBlock(v.flag ? [v.flag] : [])}
+${shareBar(route, v.title)}
+<p><a class="text-link" href="/videos/">← All videos</a></p></div></div></div></section>
+${ev ? relatedBlock(ev.id, { exclude: route }) : ''}`;
+    page({ route, title: v.title, description: v.summary, body: b, hero: poster, ogKicker: v.label, type: 'video.other' });
+  }
+}
+
+function contactPage() {
+  const p = pages.contact;
+  const topics = [
+    ['Competing', 'Athlete enquiry: competing at a BBBFF event', 'Divisions, eligibility and entry.', ATHLETE_BODY],
+    ['Media', 'Media enquiry', 'Interviews, results confirmation and accreditation.', ''],
+    ['Partnerships', 'Partnership enquiry', 'Sponsorship and community partnerships.', ''],
+    ['Historical material', 'Archive submission', 'Photographs, programmes and results from past shows.', '']
+  ];
+  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
+<section class="section"><div class="wrap two-col">
+<div><h2>Email the federation</h2><p class="contact-email"><a class="email-link big-email" href="mailto:${settings.email}">${settings.email}</a></p><p>${esc(settings.location)}</p>
+<p class="muted small">This site doesn’t send forms. Each link below opens your email app with the subject filled in.</p>
+<ul class="topic-list">${topics.map(([t, subj, d, bodyText]) => `<li><a class="topic" href="${esc(mailto(subj, bodyText))}"><span class="topic-t">${t}</span><span class="topic-d">${d}</span></a></li>`).join('')}</ul></div>
+<aside class="panel"><h2 class="h-small">Follow the federation</h2>${socialLinks('social stacked') || '<p>Social profiles will be listed here once confirmed.</p>'}
+<p class="small muted">${esc(settings.facebookPageName)} on Facebook.</p>
+<h2 class="h-small">Share this site</h2><p class="small">Every edition, article, story, album and video has its own link. Use the Share buttons on those pages to send them on Facebook, Messenger or WhatsApp.</p></aside>
+</div></section>`;
+  page({ route: '/contact/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
+}
+
+function notFound() {
+  const hero = heroes['page-404'];
+  const body = `${pageHero({ hero, title: 'Page not found', kicker: 'Error 404', intro: 'This page may have moved. Try one of these instead.' })}
+<section class="section"><div class="wrap"><ul class="link-tiles">${ALL_PAGES.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div></section>`;
+  page({ route: '/404.html', title: 'Page not found', description: 'Page not found.', body, hero });
+}
+
+// ---------- extra files ----------
+function copyDir(src, dst) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const f of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, f.name), d = path.join(dst, f.name);
+    if (f.isDirectory()) copyDir(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+function extras() {
+  const robots = settings.preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${BASE ? `Sitemap: ${BASE}/sitemap.xml\n` : ''}`;
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), robots);
+  if (BASE) {
+    const urls = routes.filter((r) => !r.route.endsWith('.html')).map((r) => `  <url><loc>${esc(abs(r.route))}</loc></url>`).join('\n');
+    fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  }
+  const csp = "default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-HASH'; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+  const inline = "document.documentElement.classList.add('js')";
+  const hash = sha256(inline);
+  fs.writeFileSync(path.join(OUT, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: ${csp.replace('sha256-HASH', 'sha256-' + hash)}
+${settings.preview ? '  X-Robots-Tag: noindex, nofollow\n' : ''}
+/assets/*
+  Cache-Control: public, max-age=604800
+`);
+}
+import crypto from 'node:crypto';
+function sha256(s) { return crypto.createHash('sha256').update(s).digest('base64'); }
+
+// ---------- run ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+home();
+federationPage();
+competitionsPage();
+events.forEach(eventPage);
+resultsPage();
+athleteGuide();
+articlesPage();
+newsPages();
+galleryPages();
+videoPages();
+contactPage();
+notFound();
+extras();
+fs.mkdirSync(path.join(ROOT, '.cache'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, '.cache/routes.json'), JSON.stringify(routes, null, 1));
+console.log(`build: ${routes.length} pages → ${path.relative(ROOT, OUT) || '.'} (${settings.preview ? 'preview, noindex' : 'production'}${BASE ? ', ' + BASE : ', relative URLs'})`);

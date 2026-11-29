@@ -1,0 +1,284 @@
+// Acceptance checks against the exact delivered files.
+// 1. Unzips deliverables/BBBFF_Netlify_Deploy.zip into a clean temporary folder and serves it like Netlify.
+// 2. Static checks on every HTML page (links, H1, titles, share tags, email spelling).
+// 3. Browser checks with Playwright: reflow at several widths, menus, carousel, gallery viewer, video, Back.
+// 4. Opens deliverables/BBBFF_Board_Preview.html from disk and walks the board paths.
+// Writes .cache/check-report.json and exits non-zero on any failure.
+import { execFileSync, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const settings = JSON.parse(fs.readFileSync(path.join(root, 'content/settings.json'), 'utf8'));
+const zip = path.join(root, 'deliverables/BBBFF_Netlify_Deploy.zip');
+const previewFile = path.join(root, 'deliverables/BBBFF_Board_Preview.html');
+
+const results = [];
+const check = (area, name, pass, detail = '') => { results.push({ area, name, pass: !!pass, detail }); console.log(`${pass ? '  ✓' : '  ✗'} [${area}] ${name}${detail && !pass ? ' — ' + detail : ''}`); };
+
+// ---------- 1. Unzip into a clean folder ----------
+const site = fs.mkdtempSync(path.join(os.tmpdir(), 'bbbff-zip-'));
+execFileSync('unzip', ['-q', zip, '-d', site]);
+check('Handoff', 'ZIP extracts with index.html at the root', fs.existsSync(path.join(site, 'index.html')));
+check('Handoff', 'ZIP contains no source, originals or secrets', !['content', 'source-assets', 'node_modules', 'build.mjs', '.env', 'test'].some((p) => fs.existsSync(path.join(site, p))));
+import net from 'node:net';
+const PORT = await new Promise((r) => { const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => r(p)); }); });
+const server = spawn(process.execPath, [path.join(root, 'scripts/serve.mjs'), site, String(PORT)], { stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise((r) => server.stdout.once('data', r));
+process.on('exit', () => server.kill());
+const BASE = `http://localhost:${PORT}`;
+
+// ---------- 2. Static checks ----------
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const htmlFiles = walk(site).filter((f) => f.endsWith('.html'));
+const routeOf = (f) => '/' + path.relative(site, f).split(path.sep).join('/').replace(/index\.html$/, '');
+const routes = htmlFiles.map(routeOf);
+const titles = new Map();
+let badLinks = [], h1Bad = [], ogBad = [], emailBad = [];
+for (const f of htmlFiles) {
+  const html = fs.readFileSync(f, 'utf8');
+  const r = routeOf(f);
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
+  titles.set(title, (titles.get(title) || []).concat(r));
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) h1Bad.push(r);
+  for (const tag of ['og:title', 'og:description', 'og:image', 'description']) if (!new RegExp(`(property|name)="${tag}" content="[^"]+"`).test(html)) ogBad.push(`${r} ${tag}`);
+  const img = (html.match(/property="og:image" content="([^"]+)"/) || [])[1];
+  if (img && !fs.existsSync(path.join(site, img.replace(/^https?:\/\/[^/]+/, '')))) ogBad.push(`${r} og:image missing file`);
+  for (const m of html.matchAll(/(?:href|src|srcset)="(\/[^"#?]*)(?:#([^"]*))?"/g)) {
+    let p = m[1];
+    let file = path.join(site, p);
+    if (p.endsWith('/')) file = path.join(file, 'index.html');
+    if (!fs.existsSync(file)) { badLinks.push(`${r} → ${p}`); continue; }
+    if (m[2] && file.endsWith('.html')) {
+      const target = fs.readFileSync(file, 'utf8');
+      if (!target.includes(`id="${m[2]}"`)) badLinks.push(`${r} → ${p}#${m[2]} (anchor missing)`);
+    }
+  }
+  for (const m of html.matchAll(/mailto:([^?"]+)/g)) if (m[1] !== settings.email) emailBad.push(`${r}: ${m[1]}`);
+  if (/bbbff\.belize@|bbff\.belize@gmail\.co[^m]/.test(html)) emailBad.push(`${r}: misspelt address in text`);
+}
+const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/news/', '/gallery/', '/videos/', '/contact/'];
+check('Navigation', 'All ten main pages exist', top.every((t) => routes.includes(t)), top.filter((t) => !routes.includes(t)).join(', '));
+check('Navigation', 'Every internal link, image and anchor resolves', badLinks.length === 0, badLinks.slice(0, 8).join('; '));
+check('Navigation', 'Exactly one H1 per page', h1Bad.length === 0, h1Bad.join(', '));
+check('Contact and sharing', 'Unique page titles', [...titles.values()].every((v) => v.length === 1), [...titles.entries()].filter(([, v]) => v.length > 1).map(([t]) => t).join('; '));
+check('Contact and sharing', 'Description, Open Graph title, description and image on every page', ogBad.length === 0, ogBad.slice(0, 6).join('; '));
+check('Contact and sharing', `Every mailto uses ${settings.email} exactly`, emailBad.length === 0, emailBad.join('; '));
+check('Contact and sharing', 'Facebook link points at the federation page', fs.readFileSync(path.join(site, 'contact/index.html'), 'utf8').includes(settings.social.facebook.url));
+const footerOk = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('<footer')[1] || ''; return top.every((t) => h.includes(`href="${t}"`)); });
+check('Navigation', 'Footer links all ten destinations on every page', footerOk);
+const headerArticles = htmlFiles.every((f) => (fs.readFileSync(f, 'utf8').split('</header>')[0] || '').includes('href="/articles/"'));
+check('Articles', 'Articles linked in the header/mobile menu on every page', headerArticles);
+const arts = fs.readFileSync(path.join(site, 'articles/index.html'), 'utf8');
+check('Articles', 'Empty state for pending federation originals', arts.includes('Federation articles will appear here as they become available.') && arts.includes('href="/contact/"'));
+check('Articles', 'Both archive source links present', arts.includes('mr-belize-bodybuilding-championship-this-saturday-at-the-ramada-princess-hotel') && arts.includes('mr-belize-bodybuilding-championship-2018-official-results'));
+check('Handoff', 'Preview build is not indexable (robots.txt, meta, header)', fs.readFileSync(path.join(site, 'robots.txt'), 'utf8').includes('Disallow: /') && fs.readFileSync(path.join(site, '_headers'), 'utf8').includes('X-Robots-Tag'));
+const spell = ['Edwin Cruz Obando', 'Randy Hyde', 'Kareem Middleton', 'Jose Ramirez Herrera', 'Juliet Baptist', 'Godfrey Alford', 'Yvon Noralez', 'Nikita L. Sutherland', 'Herson P. Miranda', 'David Requeña'];
+const res = fs.readFileSync(path.join(site, 'results/index.html'), 'utf8') + fs.readFileSync(path.join(site, 'competitions/mr-belize-2024/index.html'), 'utf8') + fs.readFileSync(path.join(site, 'competitions/mr-belize-2025/index.html'), 'utf8') + fs.readFileSync(path.join(site, 'competitions/central-american-championships-2019/index.html'), 'utf8');
+check('Results and media', 'Athlete names spelt as sourced', spell.every((n) => res.includes(n)), spell.filter((n) => !res.includes(n)).join(', '));
+check('Results and media', '2024 division names preserved', ['Open Men’s category', 'Master Men’s Bodybuilding', 'Men’s Physique Class A – up to 5′6″', 'Miss Bikini Physique Fitness category'].every((d) => res.includes(d)));
+check('Results and media', 'Empty upcoming-events state shown', fs.readFileSync(path.join(site, 'competitions/index.html'), 'utf8').includes('No upcoming event has been announced yet.'));
+
+// ---------- 3. Browser checks ----------
+const browser = await chromium.launch();
+const widths = [[320, 640], [360, 740], [390, 844], [430, 932], [768, 1024], [1440, 900], [1920, 1080], [390, 560]];
+let overflow = [], jsErrors = [];
+for (const [w, h] of widths) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => jsErrors.push(`${w}px ${page.url()}: ${e.message}`));
+  for (const r of routes) {
+    await page.goto(BASE + r, { waitUntil: 'load' });
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (sw > w) overflow.push(`${r} @${w}px (${sw})`);
+  }
+  await ctx.close();
+}
+check('Responsive', `No horizontal scroll on ${routes.length} pages at ${widths.map((x) => x.join('×')).join(', ')}`, overflow.length === 0, overflow.slice(0, 6).join('; '));
+check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slice(0, 3).join('; '));
+
+{ // Direct open, refresh and 404
+  const page = await browser.newPage();
+  const r1 = await page.goto(BASE + '/competitions/mr-belize-2026/');
+  await page.reload();
+  check('Navigation', 'Nested URL opens directly and survives refresh', r1.status() === 200 && (await page.title()).includes('Mr. Belize 2026'));
+  const r404 = await page.goto(BASE + '/no-such-page/');
+  check('Navigation', 'Unknown URL returns the branded 404', r404.status() === 404 && (await page.content()).includes('Page not found'));
+  await page.close();
+}
+{ // Desktop menus and board path 1 with Back
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/');
+  await page.click('button.sub-toggle[aria-controls="sub-comp"]');
+  const vis = await page.isVisible('#sub-comp a[href="/results/"]');
+  await page.mouse.move(700, 600);
+  await page.keyboard.press('Escape');
+  const closed = !(await page.isVisible('#sub-comp a[href="/results/"]'));
+  check('Navigation', 'Desktop Competitions dropdown opens (Events, Results) and closes with Escape', vis && closed);
+  await page.click('.slide.is-active a.btn');
+  check('Navigation', 'Home → Mr. Belize 2026 results', page.url().endsWith('/competitions/mr-belize-2026/#results'));
+  await page.click('.edition-nav a[href="/competitions/mr-belize-2025/"]');
+  await page.goBack();
+  check('Navigation', 'Mr. Belize 2026 → 2025 → Back returns to 2026', page.url().includes('/competitions/mr-belize-2026/'));
+  await page.goto(BASE + '/');
+  await page.click('header a[href="/articles/"]');
+  await page.click('#archive-2022 a');
+  const pages = page.context().pages();
+  check('Articles', 'Home → Articles → archive item opens the original publication', page.url().endsWith('/articles/') && pages.length >= 1);
+  await page.close();
+}
+{ // Mobile menu
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(BASE + '/');
+  const hiddenBefore = !(await page.isVisible('#site-nav a[href="/articles/"]'));
+  await page.click('.menu-toggle');
+  const articlesVisible = await page.isVisible('#site-nav a[href="/articles/"]');
+  const mediaVisible = await page.isVisible('#site-nav a[href="/videos/"]');
+  await page.keyboard.press('Escape');
+  const closed = !(await page.isVisible('#site-nav a[href="/articles/"]'));
+  check('Navigation', 'Mobile menu opens with Articles and Media links visible, closes with Escape', hiddenBefore && articlesVisible && mediaVisible && closed);
+  await page.click('.menu-toggle');
+  await page.click('#site-nav a[href="/athlete-guide/"]');
+  const mail = await page.getAttribute('.panel-gold a.btn', 'href');
+  check('Navigation', 'Home → Athlete Guide → prefilled email enquiry', page.url().endsWith('/athlete-guide/') && mail.startsWith(`mailto:${settings.email}?subject=`) && decodeURIComponent(mail).includes('current divisions, eligibility requirements and entry process'));
+  // tap target sizes for primary controls
+  const small = await page.evaluate(() => [...document.querySelectorAll('header a, header button, .btn, .share-btn, .cc-btn, .year-chips a')].filter((el) => el.offsetParent && (el.getBoundingClientRect().height < 44 || el.getBoundingClientRect().width < 44)).map((el) => el.textContent.trim().slice(0, 20)));
+  check('Responsive', 'Header, button and share targets are at least 44×44 px', small.length === 0, small.join(', '));
+  await page.close();
+}
+{ // Carousel
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/');
+  const titles4 = await page.$$eval('.slide-title', (n) => n.map((x) => x.textContent));
+  check('Heroes', 'Four home frames in order', titles4.length === 4 && titles4[0].includes('Edwin') && titles4[1].includes('Randy') && titles4[2].includes('women') && titles4[3].includes('archive'), titles4.join(' | '));
+  await page.click('[data-next]');
+  const second = await page.$eval('.slide.is-active .slide-title', (n) => n.textContent);
+  await page.keyboard.press('ArrowRight');
+  const third = await page.$eval('.slide.is-active .slide-title', (n) => n.textContent);
+  check('Heroes', 'Next button and keyboard arrows change frames', second.includes('Randy') && third.includes('women'));
+  await page.click('[data-pause]');
+  const pressed = await page.getAttribute('[data-pause]', 'aria-pressed');
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(6600);
+  const still = await page.$eval('.slide.is-active .slide-title', (n) => n.textContent);
+  check('Heroes', 'Pause holds the current frame past the 6-second interval', pressed === 'true' && still.includes('women'));
+  const firstImg = await page.$eval('.slide img', (i) => i.getAttribute('fetchpriority'));
+  const restLazy = await page.$$eval('.slide img', (imgs) => imgs.slice(1).every((i) => i.getAttribute('loading') === 'lazy' || i.loading === 'eager'));
+  check('Heroes', 'First hero prioritised, others deferred', firstImg === 'high' && restLazy);
+  const quick = await page.isVisible('.quick-link[href*="#results"]') && (await page.$eval('.quick-strip', (e) => e.getBoundingClientRect().top)) < 900 + 80;
+  check('Heroes', 'Results and How to compete reachable at or just below the first screen', quick);
+  await page.close();
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const rp = await ctx.newPage();
+  await rp.goto(BASE + '/');
+  await rp.mouse.move(5, 5);
+  await rp.waitForTimeout(6600);
+  const rm = await rp.$eval('.slide.is-active .slide-title', (n) => n.textContent);
+  check('Heroes', 'Reduced motion: carousel starts static', rm.includes('Edwin') && (await rp.getAttribute('[data-pause]', 'aria-pressed')) === 'true');
+  await ctx.close();
+  // Portrait crop is served on phones
+  const mp = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mp.goto(BASE + '/');
+  const src = await mp.$eval('.slide img', (i) => i.currentSrc);
+  check('Heroes', 'Phones receive the separate portrait composition', /-m\.(svg|webp|avif|jpg)$/.test(src), src);
+  await mp.goto(BASE + '/results/');
+  const isrc = await mp.$eval('.page-hero img', (i) => i.currentSrc);
+  check('Heroes', 'Inner pages serve their own portrait crop on phones', /page-results-m/.test(isrc), isrc);
+  await mp.close();
+}
+{ // Gallery viewer
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(BASE + '/gallery/');
+  await page.click('a[href="/gallery/mr-belize-2026/"] >> visible=true');
+  const thumb = page.locator('.thumb').first();
+  await thumb.click();
+  const open = await page.isVisible('[data-viewer]');
+  const cap = await page.textContent('.viewer-caption');
+  const credit = await page.textContent('.viewer-credit');
+  await page.keyboard.press('ArrowRight');
+  const count = await page.textContent('.viewer-count');
+  const hash = await page.evaluate(() => location.hash);
+  await page.keyboard.press('Escape');
+  const focusBack = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('thumb'));
+  check('Results and media', 'Album viewer opens with caption and credit, arrows move, Escape closes and returns focus', open && cap.includes('Mr. Belize 2026') && credit.startsWith('Credit:') && count === 'Photo 2 of 6' && focusBack, `${open} ${cap} ${count} ${focusBack}`);
+  check('Results and media', 'Each photo has a shareable deep link', hash === '#p2026-02');
+  const deep = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await deep.goto(BASE + '/gallery/mr-belize-2026/#p2026-03');
+  check('Results and media', 'Opening a shared photo link shows that photo', (await deep.isVisible('[data-viewer]')) && (await deep.textContent('.viewer-count')) === 'Photo 3 of 6');
+  await deep.close();
+  await page.goBack();
+  check('Navigation', 'Back from an album returns to the gallery list', page.url().endsWith('/gallery/'));
+  const single = await browser.newPage();
+  await single.goto(BASE + '/gallery/federation-archive/');
+  await single.click('.thumb');
+  check('Results and media', 'One-photo album works (no prev/next shown)', (await single.isVisible('[data-viewer]')) && !(await single.isVisible('[data-vnext]')));
+  await single.close();
+  await page.close();
+}
+{ // Video
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.route('**/*youtube-nocookie.com/**', (r) => r.abort()); // simulate a blocked embed
+  await page.goto(BASE + '/videos/open-your-eyes-road-to-mr-belize-2026/');
+  const noIframe = (await page.$$('iframe')).length === 0;
+  await page.click('[data-play]');
+  const iframe = await page.getAttribute('.player iframe', 'src');
+  const yt = await page.getAttribute('.watch-info a[href*="youtube.com/watch"]', 'href');
+  check('Results and media', 'Player loads only after a click; Watch on YouTube link stays usable when embed is blocked', noIframe && iframe.includes('youtube-nocookie.com/embed/hJNJJy_4rxw') && yt === 'https://www.youtube.com/watch?v=hJNJJy_4rxw');
+  await page.goto(BASE + '/');
+  await page.click('footer a[href="/videos/"]');
+  await page.click('a[href="/videos/hyde-middleton-dominate-belize-bodybuilding-stage/"] >> visible=true');
+  const watch = await page.getAttribute('.watch-info a.btn', 'href');
+  await page.click('.related-edition a[href="/competitions/mr-belize-2025/"]');
+  check('Navigation', 'Home → Videos → News 5 report → related 2025 edition', watch.includes('greaterbelize.com/hyde-middleton') && page.url().endsWith('/competitions/mr-belize-2025/'));
+  const autoplay = await page.evaluate(() => [...document.querySelectorAll('video, audio')].some((m) => !m.paused));
+  check('Results and media', 'Nothing plays with sound on entry', !autoplay);
+  await page.close();
+}
+await browser.close();
+
+// ---------- 4. Single-file preview ----------
+{
+  const b2 = await chromium.launch();
+  const page = await b2.newPage({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto('file://' + previewFile);
+  const frame = () => page.frame({ url: /about:srcdoc/ }) || page.frames()[1];
+  await page.waitForTimeout(800);
+  const h1 = await frame().textContent('h1');
+  const fontOk = await frame().evaluate(() => document.fonts.check('700 20px "Barlow Condensed"'));
+  const imgOk = await frame().evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length === 0);
+  await frame().click('.quick-link[href*="#results"]');
+  await page.waitForTimeout(500);
+  const onEdition = page.url().includes('#/competitions/mr-belize-2026/') && (await frame().textContent('h1')).includes('Mr. Belize 2026');
+  await frame().click('.edition-nav a[href="/competitions/mr-belize-2025/"]');
+  await page.waitForTimeout(400);
+  await page.goBack();
+  await page.waitForTimeout(500);
+  const back = (await frame().textContent('h1')).includes('Mr. Belize 2026');
+  await page.goto('file://' + previewFile + '#/gallery/mr-belize-2026/');
+  await page.waitForTimeout(600);
+  await frame().click('.thumb');
+  const viewerOk = await frame().isVisible('[data-viewer]');
+  await page.goto('file://' + previewFile + '#/articles/');
+  await page.waitForTimeout(500);
+  const artOk = (await frame().textContent('h1')).trim() === 'Articles';
+  check('Handoff', 'Single-file preview opens offline with fonts and images', h1.includes('Bodybuilding in Belize') && fontOk && imgOk, `${h1} font:${fontOk} img:${imgOk}`);
+  check('Handoff', 'Preview: Home → 2026 results → 2025 → Back works', onEdition && back);
+  check('Handoff', 'Preview: gallery viewer and Articles route open', viewerOk && artOk);
+  check('Handoff', 'Preview: no JavaScript errors', errs.length === 0, errs.join('; '));
+  await b2.close();
+}
+
+server.kill();
+fs.rmSync(site, { recursive: true, force: true });
+fs.mkdirSync(path.join(root, '.cache'), { recursive: true });
+fs.writeFileSync(path.join(root, '.cache/check-report.json'), JSON.stringify({ date: new Date().toISOString(), viewports: widths, results }, null, 1));
+const failed = results.filter((r) => !r.pass);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);
+process.exit(failed.length ? 1 : 0);

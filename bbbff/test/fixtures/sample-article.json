@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "template-test-federation-notice",
+    "title": "Template test: federation notice",
+    "summary": "A sample federation article used only to test the Articles template.",
+    "issuer": "Belize Body Building & Fitness Federation",
+    "author": "",
+    "date": "2026-11-29",
+    "version": "Version 1 (test)",
+    "body": ["## Section 1", "This record exists only in the template test build.", "## Section 2", "It must never appear in a release build."],
+    "download": { "file": "/assets/brand/favicon-32.png", "label": "test file", "type": "PNG", "size": "1 KB", "version": "v1" },
+    "hero": "page-articles",
+    "event": "mr-belize-2026",
+    "status": "published"
+  },
+  {
+    "slug": "template-test-draft",
+    "title": "Template test: draft that must be excluded",
+    "summary": "Draft record.",
+    "date": "2026-11-29",
+    "body": ["Draft."],
+    "status": "draft"
+  }
+]

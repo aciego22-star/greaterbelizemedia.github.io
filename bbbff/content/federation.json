@@ -1,0 +1,25 @@
+{
+  "purpose": "We share competition information, results and updates for Belize’s bodybuilding athletes and members.",
+  "purposeSource": "Adapted from the federation’s Facebook page: “We aim to highlight, and to disseminate pertinent information to all athletes and members.”",
+  "people": [
+    { "name": "George Myvett", "role": "President", "note": "Introduced as President by Greater Belize Media, 14 September 2026.", "source": "gbm-2026-road-to-crown", "flag": "Spelled “Myvette” in a 2022 Channel 5 report; confirm spelling and current title." },
+    { "name": "Daland Jones", "role": "CEO", "note": "Introduced as CEO by Greater Belize Media, 14 September 2026.", "source": "gbm-2026-road-to-crown", "flag": "Confirm current title." },
+    { "name": "Randy Hyde", "role": "Former Mr. Belize champion", "note": "Appeared alongside federation officers in the September 2026 interview. Executive title to be confirmed.", "source": "gbm-2026-road-to-crown", "flag": "Request board-approved executive title before listing him as an officer." }
+  ],
+  "peopleNote": "Names and titles as introduced in the September 2026 Open Your Eyes interview. The board-approved current roster and photographs are pending.",
+  "timeline": [
+    { "year": "2018", "title": "Greenidge goes back-to-back", "text": "Eighteen athletes compete at the Bliss in Belize City. Clayton Greenidge takes his second consecutive Mr. Belize title.", "source": "amandala-2018-results", "link": "/articles/#archive-2018" },
+    { "year": "2019", "title": "Belize hosts the region", "text": "The federation organises the eighth IFBB Central American Bikini & Men’s Physique Championships in Belize City. Nikita L. Sutherland and Herson P. Miranda win gold for Belize.", "source": "ifbb-2019-central-american", "link": "/competitions/central-american-championships-2019/" },
+    { "year": "2021", "title": "A new home", "text": "The federation moves its gym and offices to the Marion Jones Sporting Complex. Visiting arrangements today are still to be confirmed.", "source": "location-2021", "flag": "Source link to be supplied" },
+    { "year": "2021", "title": "Belize’s first IFBB Elite Pro", "text": "Clayton Greenidge earns an IFBB Elite Pro Card, reported as the first for a Belizean athlete.", "source": "bbn-2021-greenidge-pro" },
+    { "year": "2022", "title": "New leadership", "text": "An IFBB report records Guy Neal’s election as federation president.", "source": "ifbb-2022-presidency" },
+    { "year": "2022", "title": "Championship at the Ramada", "text": "The federation stages Mr. Belize at the Ramada Belize City Princess Hotel.", "source": "amandala-2022-announcement", "link": "/articles/#archive-2022" },
+    { "year": "2024–25", "title": "Randy Hyde’s title run", "text": "Randy Hyde wins Mr. Belize in 2024 and retains the title in 2025.", "link": "/news/randy-hyde-back-to-back-mr-belize-titles/" },
+    { "year": "2026", "title": "The 45th Mr. Belize", "text": "Edwin Cruz Obando wins the overall title at the Bliss on 19 September.", "source": "amandala-2026-results", "link": "/competitions/mr-belize-2026/" }
+  ],
+  "earlierEditions": [
+    { "year": "2022", "date": "2022-11-26", "venue": "Ramada Belize City Princess Hotel, Queens Room", "champion": "", "note": "Federation announcement. Results to be sourced.", "source": "amandala-2022-announcement" },
+    { "year": "2018", "date": "2018-10-27", "venue": "Bliss Center for the Performing Arts", "champion": "Clayton Greenidge", "note": "Back-to-back title. 18 athletes.", "source": "amandala-2018-results" }
+  ],
+  "earlierEditionsNote": "Historical sources also mention the 2010 champion and 2016 divisions. Full edition pages will follow once originals are verified."
+}

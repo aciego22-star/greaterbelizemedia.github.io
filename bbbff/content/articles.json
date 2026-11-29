@@ -1,0 +1,23 @@
+{
+  "federation": [],
+  "archive": [
+    {
+      "id": "archive-2022",
+      "title": "The 2022 Mr. Belize championship announcement",
+      "summary": "In November 2022, the federation announced the national championship at the Ramada Belize City Princess Hotel. Its notice shows how the federation invited athletes and spectators to that edition.",
+      "label": "Federation announcement published in Amandala · 2022",
+      "year": "2022",
+      "source": "amandala-2022-announcement",
+      "linkText": "Read the announcement in Amandala"
+    },
+    {
+      "id": "archive-2018",
+      "title": "Inside the 2018 Mr. Belize results",
+      "summary": "Eighteen athletes competed at the Bliss in Belize City. Clayton Greenidge took the Mr. Belize title, and the published report lists the placings by division.",
+      "label": "Amandala Press · 3 November 2018",
+      "year": "2018",
+      "source": "amandala-2018-results",
+      "linkText": "Read the results report in Amandala"
+    }
+  ]
+}

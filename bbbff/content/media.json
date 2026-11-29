@@ -1,0 +1,353 @@
+{
+  "_readme": "Image registry. Every hero slot is independent. To replace preview art with an approved photograph, run scripts/process-photo.py and set status to approved with credit and alt text. See README.",
+  "heroes": [
+    {
+      "id": "home-1",
+      "route": "/",
+      "motif": "award",
+      "hue": 0,
+      "focal": "65% 40%",
+      "focalMobile": "50% 30%",
+      "alt": "Preview artwork: stage spotlights over a championship trophy",
+      "status": "provisional",
+      "credit": "",
+      "request": "Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026. Face, award and one recognisable stage detail visible; quiet area for the headline."
+    },
+    {
+      "id": "home-2",
+      "route": "/",
+      "motif": "laurel",
+      "hue": 1,
+      "focal": "70% 45%",
+      "focalMobile": "50% 30%",
+      "alt": "Preview artwork: gold laurel arcs under a single spotlight",
+      "status": "provisional",
+      "credit": "",
+      "request": "Randy Hyde, strong solo pose from his 2024 or 2025 title run. Ask Randy for his favourite frame, edition and photographer."
+    },
+    {
+      "id": "home-3",
+      "route": "/",
+      "motif": "spotlight",
+      "hue": 2,
+      "focal": "65% 40%",
+      "focalMobile": "50% 30%",
+      "alt": "Preview artwork: twin spotlights across a competition stage",
+      "status": "provisional",
+      "credit": "",
+      "request": "Identified image of Nikita L. Sutherland at the 2019 Central American championships (alternative: Juliet Baptist, Mr. Belize 2024)."
+    },
+    {
+      "id": "home-4",
+      "route": "/",
+      "motif": "lineup",
+      "hue": 3,
+      "focal": "60% 50%",
+      "focalMobile": "50% 40%",
+      "alt": "Preview artwork: sepia-toned stage lineup lights, evoking an archive photograph",
+      "status": "provisional",
+      "credit": "",
+      "request": "Older Mr. Belize division lineup showing stage, posing order or period signage (lead: the welterweight post on the Facebook page). Original frame, year, division and credit."
+    },
+    {
+      "id": "page-federation",
+      "route": "/federation/",
+      "motif": "laurel",
+      "hue": 4,
+      "focal": "70% 50%",
+      "alt": "Preview artwork: federation laurel motif on navy",
+      "status": "provisional",
+      "credit": "",
+      "request": "Candid of the federation team at work or a board-approved group portrait. Confirm who is pictured."
+    },
+    {
+      "id": "page-competitions",
+      "route": "/competitions/",
+      "motif": "curtains",
+      "hue": 0,
+      "focal": "50% 50%",
+      "alt": "Preview artwork: stage curtains and venue lighting",
+      "status": "provisional",
+      "credit": "",
+      "request": "Wide view from the auditorium of the stage ready for competition."
+    },
+    {
+      "id": "page-results",
+      "route": "/results/",
+      "motif": "podium",
+      "hue": 1,
+      "focal": "65% 55%",
+      "alt": "Preview artwork: a three-step podium in gold light",
+      "status": "provisional",
+      "credit": "",
+      "request": "A different award presentation or a close view of a genuine championship trophy."
+    },
+    {
+      "id": "page-athlete-guide",
+      "route": "/athlete-guide/",
+      "motif": "mirror",
+      "hue": 2,
+      "focal": "65% 50%",
+      "alt": "Preview artwork: backstage mirror lights",
+      "status": "provisional",
+      "credit": "",
+      "request": "A local athlete rehearsing a pose with a coach or preparing backstage."
+    },
+    {
+      "id": "page-articles",
+      "route": "/articles/",
+      "motif": "document",
+      "hue": 3,
+      "focal": "65% 50%",
+      "alt": "Preview artwork: layered document pages",
+      "status": "provisional",
+      "credit": "",
+      "request": "Close photograph of an approved federation publication, programme or archival document."
+    },
+    {
+      "id": "page-news",
+      "route": "/news/",
+      "motif": "mic",
+      "hue": 4,
+      "focal": "70% 50%",
+      "alt": "Preview artwork: a broadcast microphone silhouette",
+      "status": "provisional",
+      "credit": "",
+      "request": "Federation media appearance, press interview or championship announcement (federation-owned or cleared)."
+    },
+    {
+      "id": "page-gallery",
+      "route": "/gallery/",
+      "motif": "prints",
+      "hue": 3,
+      "focal": "65% 50%",
+      "alt": "Preview artwork: scattered framed prints",
+      "status": "provisional",
+      "credit": "",
+      "request": "A different archival lineup or a small group of credited historical prints."
+    },
+    {
+      "id": "page-videos",
+      "route": "/videos/",
+      "motif": "camera",
+      "hue": 0,
+      "focal": "65% 50%",
+      "alt": "Preview artwork: camera lens and frame guides",
+      "status": "provisional",
+      "credit": "",
+      "request": "Camera-side view of a competition or the production of an interview."
+    },
+    {
+      "id": "page-contact",
+      "route": "/contact/",
+      "motif": "desk",
+      "hue": 1,
+      "focal": "65% 55%",
+      "alt": "Preview artwork: an event welcome desk under a banner",
+      "status": "provisional",
+      "credit": "",
+      "request": "An official or volunteer welcoming competitors at an event desk, or an approved federation banner."
+    },
+    {
+      "id": "event-2026",
+      "route": "/competitions/mr-belize-2026/",
+      "motif": "award",
+      "hue": 2,
+      "focal": "65% 45%",
+      "alt": "Preview artwork for Mr. Belize 2026",
+      "status": "provisional",
+      "credit": "",
+      "request": "A Mr. Belize 2026 stage frame (different from the home hero)."
+    },
+    {
+      "id": "event-2025",
+      "route": "/competitions/mr-belize-2025/",
+      "motif": "spotlight",
+      "hue": 0,
+      "focal": "65% 45%",
+      "alt": "Preview artwork for Mr. Belize 2025",
+      "status": "provisional",
+      "credit": "",
+      "request": "A Mr. Belize 2025 stage frame."
+    },
+    {
+      "id": "event-2024",
+      "route": "/competitions/mr-belize-2024/",
+      "motif": "curtains",
+      "hue": 4,
+      "focal": "65% 45%",
+      "alt": "Preview artwork for Mr. Belize 2024",
+      "status": "provisional",
+      "credit": "",
+      "request": "A Mr. Belize 2024 stage frame."
+    },
+    {
+      "id": "event-2019",
+      "route": "/competitions/central-american-championships-2019/",
+      "motif": "laurel",
+      "hue": 2,
+      "focal": "65% 45%",
+      "alt": "Preview artwork for the 2019 Central American championships",
+      "status": "provisional",
+      "credit": "",
+      "request": "A 2019 Central American championships frame, ideally Belize’s medallists."
+    },
+    {
+      "id": "news-edwin",
+      "route": "/news/edwin-cruz-obando-wins-mr-belize-2026/",
+      "motif": "podium",
+      "hue": 2,
+      "focal": "65% 45%",
+      "alt": "Preview artwork for the Mr. Belize 2026 report",
+      "status": "provisional",
+      "credit": "",
+      "request": "Edwin Cruz Obando, a different frame from the home hero."
+    },
+    {
+      "id": "news-randy",
+      "route": "/news/randy-hyde-back-to-back-mr-belize-titles/",
+      "motif": "laurel",
+      "hue": 0,
+      "focal": "65% 45%",
+      "alt": "Preview artwork for the Randy Hyde spotlight",
+      "status": "provisional",
+      "credit": "",
+      "request": "Randy Hyde, a different frame from the home hero."
+    },
+    {
+      "id": "album-2026",
+      "route": "/gallery/mr-belize-2026/",
+      "motif": "prints",
+      "hue": 2,
+      "focal": "60% 50%",
+      "alt": "Preview artwork for the Mr. Belize 2026 album",
+      "status": "provisional",
+      "credit": "",
+      "request": "Album opener from Mr. Belize 2026."
+    },
+    {
+      "id": "album-archive",
+      "route": "/gallery/federation-archive/",
+      "motif": "lineup",
+      "hue": 3,
+      "focal": "60% 50%",
+      "alt": "Preview artwork for the federation archive album",
+      "status": "provisional",
+      "credit": "",
+      "request": "Album opener from the federation archive."
+    },
+    {
+      "id": "video-hyde-middleton",
+      "route": "/videos/hyde-middleton-dominate-belize-bodybuilding-stage/",
+      "motif": "camera",
+      "hue": 1,
+      "focal": "60% 50%",
+      "alt": "Title treatment for the News 5 report",
+      "status": "provisional",
+      "credit": "",
+      "request": "Cleared poster frame from News 5, or keep the original title treatment."
+    },
+    {
+      "id": "video-open-your-eyes",
+      "route": "/videos/open-your-eyes-road-to-mr-belize-2026/",
+      "motif": "mic",
+      "hue": 2,
+      "focal": "60% 50%",
+      "alt": "Title treatment for the Open Your Eyes interview",
+      "status": "provisional",
+      "credit": "",
+      "request": "Cleared poster frame from Greater Belize Media, or keep the original title treatment."
+    },
+    {
+      "id": "page-404",
+      "route": "/404.html",
+      "motif": "spotlight",
+      "hue": 4,
+      "focal": "50% 50%",
+      "alt": "Empty stage under a spotlight",
+      "status": "provisional",
+      "credit": "",
+      "request": "Branded composition (may remain as artwork)."
+    }
+  ],
+  "albums": [
+    {
+      "slug": "mr-belize-2026",
+      "title": "Mr. Belize 2026",
+      "event": "mr-belize-2026",
+      "year": "2026",
+      "hero": "album-2026",
+      "intro": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026. This album is a layout preview: approved photographs and photographer credits will replace the placeholder frames.",
+      "photos": [
+        {
+          "id": "p2026-01",
+          "motif": "award",
+          "hue": 2,
+          "ratio": "3:2",
+          "caption": "Overall award, Mr. Belize 2026 · Photograph pending: Edwin Cruz Obando receiving the title",
+          "credit": "Preview artwork"
+        },
+        {
+          "id": "p2026-02",
+          "motif": "podium",
+          "hue": 1,
+          "ratio": "2:3",
+          "caption": "Masters Bodybuilding Over 176 lbs podium · Photograph pending",
+          "credit": "Preview artwork"
+        },
+        {
+          "id": "p2026-03",
+          "motif": "spotlight",
+          "hue": 0,
+          "ratio": "16:9",
+          "caption": "Final pose-down, left to right to be confirmed · Photograph pending",
+          "credit": "Preview artwork"
+        },
+        {
+          "id": "p2026-04",
+          "motif": "laurel",
+          "hue": 3,
+          "ratio": "4:5",
+          "caption": "Women’s Bikini Fitness · Photograph pending",
+          "credit": "Preview artwork"
+        },
+        {
+          "id": "p2026-05",
+          "motif": "curtains",
+          "hue": 4,
+          "ratio": "3:2",
+          "caption": "The Bliss stage before the show · Photograph pending",
+          "credit": "Preview artwork"
+        },
+        {
+          "id": "p2026-06",
+          "motif": "mirror",
+          "hue": 2,
+          "ratio": "2:3",
+          "caption": "Backstage preparation · Photograph pending",
+          "credit": "Preview artwork"
+        }
+      ],
+      "summary": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026."
+    },
+    {
+      "slug": "federation-archive",
+      "title": "From the federation’s archive",
+      "event": "",
+      "year": "Archive",
+      "hero": "album-archive",
+      "intro": "Historical photographs of Belizean bodybuilding. Do you hold prints, programmes or photographs from past championships? Contact the federation to contribute them, with the year and photographer if known.",
+      "photos": [
+        {
+          "id": "parch-01",
+          "motif": "lineup",
+          "hue": 3,
+          "ratio": "16:9",
+          "caption": "Mr. Belize welterweight division lineup, year to be confirmed · Photograph pending (lead from the federation’s Facebook page)",
+          "credit": "Preview artwork"
+        }
+      ],
+      "summary": "Historical photographs of Belizean bodybuilding, and how to contribute your own."
+    }
+  ]
+}

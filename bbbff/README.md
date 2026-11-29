@@ -1,0 +1,106 @@
+# BBBFF website
+
+Static website for the **Belize Body Building & Fitness Federation (BBBFF)**. Built by a small Node script with no runtime dependencies. Content lives in JSON records, so adding an article or correcting a result never needs a layout change.
+
+## Quick start
+
+```bash
+cd bbbff
+npm run build        # art → pages → share images → pages   (output: dist/)
+npm run serve        # http://localhost:8080 (behaves like Netlify: /path/ → index.html, 404.html)
+npm run release      # build + single-file preview + ZIP + all tests
+```
+
+Requirements: Node 18+. Share images (`scripts/og.mjs`) and the browser tests use Playwright with Chromium. Without Playwright the build still works and keeps the existing share images. The photo script needs Python 3 with Pillow 11+.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Preview build: `noindex` meta tag, `robots.txt` disallow and an `X-Robots-Tag` header, plus a preview bar and editorial-check boxes. |
+| `SITE_URL=https://bbbff.example npm run build:production` | Public build: indexable, canonical and absolute Open Graph URLs, `sitemap.xml`, no preview notes. Refuses to run without `SITE_URL`. |
+| `npm run preview` | Writes `deliverables/BBBFF_Board_Preview.html`, a single offline file made from `dist/`. |
+| `npm run package` | Writes `deliverables/BBBFF_Netlify_Deploy.zip` with `index.html` at the root. |
+| `npm test` | Content-template test, then 48 acceptance checks against the **unzipped ZIP** and the preview file. Report: `.cache/check-report.json`. |
+
+## Folder map
+
+```
+bbbff/
+  build.mjs              site generator (templates for every page type)
+  content/               ← editable records (see Content map)
+  assets/                public files copied into the build
+    site.css, site.js    styles and progressive-enhancement script
+    brand/               logo badge, gold mark, favicons (made from the supplied logo)
+    fonts/               Barlow Condensed + Source Sans 3 (OFL, self-hosted)
+    art/                 provisional preview artwork (generated, replace with photos)
+    photos/              approved photo crops (created by process-photo.py)
+    og/                  1200×630 share images (generated)
+  source-assets/originals/   originals: NEVER published (the build only copies assets/)
+  scripts/               art, og, preview, package, serve, check, test-template, process-photo
+  test/fixtures/         sample records used only by the template test
+  deliverables/          board preview HTML + Netlify ZIP
+```
+
+## Content map
+
+| File | Holds | Used on |
+|---|---|---|
+| `content/settings.json` | Name, email, location, logo, social URLs, `baseUrl`, `preview` flag | Every page (header, footer, contact, share) |
+| `content/sources.json` | Every external source: publisher, title, date, URL, check status | Referenced by ID from events, news, articles, timeline |
+| `content/events.json` | Editions: date, venue, status, champion, divisions and placings, results status (`reported` / `confirmed` / `selected`), flags | `/competitions/`, `/competitions/<slug>/`, `/results/`, Home |
+| `content/federation.json` | Purpose, people, timeline, earlier editions | `/federation/`, `/results/#earlier` |
+| `content/articles.json` | `federation` (BBBFF's own texts, each gets `/articles/<slug>/`) and `archive` (attributed reading cards) | `/articles/` |
+| `content/news.json` | News stories and athlete spotlights | `/news/`, `/news/<slug>/`, related blocks |
+| `content/videos.json` | Videos: publisher, watch URL, optional YouTube ID | `/videos/`, `/videos/<slug>/` |
+| `content/media.json` | Every hero slot (route, focal point, alt, credit, status, photo request) and albums with photos | All heroes, `/gallery/` |
+| `content/pages.json` | Titles, intros and descriptions per main page, and the four home slides | Main pages |
+
+Relations are stored once on the child record (a story's `event`, an album's `event`, a video's `event`). Edition pages collect them automatically. Every route gets its own title, description, Open Graph tags and share image.
+
+## Common tasks
+
+### Add a federation article
+1. Add a record to `articles.json → federation`:
+   ```json
+   { "slug": "code-of-conduct", "title": "Exact title as supplied", "summary": "One sentence.",
+     "issuer": "Belize Body Building & Fitness Federation", "author": "", "date": "2026-12-01",
+     "version": "Adopted 1 December 2026", "body": ["## 1. Purpose", "Paragraph…"],
+     "download": { "file": "/assets/docs/code-of-conduct.pdf", "type": "PDF", "size": "220 KB", "version": "v1" },
+     "hero": "article-code-of-conduct", "event": "", "status": "published" }
+   ```
+   Lines starting with `## ` become headings, so the original section numbering is kept. Put any PDF in `assets/docs/`.
+2. Add its hero slot to `media.json → heroes` (see *Replace preview art*) or omit `hero` to reuse the Articles artwork.
+3. Use `"status": "draft"` while it is being checked. Drafts are excluded unless you build with `--drafts`.
+4. `npm run release`. The empty-state sentence disappears automatically once one article is published.
+
+### Upload an album
+1. Put originals in `source-assets/originals/`.
+2. For each photo: `python3 scripts/process-photo.py album --id p2027-01 --src source-assets/originals/IMG_0001.jpg --focal 0.5,0.35`
+3. Add an album to `media.json → albums` with `slug`, `title`, `event`, `year`, `hero`, `summary`, `intro` and the `photos` array. Paste each photo's printed fields and fill `caption` (competition, division, athletes left to right, year), `credit` and `alt`.
+4. Photo order is the array order. The album URL `/gallery/<slug>/` stays the same when photos or captions change. Each photo is shareable as `/gallery/<slug>/#<photo-id>`.
+
+### Link a video
+Add to `videos.json`: `slug`, `title`, `publisher`, `label` (e.g. *Broadcaster coverage*), `date`, `summary`, `watchUrl`, `watchLabel`, `event`, `poster` (a hero slot id), `status`. Add `youtubeId` only when the publisher allows embedding. The player then loads from youtube-nocookie.com after a click, and the watch link always stays visible. Add `duration` and `captions` only when known.
+
+### Correct a result
+Edit the division in `events.json`. Keep official category names and accents exactly. Set `resultsStatus` to `confirmed` once the board issues a score sheet, and add `"scoreSheet": { "file": "/assets/docs/mr-belize-2026-scores.pdf", "type": "PDF", "size": "180 KB" }`. Placings use `place` (text, so `"Listed"` and `"Award"` work), `athlete`, optional `points`, `note` and `flag`. Flags show only in preview builds.
+
+### Add an edition or announce an event
+Add an event with `"status": "announced"` and a future `date`, plus `time`, `spectatorInfo`, `divisionList`, `checkIn`, `entryRoute` and `deadline` when known. It appears as *Upcoming* on Competitions and Home. For a change or cancellation set `status` to `changed` or `cancelled`. Every listing uses the same record, so the new status shows everywhere. Times are shown in Belize time.
+
+### Replace preview art with an approved photo
+```bash
+python3 scripts/process-photo.py hero --id home-1 \
+  --src source-assets/originals/edwin-award.jpg --focal 0.62,0.38 \
+  --mobile-src source-assets/originals/edwin-award-portrait.jpg --mobile-focal 0.5,0.3
+```
+Paste the printed fields into that slot in `media.json` and fill `alt`, `credit` and `usage`. Then `npm run release`. Approved slots are never overwritten by the art generator. The output sizes follow the brief: home 1920×1080 and 1080×1920; inner and detail pages 1920×960 and 1080×1350; share 1200×630; AVIF, WebP and JPEG.
+
+### Social links
+Set `settings.json → social.<network>.url`. An empty URL renders no button.
+
+## Deploy, roll back
+
+* **First deploy / board preview:** drag the *extracted* `BBBFF_Netlify_Deploy` folder (the one containing `index.html`) onto Netlify Drop, or upload the ZIP. `_headers` sets security headers and, in preview builds, `X-Robots-Tag: noindex`.
+* **Public launch:** set the final domain, then `SITE_URL=https://… npm run build:production && npm run preview && npm run package && npm test`, and deploy.
+* **Roll back:** Netlify keeps every deploy. *Deploys → pick the previous one → Publish deploy*. Each ZIP in `deliverables/` (tracked in git) is also a complete release.
+* No credentials are stored in the project or the build.

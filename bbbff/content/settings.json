@@ -1,0 +1,34 @@
+{
+  "siteName": "Belize Body Building & Fitness Federation",
+  "shortName": "BBBFF",
+  "facebookPageName": "Official BBBFF Belize Body Building & Fitness Federation",
+  "description": "Competitions, results, athlete guidance and media from the Belize Body Building & Fitness Federation (BBBFF).",
+  "email": "bbff.belize@gmail.com",
+  "location": "Belize City, Belize",
+  "timezone": "America/Belize",
+  "timezoneLabel": "Belize time (CST, UTC−6)",
+  "logo": {
+    "badge": "/assets/brand/bbbff-badge-192.png",
+    "badgeWebp": "/assets/brand/bbbff-badge-192.webp",
+    "mark": "/assets/brand/bbbff-mark-gold-160.png",
+    "markWebp": "/assets/brand/bbbff-mark-gold-160.webp",
+    "status": "Supplied logo (Logo_Original_Cleaned.png), recoloured onto transparent background with original proportions"
+  },
+  "social": {
+    "facebook": {
+      "url": "https://www.facebook.com/belizebodybuildingandfitnessfederation",
+      "label": "Facebook",
+      "verification": "Resolved on 29 Nov 2026 from the share link supplied by Austere (facebook.com/share/1ELuKj4T8Q). Federation to confirm."
+    },
+    "messenger": {
+      "url": "https://m.me/belizebodybuildingandfitnessfederation",
+      "label": "Messenger",
+      "verification": "Derived from the Facebook page username. Test from a phone before launch."
+    },
+    "instagram": { "url": "", "label": "Instagram", "verification": "Not supplied" },
+    "youtube": { "url": "", "label": "YouTube", "verification": "Not supplied" }
+  },
+  "baseUrl": "",
+  "preview": true,
+  "lastContentReview": "2026-11-29"
+}
