@@ -69,7 +69,10 @@ check('Navigation', 'Exactly one H1 per page', h1Bad.length === 0, h1Bad.join(',
 check('Contact and sharing', 'Unique page titles', [...titles.values()].every((v) => v.length === 1), [...titles.entries()].filter(([, v]) => v.length > 1).map(([t]) => t).join('; '));
 check('Contact and sharing', 'Description, Open Graph title, description and image on every page', ogBad.length === 0, ogBad.slice(0, 6).join('; '));
 check('Contact and sharing', `Every mailto uses ${settings.email} exactly`, emailBad.length === 0, emailBad.join('; '));
-check('Contact and sharing', 'Facebook link points at the federation page', fs.readFileSync(path.join(site, 'contact/index.html'), 'utf8').includes(settings.social.facebook.url));
+const contactHtml = fs.readFileSync(path.join(site, 'contact/index.html'), 'utf8');
+check('Contact and sharing', 'Facebook and Messenger buttons carry the brand marks and point at the federation page', contactHtml.includes('social-facebook') && contactHtml.includes('social-messenger') && contactHtml.includes(settings.social.facebook.url) && contactHtml.includes(settings.social.messenger.url));
+const internalWords = /to be confirmed|to be supplied|photo pending|credit to confirm|Editorial checks|Preview artwork|placeholder/i;
+check('Contact and sharing', 'No internal review wording on any page (only the header banner)', !htmlFiles.some((f) => { const h = fs.readFileSync(f, 'utf8'); return internalWords.test(h.slice(h.indexOf('<body'))); }));
 const footerOk = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('<footer')[1] || ''; return top.every((t) => h.includes(`href="${t}"`)); });
 check('Navigation', 'Footer links all nine destinations on every page', footerOk);
 check('Photos & Video', 'Photos & Video is one direct menu link; no page links to the retired /videos/ hub', htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8'); return /<li><a class="nav-link"[^>]*href="\/gallery\/"/.test(h.split('</header>')[0]) && !/href="\/videos\/"/.test(h); }));
@@ -267,7 +270,7 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
 { // Gallery viewer
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(BASE + '/gallery/');
-  await page.click('a[href="/gallery/mr-belize-2026/"] >> visible=true');
+  await page.click('a[href="/gallery/stage-photographs/"] >> visible=true');
   const thumb = page.locator('.thumb').first();
   await thumb.click();
   const open = await page.isVisible('[data-viewer]');
@@ -278,19 +281,23 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   const hash = await page.evaluate(() => location.hash);
   await page.keyboard.press('Escape');
   const focusBack = await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('thumb'));
-  check('Results and media', 'Album viewer opens with caption and credit, arrows move, Escape closes and returns focus', open && cap.includes('Mr. Belize 2026') && credit.startsWith('Credit:') && count === 'Photo 2 of 6' && focusBack, `${open} ${cap} ${count} ${focusBack}`);
-  check('Results and media', 'Each photo has a shareable deep link', hash === '#p2026-02');
+  check('Results and media', 'Album viewer opens with caption, arrows move, Escape closes and returns focus', open && cap.includes('Edwin Cruz Obando') && !/confirm/i.test(credit) && count === 'Photo 2 of 7' && focusBack, `${open} ${cap} ${count} ${focusBack}`);
+  check('Results and media', 'Each photo has a shareable deep link', hash === '#ps-01');
   const deep = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await deep.goto(BASE + '/gallery/mr-belize-2026/#p2026-03');
-  check('Results and media', 'Opening a shared photo link shows that photo', (await deep.isVisible('[data-viewer]')) && (await deep.textContent('.viewer-count')) === 'Photo 3 of 6');
+  await deep.goto(BASE + '/gallery/stage-photographs/#ps-02');
+  check('Results and media', 'Opening a shared photo link shows that photo', (await deep.isVisible('[data-viewer]')) && (await deep.textContent('.viewer-count')) === 'Photo 3 of 7');
   await deep.close();
   await page.goBack();
   check('Navigation', 'Back from an album returns to the gallery list', page.url().endsWith('/gallery/'));
-  const single = await browser.newPage();
-  await single.goto(BASE + '/gallery/federation-archive/');
-  await single.click('.thumb');
-  check('Results and media', 'One-photo album works (no prev/next shown)', (await single.isVisible('[data-viewer]')) && !(await single.isVisible('[data-vnext]')));
-  await single.close();
+  // A one-item album hides previous/next. Tested whenever such an album is published.
+  const singleAlbum = htmlFiles.map(routeOf).find((r) => /^\/gallery\/[a-z0-9-]+\/$/.test(r) && (fs.readFileSync(path.join(site, r, 'index.html'), 'utf8').match(/class="thumb[ "]/g) || []).length === 1);
+  if (singleAlbum) {
+    const single = await browser.newPage();
+    await single.goto(BASE + singleAlbum);
+    await single.click('.thumb');
+    check('Results and media', 'One-item album works (no prev/next shown)', (await single.isVisible('[data-viewer]')) && !(await single.isVisible('[data-vnext]')));
+    await single.close();
+  }
   await page.close();
 }
 { // Slide 04 image click and album video
@@ -332,6 +339,71 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   await page.close();
 }
 await browser.close();
+
+// ---------- 3b. One tap is enough (touch phone and touch tablet) ----------
+{
+  const tb = await chromium.launch();
+  const tapIssues = [];
+  const tap = async (pg, sel) => {
+    const el = pg.locator(sel).first();
+    await el.scrollIntoViewIfNeeded();
+    const box = await el.boundingBox();
+    if (!box) throw new Error('no box for ' + sel);
+    await pg.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await pg.waitForTimeout(350);
+  };
+  const expect = (label, cond) => { if (!cond) tapIssues.push(label); };
+  const devices = [
+    ['phone', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }],
+    ['tablet', { viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true }]
+  ];
+  for (const [devName, opts] of devices) {
+    const ctx = await tb.newContext(opts);
+    await ctx.route('**/*youtube-nocookie.com/**', (r) => r.abort());
+    const pg = await ctx.newPage();
+    const go = async (u) => { await pg.goto(BASE + u, { waitUntil: 'load' }); await pg.waitForTimeout(300); };
+    const activeTitle = () => pg.$eval('.slide.is-active .slide-title', (n) => n.textContent);
+
+    await go('/');
+    const s0 = await activeTitle();
+    await tap(pg, '[data-next]'); expect(`${devName}: carousel next`, (await activeTitle()) !== s0);
+    await tap(pg, '.cc-dot[data-go="0"]'); expect(`${devName}: carousel dot`, (await activeTitle()) === s0);
+    await tap(pg, '[data-pause]'); expect(`${devName}: pause`, (await pg.getAttribute('[data-pause]', 'aria-pressed')) === 'true');
+    await tap(pg, '.cc-dot[data-go="3"]');
+    await tap(pg, '#slide-4 .slide-title'); expect(`${devName}: tap on slide 04 opens the newest album`, pg.url().endsWith('/gallery/spartan-classic/'));
+    await go('/'); await tap(pg, '.quick-link'); expect(`${devName}: quick link`, pg.url().includes('/competitions/mr-belize-2026/'));
+    await go('/'); await tap(pg, '.update-list h3 a'); expect(`${devName}: What’s New teaser`, pg.url().includes('/whats-new/'));
+    if (devName === 'phone') {
+      await go('/');
+      await tap(pg, '.menu-toggle'); expect('phone: menu opens', await pg.evaluate(() => document.getElementById('site-nav').classList.contains('is-open')));
+      await tap(pg, '#site-nav a[href="/athlete-guide/"]'); expect('phone: menu link', pg.url().endsWith('/athlete-guide/'));
+    } else {
+      await go('/');
+      await tap(pg, 'button.sub-toggle[aria-controls="sub-comp"]'); expect('tablet: Competitions dropdown opens on one tap', await pg.isVisible('#sub-comp a[href="/results/"]'));
+      await tap(pg, '#sub-comp a[href="/results/"]'); expect('tablet: dropdown link on one tap', pg.url().endsWith('/results/'));
+    }
+    await go('/athlete-guide/'); await tap(pg, '.faq summary'); expect(`${devName}: FAQ opens`, await pg.evaluate(() => document.querySelector('.faq details').open));
+    await go('/results/'); await tap(pg, '.year-chips a'); expect(`${devName}: year chip`, pg.url().includes('#y-'));
+    await go('/gallery/'); await tap(pg, '.cards-3 h3 a'); expect(`${devName}: album card`, /\/gallery\/[a-z-]+\/$/.test(pg.url()));
+    await go('/gallery/spartan-classic/'); await tap(pg, '.thumb'); expect(`${devName}: thumbnail opens viewer`, await pg.isVisible('[data-viewer]'));
+    await tap(pg, '[data-vnext]'); expect(`${devName}: viewer next`, ((await pg.textContent('.viewer-count')) || '').startsWith('Item 2'));
+    await tap(pg, '[data-close]'); expect(`${devName}: viewer close`, await pg.isHidden('[data-viewer]'));
+    await tap(pg, '[data-share-copy]'); expect(`${devName}: copy link responds`, ((await pg.textContent('.share-status')) || '').length > 0);
+    await go('/videos/open-your-eyes-road-to-mr-belize-2026/'); await tap(pg, '[data-play]'); expect(`${devName}: video play`, (await pg.$$('.player iframe')).length === 1);
+    await go('/whats-new/edwin-cruz-obando-mr-belize-2026/'); await tap(pg, '.crumbs a[href="/whats-new/"]'); expect(`${devName}: breadcrumb`, pg.url().endsWith('/whats-new/'));
+    await go('/contact/');
+    const popupWait = ctx.waitForEvent('page', { timeout: 4000 }).catch(() => null);
+    await tap(pg, '.panel .social-facebook');
+    const popup = await popupWait;
+    if (popup) await popup.waitForURL(/facebook\.com/, { timeout: 6000 }).catch(() => null);
+    expect(`${devName}: Facebook button opens the federation page`, !!popup && /facebook\.com/.test(popup.url()));
+    if (popup) await popup.close();
+    await go('/'); await tap(pg, 'footer a[href="/contact/"]'); expect(`${devName}: footer link`, pg.url().endsWith('/contact/'));
+    await ctx.close();
+  }
+  await tb.close();
+  check('Touch', 'Every control type works with a single tap on a phone and a touch tablet', tapIssues.length === 0, tapIssues.join('; '));
+}
 
 // ---------- 4. Single-file preview (also the claude.ai artifact) ----------
 {

@@ -29,6 +29,8 @@ const media = read('media.json');
 const pages = read('pages.json');
 
 if (flag('--production')) settings.preview = false;
+// Internal review notes (photo chips, editorial checks, spelling flags) stay out of every build unless switched on.
+const NOTES = settings.showEditorialNotes === true;
 const BASE = (process.env.SITE_URL || settings.baseUrl || '').replace(/\/$/, '');
 if (!settings.preview && !BASE) {
   console.error('Production builds need SITE_URL (or settings.baseUrl) for canonical and share URLs.');
@@ -51,7 +53,7 @@ updates = updates
 const updateBySlug = Object.fromEntries(updates.map((u) => [u.slug, u]));
 
 const heroes = Object.fromEntries(media.heroes.map((h) => [h.id, h]));
-const albums = media.albums;
+const albums = media.albums.filter((a) => a.photos.some((p) => p.status === 'approved' || p.status === 'supplied'));
 // Albums sort by event date, or by the date they were added when the event date is not yet known.
 const albumDate = (a) => a.eventDate || a.addedOn || '';
 const sortedAlbums = albums.slice().sort((x, y) => albumDate(y).localeCompare(albumDate(x)));
@@ -89,13 +91,13 @@ function sourceLine(id, prefix = '') {
   const s = sources[id];
   if (!s) return '';
   const meta = `${esc(s.publisher)}${s.date ? ' · ' + esc(s.date.length > 4 ? fmtDate(s.date) : s.date) : ''}`;
-  if (!s.url) return `<li>${prefix}${esc(s.title)} <span class="muted">(${meta}; link to be supplied)</span></li>`;
+  if (!s.url) return '';
   return `<li>${prefix}${ext(s.url, esc(s.title))} <span class="muted">${meta}</span></li>`;
 }
 const sourcesBlock = (ids, heading = 'Sources') =>
-  ids && ids.length ? `<section class="sources" aria-labelledby="src-h"><h2 id="src-h" class="h-small">${heading}</h2><ul>${ids.map((i) => sourceLine(i)).join('')}</ul></section>` : '';
+  ids && ids.some((i) => sources[i] && sources[i].url) ? `<section class="sources" aria-labelledby="src-h"><h2 id="src-h" class="h-small">${heading}</h2><ul>${ids.map((i) => sourceLine(i)).join('')}</ul></section>` : '';
 const flagsBlock = (items) =>
-  settings.preview && items && items.length
+  NOTES && items && items.length
     ? `<aside class="editor-note" aria-label="Editorial checks"><p class="editor-note-title">Editorial checks · preview only</p><ul>${items.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></aside>`
     : '';
 
@@ -120,9 +122,9 @@ function picture(hero, { eager = false, home = false, cls = '', sizes = '100vw' 
 }
 const provChip = (hero) => {
   if (!hero) return '';
-  if (!isPhoto(hero)) return `<span class="prov-chip" title="${esc('Photo to request: ' + hero.request)}">Preview artwork · photo pending</span>`;
+  if (!isPhoto(hero)) return !NOTES ? '' : `<span class="prov-chip" title="${esc('Photo to request: ' + hero.request)}">Preview artwork · photo pending</span>`;
   if (hero.credit) return `<span class="photo-credit">Photo: ${esc(hero.credit)}</span>`;
-  return settings.preview ? `<span class="prov-chip chip-photo" title="${esc(hero.caption || '')}">Photo · credit to confirm</span>` : '';
+  return NOTES ? `<span class="prov-chip chip-photo" title="${esc(hero.caption || '')}">Photo · credit to confirm</span>` : '';
 };
 // Inline markup allowed in story text: {link:/path/|label} and {email}.
 const rich = (t) => esc(t)
@@ -136,7 +138,7 @@ function shareBar(route, title) {
   return `<div class="share" data-share data-title="${esc(title)}" data-url="${esc(BASE ? url : '')}">
 <span class="share-label">Share</span>
 <button type="button" class="share-btn" data-share-native hidden>Share…</button>
-<a class="share-btn" data-share-fb href="${esc(fb)}" rel="noopener" target="_blank">Facebook</a>
+<a class="share-btn" data-share-fb href="${esc(fb)}" rel="noopener" target="_blank">${FB_ICON()}Facebook</a>
 <a class="share-btn" data-share-wa href="${esc(wa)}" rel="noopener" target="_blank">WhatsApp</a>
 <button type="button" class="share-btn" data-share-copy>Copy link</button>
 <span class="share-status" role="status" aria-live="polite"></span></div>`;
@@ -179,7 +181,7 @@ const videoCard = (v) => `<article class="card">
 <div class="card-body"><p class="label">${esc(v.label)}</p><h3><a href="/videos/${v.slug}/">${esc(v.title)}</a></h3><p class="meta">${esc(v.publisher)} · <time datetime="${v.date}">${fmtDate(v.date)}</time></p></div></article>`;
 const albumCard = (a) => `<article class="card">
 <a class="card-media" href="/gallery/${a.slug}/" tabindex="-1" aria-hidden="true">${thumb(a.hero)}</a>
-<div class="card-body"><p class="label">${esc(a.year)} · ${countMedia(a)}</p><h3><a href="/gallery/${a.slug}/">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></div></article>`;
+<div class="card-body"><p class="label">${[a.year, countMedia(a)].filter(Boolean).map(esc).join(' · ')}</p><h3><a href="/gallery/${a.slug}/">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></div></article>`;
 const eventCard = (e) => `<article class="card event-card">
 <a class="card-media" href="/competitions/${e.slug}/" tabindex="-1" aria-hidden="true">${thumb(e.hero)}</a>
 <div class="card-body"><p class="label"><span class="status status-${e.status}">${statusLabel[e.status]}</span> <time datetime="${e.date}">${eventDate(e)}</time></p>
@@ -198,7 +200,7 @@ function resultsTables(e) {
   return e.divisions
     .map((d) => `<div class="division"><table class="results-table"><caption>${esc(d.name)}</caption>
 <thead><tr><th scope="col">Place</th><th scope="col">Athlete</th>${hasPoints(d) ? '<th scope="col" class="num">Points</th>' : ''}</tr></thead>
-<tbody>${d.results.map((r) => `<tr${r.place === '1' ? ' class="first"' : ''}><td>${esc(r.place)}</td><td>${esc(r.athlete)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}${settings.preview && r.flag ? `<span class="flag">Check: ${esc(r.flag)}</span>` : ''}</td>${hasPoints(d) ? `<td class="num">${esc(r.points || '–')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`)
+<tbody>${d.results.map((r) => `<tr${r.place === '1' ? ' class="first"' : ''}><td>${esc(r.place)}</td><td>${esc(r.athlete)}${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}${NOTES && r.flag ? `<span class="flag">Check: ${esc(r.flag)}</span>` : ''}</td>${hasPoints(d) ? `<td class="num">${esc(r.points || '–')}</td>` : ''}</tr>`).join('')}</tbody></table></div>`)
     .join('');
 }
 
@@ -224,7 +226,7 @@ function header(route) {
 <ul class="sub" id="sub-${n.id}">${n.children.map((c) => `<li><a href="${c.href}"${route === c.href ? ' aria-current="page"' : inSection(route, c.href) ? ' data-section="true"' : ''}>${c.label}</a></li>`).join('')}</ul></li>`;
   };
   return `<a class="skip-link" href="#main">Skip to main content</a>
-${settings.preview ? '<div class="preview-bar" role="note">Board review preview · not yet public · placeholder artwork marked “photo pending”</div>' : ''}
+${settings.preview ? '<div class="preview-bar" role="note">Board review preview · not yet public</div>' : ''}
 <header class="site-header"><div class="wrap header-bar">
 <a class="brand" href="/" aria-label="${esc(settings.siteName)} home"><picture><source srcset="${settings.logo.badgeWebp}" type="image/webp"><img src="${settings.logo.badge}" width="48" height="48" alt=""></picture><span class="brand-text"><span class="brand-abbr">${settings.shortName}</span><span class="brand-name">Belize Body Building &amp; Fitness Federation</span></span></a>
 <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">Menu</span></button>
@@ -232,17 +234,23 @@ ${settings.preview ? '<div class="preview-bar" role="note">Board review preview 
 </div></header>`;
 }
 const ALL_PAGES = [['Home', '/'], ['Federation', '/federation/'], ['Competitions', '/competitions/'], ['Results', '/results/'], ['Athlete Guide', '/athlete-guide/'], ['Articles', '/articles/'], ['What’s New', '/whats-new/'], ['Photos & Video', '/gallery/'], ['Contact', '/contact/']];
+// Brand marks drawn from the official Facebook and Messenger logos (blue “f” disc; Messenger gradient bubble with lightning bolt).
+let brandId = 0;
+function FB_ICON() { return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="#fff"/><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>`; }
+const MSG_ICON = () => { const id = `msg-g${++brandId}`; return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="${id}" cx="0.19" cy="0.99" r="1.09"><stop offset="0" stop-color="#0099FF"/><stop offset="0.61" stop-color="#A033FF"/><stop offset="0.93" stop-color="#FF5280"/><stop offset="1" stop-color="#FF7061"/></radialGradient></defs><ellipse cx="12" cy="11.6" rx="8.2" ry="7.6" fill="#fff"/><path fill="url(#${id})" d="M.001 11.639C.001 4.949 5.241 0 12.001 0S24 4.95 24 11.639c0 6.689-5.24 11.638-12 11.638-1.21 0-2.38-.16-3.47-.46a.96.96 0 0 0-.64.05l-2.39 1.05a.96.96 0 0 1-1.35-.85l-.07-2.14a.97.97 0 0 0-.32-.68A11.39 11.389 0 0 1 .002 11.64zm8.32-2.19l-3.52 5.6c-.35.53.32 1.139.82.75l3.79-2.87c.26-.2.6-.2.87 0l2.8 2.1c.84.63 2.04.4 2.6-.48l3.52-5.6c.35-.53-.32-1.13-.82-.75l-3.79 2.87c-.25.2-.6.2-.86 0l-2.8-2.1a1.8 1.8 0 0 0-2.61.48z"/></svg>`; };
+const ICONS = { facebook: FB_ICON, messenger: MSG_ICON };
 function socialLinks(cls = 'social') {
   const s = settings.social;
   const items = ['facebook', 'messenger', 'instagram', 'youtube'].filter((k) => s[k] && s[k].url);
-  return items.length ? `<ul class="${cls}">${items.map((k) => `<li>${ext(s[k].url, s[k].label, 'social-link')}</li>`).join('')}</ul>` : '';
+  const label = { facebook: 'Facebook', messenger: 'Messenger' };
+  return items.length ? `<ul class="${cls}">${items.map((k) => `<li>${ext(s[k].url, (ICONS[k] ? ICONS[k]() : '') + `<span>${esc(label[k] || s[k].label)}</span>`, 'social-link social-' + k)}</li>`).join('')}</ul>` : '';
 }
 function footer() {
   return `<footer class="site-footer"><div class="wrap footer-grid">
 <div class="footer-brand"><img src="${settings.logo.mark}" width="44" height="46" alt="" loading="lazy"><p class="footer-name">${esc(settings.siteName)}</p><p>${esc(federation.purpose)}</p></div>
 <nav aria-label="Footer"><h2 class="h-small">Explore</h2><ul class="footer-links">${ALL_PAGES.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
 <div><h2 class="h-small">Contact</h2><p><a class="email-link" href="mailto:${settings.email}">${settings.email}</a></p><p>${esc(settings.location)}</p>${socialLinks('social footer-social')}</div>
-</div><div class="wrap footer-base"><p>© ${new Date().getFullYear()} ${esc(settings.siteName)} (${settings.shortName}). Press reports are summarised with links to their original publishers.</p>${settings.preview ? '<p>Preview build for board review.</p>' : ''}</div></footer>`;
+</div><div class="wrap footer-base"><p>© ${new Date().getFullYear()} ${esc(settings.siteName)} (${settings.shortName}). Press reports are summarised with links to their original publishers.</p></div></footer>`;
 }
 
 const routes = [];
@@ -365,19 +373,19 @@ ${upcoming.length ? `<section class="section alt" aria-labelledby="next-h"><div 
 function federationPage() {
   const p = pages.federation;
   const people = federation.people
-    .map((m) => `<li class="person"><span class="avatar" aria-hidden="true">${esc(m.name.split(' ').map((w) => w[0]).join('').slice(0, 2))}</span><div><p class="person-name">${esc(m.name)}</p><p class="person-role">${esc(m.role)}</p><p class="muted small">${esc(m.note)}</p>${settings.preview && m.flag ? `<p class="flag">Check: ${esc(m.flag)}</p>` : ''}</div></li>`)
+    .map((m) => `<li class="person"><span class="avatar" aria-hidden="true">${esc(m.name.split(' ').map((w) => w[0]).join('').slice(0, 2))}</span><div><p class="person-name">${esc(m.name)}</p><p class="person-role">${esc(m.role)}</p><p class="muted small">${esc(m.note)}</p>${NOTES && m.flag ? `<p class="flag">Check: ${esc(m.flag)}</p>` : ''}</div></li>`)
     .join('');
   const tl = federation.timeline
     .map((t) => {
       const s = sources[t.source];
-      const src = s ? (s.url ? ext(s.url, esc(s.publisher), 'src-link') : `<span class="muted">${esc(s.publisher)}</span>`) : '';
-      return `<li class="tl-item"><p class="tl-year">${esc(t.year)}</p><div class="tl-body"><h3>${t.link ? `<a href="${t.link}">${esc(t.title)}</a>` : esc(t.title)}</h3><p>${esc(t.text)}</p>${src ? `<p class="tl-src">Source: ${src}</p>` : ''}${settings.preview && t.flag ? `<p class="flag">Check: ${esc(t.flag)}</p>` : ''}</div></li>`;
+      const src = s && s.url ? ext(s.url, esc(s.publisher), 'src-link') : '';
+      return `<li class="tl-item"><p class="tl-year">${esc(t.year)}</p><div class="tl-body"><h3>${t.link ? `<a href="${t.link}">${esc(t.title)}</a>` : esc(t.title)}</h3><p>${esc(t.text)}</p>${src ? `<p class="tl-src">Source: ${src}</p>` : ''}${NOTES && t.flag ? `<p class="flag">Check: ${esc(t.flag)}</p>` : ''}</div></li>`;
     })
     .join('');
   const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
 <section class="section"><div class="wrap two-col">
 <div><h2>Our purpose</h2><p class="big">${esc(federation.purpose)}</p><p class="muted small">${esc(federation.purposeSource)}</p></div>
-<aside class="panel"><h2 class="h-small">Federation publications</h2><p>Announcements, archive material and, once supplied, the federation’s approved governing documents.</p><p><a class="btn btn-navy" href="/articles/">Go to Articles</a></p></aside>
+<aside class="panel"><h2 class="h-small">Federation publications</h2><p>Federation announcements and archive material about bodybuilding in Belize.</p><p><a class="btn btn-navy" href="/articles/">Go to Articles</a></p></aside>
 </div></section>
 <section class="section alt" aria-labelledby="people-h"><div class="wrap"><h2 id="people-h">People</h2><p class="muted">${esc(federation.peopleNote)}</p><ul class="people">${people}</ul></div></section>
 <section class="section" aria-labelledby="tl-h"><div class="wrap"><h2 id="tl-h">Milestones</h2><p class="muted">Dated items from published sources. The 45th Mr. Belize in 2026 does not by itself establish the federation’s founding date.</p><ol class="timeline">${tl}</ol></div></section>`;
@@ -456,7 +464,7 @@ ${done.map((e, i) => `<section class="section ${i % 2 ? '' : 'alt'}" id="y-${e.s
 <p><a class="btn btn-navy" href="/competitions/${e.slug}/#results">Full placings</a></p></div></section>`).join('')}
 <section class="section" id="earlier" aria-labelledby="earlier-h"><div class="wrap"><h2 id="earlier-h">Earlier editions on record</h2>
 <div class="table-wrap"><table class="archive-table"><thead><tr><th scope="col">Date</th><th scope="col">Venue</th><th scope="col">Champion</th><th scope="col">Source</th></tr></thead>
-<tbody>${federation.earlierEditions.map((x) => `<tr><td><time datetime="${x.date}">${fmtDate(x.date)}</time></td><td>${esc(x.venue)}</td><td>${esc(x.champion || 'To be sourced')}<span class="note">${esc(x.note)}</span></td><td>${ext(sources[x.source].url, esc(sources[x.source].publisher))}</td></tr>`).join('')}</tbody></table></div>
+<tbody>${federation.earlierEditions.map((x) => `<tr><td><time datetime="${x.date}">${fmtDate(x.date)}</time></td><td>${esc(x.venue)}</td><td>${esc(x.champion || '—')}<span class="note">${esc(x.note)}</span></td><td>${ext(sources[x.source].url, esc(sources[x.source].publisher))}</td></tr>`).join('')}</tbody></table></div>
 <p class="muted small">${esc(federation.earlierEditionsNote)} Hold results sheets or programmes? <a href="${esc(mailto('Archive submission'))}">Send them to the federation</a>.</p></div></section>`;
   page({ route: '/results/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
 }
@@ -482,10 +490,10 @@ ${settings.social.messenger.url ? `<p class="small">Prefer Messenger? ${ext(sett
 <details><summary>Which event should I aim for?</summary><p>The national championship, Mr. Belize, is the federation’s main show. Recent editions were held at the Bliss in Belize City. See <a href="/competitions/">Competitions</a> for the next announced date.</p></details>
 <details><summary>Which divisions are offered?</summary><p>That depends on the edition. At <a href="/competitions/${latest.slug}/#results">${esc(latest.name)}</a> the divisions were: ${divisions.map(esc).join('; ')}. Ask the federation for the current list.</p></details>
 <details><summary>Who decides if I’m eligible?</summary><p>The federation confirms eligibility and entry for each event using its own requirements. Email <a href="mailto:${settings.email}">${settings.email}</a> before you commit to a show.</p></details>
-<details><summary>Do I need to be a member?</summary><p>Membership guidance will be published here once the federation approves it. Until then, ask in your first email.</p></details>
-<details><summary>How is judging done?</summary><p>Published results list placings and, for recent editions, points by division. Federation-approved judging guidance will be added to this page.</p></details>
+<details><summary>Do I need to be a member?</summary><p>Ask about membership in your first email to the federation.</p></details>
+<details><summary>How is judging done?</summary><p>Athletes are placed within each division, and recent results list the judges’ points. See the <a href="/results/">Results</a> page for examples, and ask the federation about the judging criteria for your division.</p></details>
 </div>
-<p class="muted small">This guide will grow as the federation supplies approved membership, judging and participation guidance.</p></div></section>`;
+</div></section>`;
   page({ route: '/athlete-guide/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
 }
 
@@ -576,7 +584,7 @@ function galleryPages() {
   const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
 <section class="section" aria-labelledby="latest-album-h"><div class="wrap feature-album">
 <a class="feature-album-media" href="/gallery/${latest.slug}/" tabindex="-1" aria-hidden="true">${thumb(latest.hero)}</a>
-<div><p class="kicker">Newest competition</p><h2 id="latest-album-h"><a href="/gallery/${latest.slug}/">${esc(latest.title)}</a></h2><p class="meta">${esc(latest.year)} · ${countMedia(latest)}</p><p>${esc(latest.summary)}</p><p><a class="btn btn-navy" href="/gallery/${latest.slug}/">Open the album</a></p></div>
+<div><p class="kicker">Newest competition</p><h2 id="latest-album-h"><a href="/gallery/${latest.slug}/">${esc(latest.title)}</a></h2><p class="meta">${[latest.year, countMedia(latest)].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(latest.summary)}</p><p><a class="btn btn-navy" href="/gallery/${latest.slug}/">Open the album</a></p></div>
 </div></section>
 <section class="section alt" aria-labelledby="albums-h"><div class="wrap"><h2 id="albums-h">Albums</h2><div class="grid cards-3">${sortedAlbums.map(albumCard).join('')}</div></div></section>
 <section class="section" id="video" aria-labelledby="video-h" tabindex="-1"><div class="wrap"><h2 id="video-h">Video</h2>
@@ -599,7 +607,7 @@ function galleryPages() {
       })
       .join('');
     const hasVideo = a.photos.some((x) => x.type === 'video');
-    const b = `${pageHero({ hero: heroes[a.hero], title: a.title, kicker: `<a href="/gallery/">Photos &amp; Video</a> · ${esc(a.year)}`, intro: '', crumbsHtml: crumbs([['Home', '/'], ['Photos & Video', '/gallery/'], [a.title, route]]) })}
+    const b = `${pageHero({ hero: heroes[a.hero], title: a.title, kicker: `<a href="/gallery/">Photos &amp; Video</a>${a.year ? ' · ' + esc(a.year) : ''}`, intro: '', crumbsHtml: crumbs([['Home', '/'], ['Photos & Video', '/gallery/'], [a.title, route]]) })}
 <section class="section"><div class="wrap">
 <div class="narrow-left"><p class="big">${esc(a.intro)}</p><p class="meta">${countMedia(a)}</p>${ev ? `<p>Edition: <a href="/competitions/${ev.slug}/">${esc(ev.name)}</a> · <a href="/competitions/${ev.slug}/#results">results</a></p>` : ''}</div>
 <ul class="thumb-grid${a.photos.length === 1 ? ' single' : ''}" data-gallery aria-label="${esc(a.title)}: ${hasVideo ? 'photos and video' : 'photographs'}">${grid}</ul>
@@ -656,7 +664,7 @@ function contactPage() {
 <ul class="topic-list">${topics.map(([t, subj, d, bodyText]) => `<li><a class="topic" href="${esc(mailto(subj, bodyText))}"><span class="topic-t">${t}</span><span class="topic-d">${d}</span></a></li>`).join('')}</ul></div>
 <aside class="panel"><h2 class="h-small">Follow the federation</h2>${socialLinks('social stacked') || '<p>Social profiles will be listed here once confirmed.</p>'}
 <p class="small muted">${esc(settings.facebookPageName)} on Facebook.</p>
-<h2 class="h-small">Share this site</h2><p class="small">Every edition, article, story, album and video has its own link. Use the Share buttons on those pages to send them on Facebook, Messenger or WhatsApp.</p></aside>
+<h2 class="h-small">Share this site</h2><p class="small">Every edition, article, story, album and video has its own link. Use the Share buttons on those pages to send them on Facebook or WhatsApp, or copy the link.</p></aside>
 </div></section>`;
   page({ route: '/contact/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
 }

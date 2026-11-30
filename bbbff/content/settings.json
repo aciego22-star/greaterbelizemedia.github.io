@@ -25,10 +25,19 @@
       "label": "Messenger",
       "verification": "Derived from the Facebook page username. Test from a phone before launch."
     },
-    "instagram": { "url": "", "label": "Instagram", "verification": "Not supplied" },
-    "youtube": { "url": "", "label": "YouTube", "verification": "Not supplied" }
+    "instagram": {
+      "url": "",
+      "label": "Instagram",
+      "verification": "Not supplied"
+    },
+    "youtube": {
+      "url": "",
+      "label": "YouTube",
+      "verification": "Not supplied"
+    }
   },
   "baseUrl": "",
   "preview": true,
-  "lastContentReview": "2026-11-29"
+  "lastContentReview": "2026-11-29",
+  "showEditorialNotes": false
 }

@@ -92,7 +92,11 @@ const shell = `<!DOCTYPE html>
   };
   const render = () => {
     const { name, anchor } = parse();
-    if (name === current) { scrollToAnchor(anchor); return; }
+    if (name === current) {
+      const t = anchor && document.getElementById(anchor);
+      if (t && t.classList.contains('thumb')) { t.click(); return; } // a photo or video link on the album already open
+      scrollToAnchor(anchor); return;
+    }
     const p = PAGES[name];
     current = name;
     document.body.className = p.bodyClass;

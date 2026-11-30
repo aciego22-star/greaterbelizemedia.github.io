@@ -452,3 +452,24 @@ html:not(.js) .carousel-controls { display: none; }
 .slide-text { pointer-events: none; }
 .slide-text a, .slide-text button { pointer-events: auto; }
 .slide { cursor: pointer; }
+
+/* Compact carousel controls: small visible discs and bars, 44px tap areas kept */
+.carousel-controls { gap: 0.1rem; bottom: 0.7rem; }
+.cc-btn { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; border-radius: 0; }
+.cc-btn svg { width: 30px; height: 30px; padding: 7px; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); background: rgba(6,14,32,0.5); }
+.cc-btn:hover { background: transparent; color: #fff; }
+.cc-btn:hover svg, .cc-btn:focus-visible svg { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.cc-dot { width: 24px; height: 44px; }
+.cc-dot::after { left: 4px; right: 4px; top: 20px; height: 3px; }
+@media (max-width: 700px) { .carousel-controls { bottom: 0.4rem; } .slide-text { bottom: 3.6rem; } }
+
+/* Touch screens: dropdowns open on tap only (hover-reveal can swallow the first tap on iPad) */
+@media (min-width: 1024px) and (hover: none) {
+  .has-sub:hover .sub, .js .has-sub:hover .sub { display: none; }
+  .sub-toggle[aria-expanded="true"] + .sub, .js .sub-toggle[aria-expanded="true"] + .sub { display: block; }
+}
+
+/* Social buttons with brand marks */
+.social-link { gap: 0.5rem; padding: 0.35rem 1rem 0.35rem 0.45rem; }
+.social-link svg { width: 26px; height: 26px; flex: none; }
+.share-btn svg { width: 18px; height: 18px; margin-right: 0.4rem; flex: none; }

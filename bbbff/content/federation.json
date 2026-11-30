@@ -19,12 +19,12 @@
     {
       "name": "Randy Hyde",
       "role": "Former Mr. Belize champion",
-      "note": "Appeared alongside federation officers in the September 2026 interview. Executive title to be confirmed.",
+      "note": "Appeared alongside federation officers on Open Your Eyes, September 2026.",
       "source": "gbm-2026-road-to-crown",
       "flag": "Request board-approved executive title before listing him as an officer."
     }
   ],
-  "peopleNote": "Names and titles as introduced in the September 2026 Open Your Eyes interview. The board-approved current roster and photographs are pending.",
+  "peopleNote": "Names and titles as introduced on Greater Belize Media’s Open Your Eyes, September 2026.",
   "timeline": [
     {
       "year": "2013",
@@ -50,7 +50,7 @@
     {
       "year": "2021",
       "title": "A new home",
-      "text": "The federation moves its gym and offices to the Marion Jones Sporting Complex. Visiting arrangements today are still to be confirmed.",
+      "text": "The federation moves its gym and offices to the Marion Jones Sporting Complex.",
       "source": "location-2021",
       "flag": "Source link to be supplied"
     },
@@ -93,7 +93,7 @@
       "date": "2022-11-26",
       "venue": "Ramada Belize City Princess Hotel, Queens Room",
       "champion": "",
-      "note": "Federation announcement. Results to be sourced.",
+      "note": "Federation announcement for that edition.",
       "source": "amandala-2022-announcement"
     },
     {
@@ -114,5 +114,5 @@
       "link": "/whats-new/mr-belize-welterweights-2013/"
     }
   ],
-  "earlierEditionsNote": "Historical sources also mention the 2010 champion and 2016 divisions. Full edition pages will follow once originals are verified."
+  "earlierEditionsNote": "More past editions will be added as records are gathered."
 }

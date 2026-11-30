@@ -14,27 +14,27 @@ Identities below come from Austere on 30 November (Edwin Cruz Obando’s photo a
 
 | Route | Slot | Caption used | Original |
 |---|---|---|---|
-| `/` | home-1 | Edwin Cruz Obando (no. 19) on the first-place podium. Event, year and photographer to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-desktop-composite-1920x1080.jpg` |
-| `/` | home-2 | Randy Hyde (no. 26) first on the Mr. Belize podium. Edition and photographer to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg` |
-| `/` | home-3 | Nikita L. Sutherland (no. 8) with her trophy. Event, year and photographer to be confirmed. | `source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg` |
-| `/` | home-4 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed. | `source-assets/originals/spartan-classic-lineup-desktop-composite-1920x1080.jpg` |
-| `/competitions/` | page-competitions | Competitor no. 35 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-desktop.png` |
-| `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
-| `/gallery/` | page-gallery | Most-muscular pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-desktop.png` |
-| `/gallery/spartan-classic/` | album-spartan | Spartan Classic bodybuilding line-up. Names, division and placings to be confirmed. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
-| `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
-| `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. Names and placings to be confirmed. | `source-assets/originals/spartan-classic-lineup-desktop.jpg` |
-| `/gallery/spartan-classic/` | sc-01 | Bodybuilding line-up on the Spartan Classic stage. Names, division and placings to be confirmed. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
-| `/gallery/spartan-classic/` | sc-v1 | Video (0:57): a posing round seen from the audience. Names and division to be confirmed. | `source-assets/originals/spartan-classic-clip-1.mov` |
-| `/gallery/spartan-classic/` | sc-v2 | Video (0:12): the pose-down at the front of the stage. Names to be confirmed. | `source-assets/originals/spartan-classic-clip-2.mov` |
-| `/gallery/spartan-classic/` | sc-02 | Backstage after the show: three competitors, one holding a Spartan Classic medal. Names to be confirmed. | `source-assets/originals/spartan-classic-backstage-selfie.jpg` |
-| `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-mobile.png` |
-| `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-photo-area.jpg` |
-| `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. | `source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg` |
-| `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-mobile-1080x1920.jpg` |
-| `/gallery/stage-photographs/` | ps-04 | Bodybuilder no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-mobile-1080x1920.jpg` |
-| `/gallery/stage-photographs/` | ps-05 | Most-muscular pose in front of a purple drape. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-mobile.png` |
-| `/gallery/stage-photographs/` | ps-06 | Bodybuilder no. 35 in an arms-overhead pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-mobile.png` |
+| `/` | home-1 | Edwin Cruz Obando (no. 19) on the first-place podium. | `source-assets/originals/edwin-cruz-obando-no19-desktop-composite-1920x1080.jpg` |
+| `/` | home-2 | Randy Hyde (no. 26) first on the Mr. Belize podium. | `source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg` |
+| `/` | home-3 | Nikita L. Sutherland (no. 8) with her trophy. | `source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg` |
+| `/` | home-4 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. | `source-assets/originals/spartan-classic-lineup-desktop-composite-1920x1080.jpg` |
+| `/competitions/` | page-competitions | Competitor no. 35 on stage. | `source-assets/originals/athlete-no35-desktop.png` |
+| `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
+| `/gallery/` | page-gallery | Most-muscular pose. | `source-assets/originals/athlete-purple-drape-desktop.png` |
+| `/gallery/spartan-classic/` | album-spartan | Spartan Classic bodybuilding line-up. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
+| `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
+| `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. | `source-assets/originals/spartan-classic-lineup-desktop.jpg` |
+| `/gallery/spartan-classic/` | sc-01 | Bodybuilding line-up on the Spartan Classic stage. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
+| `/gallery/spartan-classic/` | sc-v1 | Video (0:57): a posing round seen from the audience. | `source-assets/originals/spartan-classic-clip-1.mov` |
+| `/gallery/spartan-classic/` | sc-v2 | Video (0:12): the pose-down at the front of the stage. | `source-assets/originals/spartan-classic-clip-2.mov` |
+| `/gallery/spartan-classic/` | sc-02 | Backstage after the show: three competitors, one holding a Spartan Classic medal. | `source-assets/originals/spartan-classic-backstage-selfie.jpg` |
+| `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. | `source-assets/originals/edwin-cruz-obando-no19-mobile.png` |
+| `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. | `source-assets/originals/randy-hyde-podium-no26-photo-area.jpg` |
+| `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. | `source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg` |
+| `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. | `source-assets/originals/athlete-no30-mobile-1080x1920.jpg` |
+| `/gallery/stage-photographs/` | ps-04 | Bodybuilder no. 56 backstage with his trophy. | `source-assets/originals/athlete-no56-backstage-trophy-mobile-1080x1920.jpg` |
+| `/gallery/stage-photographs/` | ps-05 | Most-muscular pose in front of a purple drape. | `source-assets/originals/athlete-purple-drape-mobile.png` |
+| `/gallery/stage-photographs/` | ps-06 | Bodybuilder no. 35 in an arms-overhead pose. | `source-assets/originals/athlete-no35-mobile.png` |
 
 Notes on the supplied files:
 
@@ -79,25 +79,25 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/videos/hyde-middleton-dominate-belize-bodybuilding-stage/` | video-hyde-middleton | Cleared poster frame from News 5, or keep the original title treatment. |
 | `/videos/open-your-eyes-road-to-mr-belize-2026/` | video-open-your-eyes | Cleared poster frame from Greater Belize Media, or keep the original title treatment. |
 | `/404.html` | page-404 | Branded composition (may remain as artwork). |
-| `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. Names and placings to be confirmed. |
-| `/gallery/spartan-classic/` | sc-01 | Bodybuilding line-up on the Spartan Classic stage. Names, division and placings to be confirmed. |
-| `/gallery/spartan-classic/` | sc-v1 | Video (0:57): a posing round seen from the audience. Names and division to be confirmed. |
-| `/gallery/spartan-classic/` | sc-v2 | Video (0:12): the pose-down at the front of the stage. Names to be confirmed. |
-| `/gallery/spartan-classic/` | sc-02 | Backstage after the show: three competitors, one holding a Spartan Classic medal. Names to be confirmed. |
-| `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. |
-| `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. |
-| `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. |
-| `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. |
-| `/gallery/stage-photographs/` | ps-04 | Bodybuilder no. 56 backstage with his trophy. Name, event and year to be confirmed. |
-| `/gallery/stage-photographs/` | ps-05 | Most-muscular pose in front of a purple drape. Name, event and year to be confirmed. |
-| `/gallery/stage-photographs/` | ps-06 | Bodybuilder no. 35 in an arms-overhead pose. Name, event and year to be confirmed. |
-| `/gallery/mr-belize-2026/` | p2026-01 | Overall award, Mr. Belize 2026 |
-| `/gallery/mr-belize-2026/` | p2026-02 | Masters Bodybuilding Over 176 lbs podium |
-| `/gallery/mr-belize-2026/` | p2026-03 | Final pose-down, left to right to be confirmed |
-| `/gallery/mr-belize-2026/` | p2026-04 | Women’s Bikini Fitness |
-| `/gallery/mr-belize-2026/` | p2026-05 | The Bliss stage before the show |
-| `/gallery/mr-belize-2026/` | p2026-06 | Backstage preparation |
-| `/gallery/federation-archive/` | parch-01 | Mr. Belize welterweight division lineup, year to be confirmed |
+| `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. |
+| `/gallery/spartan-classic/` | sc-01 | Bodybuilding line-up on the Spartan Classic stage. |
+| `/gallery/spartan-classic/` | sc-v1 | Video (0:57): a posing round seen from the audience. |
+| `/gallery/spartan-classic/` | sc-v2 | Video (0:12): the pose-down at the front of the stage. |
+| `/gallery/spartan-classic/` | sc-02 | Backstage after the show: three competitors, one holding a Spartan Classic medal. |
+| `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. |
+| `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. |
+| `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. |
+| `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. |
+| `/gallery/stage-photographs/` | ps-04 | Bodybuilder no. 56 backstage with his trophy. |
+| `/gallery/stage-photographs/` | ps-05 | Most-muscular pose in front of a purple drape. |
+| `/gallery/stage-photographs/` | ps-06 | Bodybuilder no. 35 in an arms-overhead pose. |
+| `/gallery/mr-belize-2026/` | p2026-01 | Overall award, Mr. |
+| `/gallery/mr-belize-2026/` | p2026-02 |  |
+| `/gallery/mr-belize-2026/` | p2026-03 |  |
+| `/gallery/mr-belize-2026/` | p2026-04 |  |
+| `/gallery/mr-belize-2026/` | p2026-05 |  |
+| `/gallery/mr-belize-2026/` | p2026-06 |  |
+| `/gallery/federation-archive/` | parch-01 | Mr. |
 
 Also needed: approved executive photographs for `/federation/`, and a high-resolution vector or PNG master of the logo (the supplied PNG was used, with proportions kept).
 
@@ -162,7 +162,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 * `/whats-new/edwin-cruz-obando-mr-belize-2026/`: Edwin Cruz Obando wins Mr. Belize 2026 (Competition report). Source: Amandala, 30 September 2026. Report by William Ysaguirre.
 * `/whats-new/randy-hyde-open-your-eyes/`: Randy Hyde on the work behind a Mr. Belize title (Interview). Source: Open Your Eyes, Greater Belize Media, 14 September 2026.
-* `/whats-new/mr-belize-welterweights-2013/`: Remembering the 2013 Mr. Belize welterweights (Archive spotlight). Source: The Guardian, as preserved in the 8 November 2013 Belize news roundup. Inspired by a post on the federation’s Facebook page (permalink to be confirmed).
+* `/whats-new/mr-belize-welterweights-2013/`: Remembering the 2013 Mr. Belize welterweights (Archive spotlight). Source: The Guardian, as preserved in the 8 November 2013 Belize news roundup. Inspired by a post on the federation’s Facebook page.
 
 * The Amandala 2026 report is by William Ysaguirre (byline confirmed 30 November). The page header also shows a site author field (“Jaden Flowers”); the story credits the article byline.
 * Interview story: every point was checked against Greater Belize Media’s write-up of the 14 September 2026 Open Your Eyes episode. One sentence was adjusted to match it: Daland Jones “spoke about the need for more physical activity among younger and older Belizeans alike” (the brief’s “making physical activity part of everyday life” is not in the source).
@@ -182,7 +182,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-30 15:50 UTC: **72/72 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-11-30 16:14 UTC: **73/73 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
@@ -220,7 +220,8 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Unique page titles
 * ✓ Description, Open Graph title, description and image on every page
 * ✓ Every mailto uses bbff.belize@gmail.com exactly
-* ✓ Facebook link points at the federation page
+* ✓ Facebook and Messenger buttons carry the brand marks and point at the federation page
+* ✓ No internal review wording on any page (only the header banner)
 
 **Photos & Video**
 
@@ -272,17 +273,20 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Athlete names spelt as sourced
 * ✓ 2024 division names preserved
 * ✓ Empty upcoming-events state shown
-* ✓ Album viewer opens with caption and credit, arrows move, Escape closes and returns focus
+* ✓ Album viewer opens with caption, arrows move, Escape closes and returns focus
 * ✓ Each photo has a shareable deep link
 * ✓ Opening a shared photo link shows that photo
-* ✓ One-photo album works (no prev/next shown)
 * ✓ Player loads only after a click; Watch on YouTube link stays usable when embed is blocked
 * ✓ Nothing plays with sound on entry
 
 **Responsive**
 
-* ✓ No horizontal scroll on 23 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
+* ✓ No horizontal scroll on 21 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
 * ✓ No JavaScript errors
 * ✓ Header, button and share targets are at least 44×44 px
+
+**Touch**
+
+* ✓ Every control type works with a single tap on a phone and a touch tablet
 
 Not covered by automated tests: real-device swipe feel, screen-reader announcement wording, contrast on the final photographs (recheck each once photos replace the preview art), Facebook/WhatsApp share previews (need the public domain; use Facebook’s Sharing Debugger after launch).

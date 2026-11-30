@@ -4,7 +4,7 @@
     "slug": "mr-belize-2026",
     "name": "Mr. Belize 2026",
     "series": "Mr. Belize",
-    "edition": "45th edition, as described in the pre-event interview",
+    "edition": "45th edition",
     "date": "2026-09-19",
     "time": "",
     "venue": "Bliss Institute for the Performing Arts",
@@ -19,38 +19,145 @@
       "Ahead of the show, Greater Belize Media’s Open Your Eyes described the championship as the 45th Mr. Belize competition and listed admission at $20 for adults and $10 for children 12 and under."
     ],
     "resultsStatus": "reported",
-    "resultsNote": "Placings and points as reported by Amandala. A federation-issued score sheet has not yet been supplied.",
+    "resultsNote": "Placings and points as reported by Amandala.",
     "divisions": [
-      { "name": "Overall Mr. Belize (final pose-down)", "results": [
-        { "place": "1", "athlete": "Edwin Cruz Obando" },
-        { "place": "2", "athlete": "Randy Hyde", "note": "Reported as the second choice of the judges" },
-        { "place": "3", "athlete": "David Requeña" } ] },
-      { "name": "Junior Men’s Physique", "results": [
-        { "place": "1", "athlete": "Kareem Middleton", "points": "6" },
-        { "place": "2", "athlete": "Heron Miranda", "points": "16", "flag": "Spelling to confirm. A Herson Miranda appears in 2018 and 2019 reports." },
-        { "place": "3", "athlete": "Chris Sosa", "points": "17" },
-        { "place": "4", "athlete": "Raul Keme", "points": "22" } ] },
-      { "name": "Muscular Men’s Physique", "results": [
-        { "place": "1", "athlete": "Angel Cassasola", "points": "6", "flag": "Spelling to confirm" },
-        { "place": "2", "athlete": "Jose Ramirez Herrera", "points": "12" },
-        { "place": "3", "athlete": "Gianni Jones", "points": "18" } ] },
-      { "name": "Women’s Bikini Fitness", "results": [
-        { "place": "1", "athlete": "Keera Ford", "points": "9", "note": "Uncontested" } ] },
-      { "name": "Junior Men’s Bodybuilding", "results": [
-        { "place": "1", "athlete": "Edwin Cruz Obando", "note": "Uncontested" } ] },
-      { "name": "Masters Bodybuilding Under 176 lbs", "results": [
-        { "place": "1", "athlete": "David Requeña", "points": "13" },
-        { "place": "2", "athlete": "Jerome Ali", "points": "14" },
-        { "place": "3", "athlete": "Jose Alvarenga", "points": "27" } ] },
-      { "name": "Masters Bodybuilding Over 176 lbs", "results": [
-        { "place": "1", "athlete": "Randy Hyde", "points": "12" },
-        { "place": "2", "athlete": "Earl Lombardo", "points": "15" },
-        { "place": "3", "athlete": "Kevin Alvarez", "points": "27" } ] }
+      {
+        "name": "Overall Mr. Belize (final pose-down)",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Edwin Cruz Obando"
+          },
+          {
+            "place": "2",
+            "athlete": "Randy Hyde",
+            "note": "Reported as the second choice of the judges"
+          },
+          {
+            "place": "3",
+            "athlete": "David Requeña"
+          }
+        ]
+      },
+      {
+        "name": "Junior Men’s Physique",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Kareem Middleton",
+            "points": "6"
+          },
+          {
+            "place": "2",
+            "athlete": "Heron Miranda",
+            "points": "16",
+            "flag": "Spelling to confirm. A Herson Miranda appears in 2018 and 2019 reports."
+          },
+          {
+            "place": "3",
+            "athlete": "Chris Sosa",
+            "points": "17"
+          },
+          {
+            "place": "4",
+            "athlete": "Raul Keme",
+            "points": "22"
+          }
+        ]
+      },
+      {
+        "name": "Muscular Men’s Physique",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Angel Cassasola",
+            "points": "6",
+            "flag": "Spelling to confirm"
+          },
+          {
+            "place": "2",
+            "athlete": "Jose Ramirez Herrera",
+            "points": "12"
+          },
+          {
+            "place": "3",
+            "athlete": "Gianni Jones",
+            "points": "18"
+          }
+        ]
+      },
+      {
+        "name": "Women’s Bikini Fitness",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Keera Ford",
+            "points": "9",
+            "note": "Uncontested"
+          }
+        ]
+      },
+      {
+        "name": "Junior Men’s Bodybuilding",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Edwin Cruz Obando",
+            "note": "Uncontested"
+          }
+        ]
+      },
+      {
+        "name": "Masters Bodybuilding Under 176 lbs",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "David Requeña",
+            "points": "13"
+          },
+          {
+            "place": "2",
+            "athlete": "Jerome Ali",
+            "points": "14"
+          },
+          {
+            "place": "3",
+            "athlete": "Jose Alvarenga",
+            "points": "27"
+          }
+        ]
+      },
+      {
+        "name": "Masters Bodybuilding Over 176 lbs",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Randy Hyde",
+            "points": "12"
+          },
+          {
+            "place": "2",
+            "athlete": "Earl Lombardo",
+            "points": "15"
+          },
+          {
+            "place": "3",
+            "athlete": "Kevin Alvarez",
+            "points": "27"
+          }
+        ]
+      }
     ],
     "spectatorInfo": "Admission was listed at $20 for adults and $10 for children 12 and under in the pre-event interview.",
-    "sources": ["amandala-2026-results", "gbm-2026-road-to-crown"],
+    "sources": [
+      "amandala-2026-results",
+      "gbm-2026-road-to-crown"
+    ],
     "hero": "event-2026",
-    "flags": ["The 45th edition is the interviewer’s description and does not establish the federation’s founding date.", "Division names are as printed by Amandala; confirm against the official score sheet."]
+    "flags": [
+      "The 45th edition is the interviewer’s description and does not establish the federation’s founding date.",
+      "Division names are as printed by Amandala; confirm against the official score sheet."
+    ]
   },
   {
     "id": "mr-belize-2025",
@@ -71,31 +178,110 @@
       "Kareem Middleton took Men’s Physique, and Edwin Cruz of Orange Walk won the Junior Division, a year before his overall title. News 5 spoke with Hyde and Middleton after the show."
     ],
     "resultsStatus": "reported",
-    "resultsNote": "Placings and points as reported by Amandala. A federation-issued score sheet has not yet been supplied.",
+    "resultsNote": "Placings and points as reported by Amandala.",
     "divisions": [
-      { "name": "Open Competition", "results": [
-        { "place": "1", "athlete": "Randy Hyde", "points": "16" },
-        { "place": "2", "athlete": "Godfrey Alford", "points": "18" },
-        { "place": "3", "athlete": "Yvon Noralez", "points": "20" },
-        { "place": "4", "athlete": "Edwin Cruz", "points": "36" },
-        { "place": "5", "athlete": "David Requeña", "points": "45" },
-        { "place": "6", "athlete": "Kevin Alvarez", "points": "54" } ] },
-      { "name": "Men’s Physique", "results": [
-        { "place": "1", "athlete": "Kareem Middleton", "points": "6" },
-        { "place": "2", "athlete": "Marcos Garcia", "points": "13" },
-        { "place": "3", "athlete": "Erin Walford", "points": "20", "flag": "Spelled Erinn Walford in the 2018 report; confirm" },
-        { "place": "4", "athlete": "Aldair Hernandez", "points": "23" },
-        { "place": "5", "athlete": "Josue Joel", "points": "28" } ] },
-      { "name": "Junior Division", "results": [
-        { "place": "1", "athlete": "Edwin Cruz", "points": "3", "note": "Orange Walk" } ] },
-      { "name": "Masters Division", "results": [
-        { "place": "1", "athlete": "Randy Hyde", "points": "9" },
-        { "place": "2", "athlete": "Kevin Alvarez", "points": "18" } ] }
+      {
+        "name": "Open Competition",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Randy Hyde",
+            "points": "16"
+          },
+          {
+            "place": "2",
+            "athlete": "Godfrey Alford",
+            "points": "18"
+          },
+          {
+            "place": "3",
+            "athlete": "Yvon Noralez",
+            "points": "20"
+          },
+          {
+            "place": "4",
+            "athlete": "Edwin Cruz",
+            "points": "36"
+          },
+          {
+            "place": "5",
+            "athlete": "David Requeña",
+            "points": "45"
+          },
+          {
+            "place": "6",
+            "athlete": "Kevin Alvarez",
+            "points": "54"
+          }
+        ]
+      },
+      {
+        "name": "Men’s Physique",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Kareem Middleton",
+            "points": "6"
+          },
+          {
+            "place": "2",
+            "athlete": "Marcos Garcia",
+            "points": "13"
+          },
+          {
+            "place": "3",
+            "athlete": "Erin Walford",
+            "points": "20",
+            "flag": "Spelled Erinn Walford in the 2018 report; confirm"
+          },
+          {
+            "place": "4",
+            "athlete": "Aldair Hernandez",
+            "points": "23"
+          },
+          {
+            "place": "5",
+            "athlete": "Josue Joel",
+            "points": "28"
+          }
+        ]
+      },
+      {
+        "name": "Junior Division",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Edwin Cruz",
+            "points": "3",
+            "note": "Orange Walk"
+          }
+        ]
+      },
+      {
+        "name": "Masters Division",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Randy Hyde",
+            "points": "9"
+          },
+          {
+            "place": "2",
+            "athlete": "Kevin Alvarez",
+            "points": "18"
+          }
+        ]
+      }
     ],
     "spectatorInfo": "",
-    "sources": ["amandala-2025-results", "gbm-2025-hyde-middleton"],
+    "sources": [
+      "amandala-2025-results",
+      "gbm-2025-hyde-middleton"
+    ],
     "hero": "event-2025",
-    "flags": ["Amandala names the organiser as the “Belize Bodybuilding and Body Fitness Federation”; confirm the federation’s preferred name for citations."]
+    "flags": [
+      "Amandala names the organiser as the “Belize Bodybuilding and Body Fitness Federation”; confirm the federation’s preferred name for citations."
+    ]
   },
   {
     "id": "mr-belize-2024",
@@ -118,37 +304,128 @@
     "resultsStatus": "reported",
     "resultsNote": "Division names and placings as reported by Amandala. Points were not published.",
     "divisions": [
-      { "name": "Open Men’s category", "results": [
-        { "place": "1", "athlete": "Randy Hyde" },
-        { "place": "2", "athlete": "Roger Ventura Chamel" },
-        { "place": "3", "athlete": "Edwin Arzu" } ] },
-      { "name": "Master Men’s Bodybuilding", "results": [
-        { "place": "1", "athlete": "Randy Hyde" },
-        { "place": "2", "athlete": "Edwin Arzu" },
-        { "place": "3", "athlete": "Kevin Alvarez" } ] },
-      { "name": "Junior Men’s Bodybuilding", "results": [
-        { "place": "1", "athlete": "Edwin Cruz Obando" },
-        { "place": "2", "athlete": "Adrian Cal" } ] },
-      { "name": "Men’s Physique Class A – up to 5′6″", "results": [
-        { "place": "1", "athlete": "Jose Ramirez Herrera" },
-        { "place": "2", "athlete": "Christian Corado" },
-        { "place": "3", "athlete": "Kareem Middleton" } ] },
-      { "name": "Men’s Physique Class B – over 5′6″", "results": [
-        { "place": "1", "athlete": "Godfrey Davis" },
-        { "place": "2", "athlete": "Marcos Garcia" },
-        { "place": "3", "athlete": "Roy Cardinal" } ] },
-      { "name": "Mr. Belize Men’s Physique Overall", "results": [
-        { "place": "1", "athlete": "Jose Ramirez Herrera" },
-        { "place": "2", "athlete": "Godfrey Davis" } ] },
-      { "name": "Most Improved Bodybuilder", "results": [
-        { "place": "Award", "athlete": "Roger Ventura Chamel" } ] },
-      { "name": "Miss Bikini Physique Fitness category", "results": [
-        { "place": "Listed", "athlete": "Juliet Baptist", "note": "Hill’s View Gym, Santa Elena. No placing published." } ] }
+      {
+        "name": "Open Men’s category",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Randy Hyde"
+          },
+          {
+            "place": "2",
+            "athlete": "Roger Ventura Chamel"
+          },
+          {
+            "place": "3",
+            "athlete": "Edwin Arzu"
+          }
+        ]
+      },
+      {
+        "name": "Master Men’s Bodybuilding",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Randy Hyde"
+          },
+          {
+            "place": "2",
+            "athlete": "Edwin Arzu"
+          },
+          {
+            "place": "3",
+            "athlete": "Kevin Alvarez"
+          }
+        ]
+      },
+      {
+        "name": "Junior Men’s Bodybuilding",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Edwin Cruz Obando"
+          },
+          {
+            "place": "2",
+            "athlete": "Adrian Cal"
+          }
+        ]
+      },
+      {
+        "name": "Men’s Physique Class A – up to 5′6″",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Jose Ramirez Herrera"
+          },
+          {
+            "place": "2",
+            "athlete": "Christian Corado"
+          },
+          {
+            "place": "3",
+            "athlete": "Kareem Middleton"
+          }
+        ]
+      },
+      {
+        "name": "Men’s Physique Class B – over 5′6″",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Godfrey Davis"
+          },
+          {
+            "place": "2",
+            "athlete": "Marcos Garcia"
+          },
+          {
+            "place": "3",
+            "athlete": "Roy Cardinal"
+          }
+        ]
+      },
+      {
+        "name": "Mr. Belize Men’s Physique Overall",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Jose Ramirez Herrera"
+          },
+          {
+            "place": "2",
+            "athlete": "Godfrey Davis"
+          }
+        ]
+      },
+      {
+        "name": "Most Improved Bodybuilder",
+        "results": [
+          {
+            "place": "Award",
+            "athlete": "Roger Ventura Chamel"
+          }
+        ]
+      },
+      {
+        "name": "Miss Bikini Physique Fitness category",
+        "results": [
+          {
+            "place": "Listed",
+            "athlete": "Juliet Baptist",
+            "note": "Hill’s View Gym, Santa Elena. No placing published."
+          }
+        ]
+      }
     ],
     "spectatorInfo": "",
-    "sources": ["amandala-2024-results"],
+    "sources": [
+      "amandala-2024-results"
+    ],
     "hero": "event-2024",
-    "flags": ["Juliet Baptist’s placing was not published; confirm before describing her as a winner."]
+    "flags": [
+      "Juliet Baptist’s placing was not published; confirm before describing her as a winner."
+    ]
   },
   {
     "id": "central-american-championships-2019",
@@ -159,7 +436,7 @@
     "date": "2019-05-19",
     "dateDisplay": "May 2019",
     "time": "",
-    "venue": "Venue to be confirmed",
+    "venue": "Belize City",
     "city": "Belize City",
     "status": "completed",
     "champion": "Nikita L. Sutherland and Herson P. Miranda",
@@ -170,18 +447,53 @@
       "Two Belizeans took gold at home. Nikita L. Sutherland won Junior Bikini and Herson P. Miranda won Men’s Physique. The IFBB report lists Guatemala, Nicaragua and Costa Rica as the leading teams."
     ],
     "resultsStatus": "selected",
-    "resultsNote": "Selected results for Belizean athletes, summarised from the IFBB report. Full category results are on the IFBB site.",
+    "resultsNote": "Selected results for Belizean athletes, summarised from the IFBB report.",
     "divisions": [
-      { "name": "Junior Bikini", "results": [ { "place": "1", "athlete": "Nikita L. Sutherland", "note": "Belize" } ] },
-      { "name": "Men’s Physique", "results": [ { "place": "1", "athlete": "Herson P. Miranda", "note": "Belize" } ] },
-      { "name": "Team classification", "results": [
-        { "place": "1", "athlete": "Guatemala" },
-        { "place": "2", "athlete": "Nicaragua" },
-        { "place": "3", "athlete": "Costa Rica" } ] }
+      {
+        "name": "Junior Bikini",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Nikita L. Sutherland",
+            "note": "Belize"
+          }
+        ]
+      },
+      {
+        "name": "Men’s Physique",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Herson P. Miranda",
+            "note": "Belize"
+          }
+        ]
+      },
+      {
+        "name": "Team classification",
+        "results": [
+          {
+            "place": "1",
+            "athlete": "Guatemala"
+          },
+          {
+            "place": "2",
+            "athlete": "Nicaragua"
+          },
+          {
+            "place": "3",
+            "athlete": "Costa Rica"
+          }
+        ]
+      }
     ],
     "spectatorInfo": "",
-    "sources": ["ifbb-2019-central-american"],
+    "sources": [
+      "ifbb-2019-central-american"
+    ],
     "hero": "event-2019",
-    "flags": ["The day (19 May) comes from a search summary of the IFBB report; confirm the date and venue with the federation."]
+    "flags": [
+      "The day (19 May) comes from a search summary of the IFBB report; confirm the date and venue with the federation."
+    ]
   }
 ]

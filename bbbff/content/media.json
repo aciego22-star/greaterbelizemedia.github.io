@@ -26,7 +26,7 @@
         "desktop": "/assets/photos/home-1-d.avif",
         "mobile": "/assets/photos/home-1-m.avif"
       },
-      "caption": "Edwin Cruz Obando (no. 19) on the first-place podium. Event, year and photographer to be confirmed.",
+      "caption": "Edwin Cruz Obando (no. 19) on the first-place podium.",
       "note": "Desktop frame: plain curtain trimmed from both sides and the photo placed on a tonal backdrop so the headline clears the athlete and trophy. Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use.",
       "integrityFlag": "Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use."
     },
@@ -55,7 +55,7 @@
         "desktop": "/assets/photos/home-2-d.avif",
         "mobile": "/assets/photos/home-2-m.avif"
       },
-      "caption": "Randy Hyde (no. 26) first on the Mr. Belize podium. Edition and photographer to be confirmed.",
+      "caption": "Randy Hyde (no. 26) first on the Mr. Belize podium.",
       "note": "Desktop frame is the complete supplied portrait on a tonal backdrop (no landscape original supplied)."
     },
     {
@@ -83,7 +83,7 @@
         "desktop": "/assets/photos/home-3-d.avif",
         "mobile": "/assets/photos/home-3-m.avif"
       },
-      "caption": "Nikita L. Sutherland (no. 8) with her trophy. Event, year and photographer to be confirmed."
+      "caption": "Nikita L. Sutherland (no. 8) with her trophy."
     },
     {
       "id": "home-4",
@@ -110,7 +110,7 @@
         "desktop": "/assets/photos/home-4-d.avif",
         "mobile": "/assets/photos/home-4-m.avif"
       },
-      "caption": "Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed.",
+      "caption": "Spartan Classic line-up under the “Rigo Vellos Presents” banner.",
       "note": "Wide line-up: desktop shows the whole line-up (empty ceiling trimmed) on a tonal backdrop with the headline beside it; portrait shows it at the top with the text below. Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use.",
       "integrityFlag": "Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use."
     },
@@ -120,7 +120,7 @@
       "motif": "laurel",
       "hue": 4,
       "focal": "70% 50%",
-      "alt": "Preview artwork: federation laurel motif on navy",
+      "alt": "Decorative artwork: federation laurel motif on navy",
       "status": "provisional",
       "credit": "",
       "request": "Candid of the federation team at work or a board-approved group portrait. Confirm who is pictured."
@@ -150,7 +150,7 @@
         "desktop": "/assets/photos/page-competitions-d.avif",
         "mobile": "/assets/photos/page-competitions-m.avif"
       },
-      "caption": "Competitor no. 35 on stage. Name, event and year to be confirmed."
+      "caption": "Competitor no. 35 on stage."
     },
     {
       "id": "page-results",
@@ -158,7 +158,7 @@
       "motif": "podium",
       "hue": 1,
       "focal": "65% 55%",
-      "alt": "Preview artwork: a three-step podium in gold light",
+      "alt": "Decorative artwork: a three-step podium in gold light",
       "status": "provisional",
       "credit": "",
       "request": "A different award presentation or a close view of a genuine championship trophy."
@@ -188,7 +188,7 @@
         "desktop": "/assets/photos/page-athlete-guide-d.avif",
         "mobile": "/assets/photos/page-athlete-guide-m.avif"
       },
-      "caption": "Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed."
+      "caption": "Competitor no. 56 backstage with his trophy."
     },
     {
       "id": "page-articles",
@@ -196,7 +196,7 @@
       "motif": "document",
       "hue": 3,
       "focal": "65% 50%",
-      "alt": "Preview artwork: layered document pages",
+      "alt": "Decorative artwork: layered document pages",
       "status": "provisional",
       "credit": "",
       "request": "Close photograph of an approved federation publication, programme or archival document."
@@ -207,7 +207,7 @@
       "motif": "mic",
       "hue": 4,
       "focal": "70% 50%",
-      "alt": "Preview artwork: a broadcast microphone silhouette",
+      "alt": "Decorative artwork: a broadcast microphone silhouette",
       "status": "provisional",
       "credit": "",
       "request": "A federation media appearance or an announcement at the microphone (cleared image), subject framed away from the headline."
@@ -237,7 +237,7 @@
         "desktop": "/assets/photos/page-gallery-d.avif",
         "mobile": "/assets/photos/page-gallery-m.avif"
       },
-      "caption": "Most-muscular pose. Name, event and year to be confirmed."
+      "caption": "Most-muscular pose."
     },
     {
       "id": "page-contact",
@@ -245,7 +245,7 @@
       "motif": "desk",
       "hue": 1,
       "focal": "65% 55%",
-      "alt": "Preview artwork: an event welcome desk under a banner",
+      "alt": "Decorative artwork: an event welcome desk under a banner",
       "status": "provisional",
       "credit": "",
       "request": "An official or volunteer welcoming competitors at an event desk, or an approved federation banner."
@@ -256,7 +256,7 @@
       "motif": "award",
       "hue": 2,
       "focal": "65% 45%",
-      "alt": "Preview artwork for Mr. Belize 2026",
+      "alt": "Decorative artwork: Mr. Belize 2026",
       "status": "provisional",
       "credit": "",
       "request": "A Mr. Belize 2026 stage frame (different from the home hero)."
@@ -267,7 +267,7 @@
       "motif": "spotlight",
       "hue": 0,
       "focal": "65% 45%",
-      "alt": "Preview artwork for Mr. Belize 2025",
+      "alt": "Decorative artwork: Mr. Belize 2025",
       "status": "provisional",
       "credit": "",
       "request": "A Mr. Belize 2025 stage frame."
@@ -278,7 +278,7 @@
       "motif": "curtains",
       "hue": 4,
       "focal": "65% 45%",
-      "alt": "Preview artwork for Mr. Belize 2024",
+      "alt": "Decorative artwork: Mr. Belize 2024",
       "status": "provisional",
       "credit": "",
       "request": "A Mr. Belize 2024 stage frame."
@@ -289,7 +289,7 @@
       "motif": "laurel",
       "hue": 2,
       "focal": "65% 45%",
-      "alt": "Preview artwork for the 2019 Central American championships",
+      "alt": "Decorative artwork: the 2019 Central American championships",
       "status": "provisional",
       "credit": "",
       "request": "A 2019 Central American championships frame, ideally Belize’s medallists."
@@ -300,7 +300,7 @@
       "motif": "podium",
       "hue": 2,
       "focal": "65% 45%",
-      "alt": "Preview artwork for the Mr. Belize 2026 report",
+      "alt": "Decorative artwork: the Mr. Belize 2026 report",
       "status": "provisional",
       "credit": "",
       "request": "An approved photo of the 2026 final, distinct from the home champion image. Credit year and photographer."
@@ -311,7 +311,7 @@
       "motif": "mic",
       "hue": 1,
       "focal": "65% 45%",
-      "alt": "Preview artwork for the Randy Hyde interview",
+      "alt": "Decorative artwork: the Randy Hyde interview",
       "status": "provisional",
       "credit": "",
       "request": "A cleared Open Your Eyes interview still or an approved portrait of Randy Hyde (a different frame from the home podium photo)."
@@ -322,7 +322,7 @@
       "motif": "lineup",
       "hue": 3,
       "focal": "60% 50%",
-      "alt": "Preview artwork for the 2013 welterweights archive spotlight",
+      "alt": "Decorative artwork: the 2013 welterweights archive spotlight",
       "status": "provisional",
       "credit": "",
       "request": "An approved historical frame of the 2013 welterweight podium once year, identities and photographer are established (lead: the federation Facebook post)."
@@ -349,7 +349,7 @@
       },
       "id": "album-spartan",
       "route": "/gallery/spartan-classic/",
-      "caption": "Spartan Classic bodybuilding line-up. Names, division and placings to be confirmed."
+      "caption": "Spartan Classic bodybuilding line-up."
     },
     {
       "status": "supplied",
@@ -373,7 +373,7 @@
       },
       "id": "album-stage",
       "route": "/gallery/stage-photographs/",
-      "caption": "Competitor no. 30 on stage. Name, event and year to be confirmed."
+      "caption": "Competitor no. 30 on stage."
     },
     {
       "id": "album-2026",
@@ -381,7 +381,7 @@
       "motif": "prints",
       "hue": 2,
       "focal": "60% 50%",
-      "alt": "Preview artwork for the Mr. Belize 2026 album",
+      "alt": "Decorative artwork: the Mr. Belize 2026 album",
       "status": "provisional",
       "credit": "",
       "request": "Album opener from Mr. Belize 2026."
@@ -392,7 +392,7 @@
       "motif": "lineup",
       "hue": 3,
       "focal": "60% 50%",
-      "alt": "Preview artwork for the federation archive album",
+      "alt": "Decorative artwork: the federation archive album",
       "status": "provisional",
       "credit": "",
       "request": "Album opener from the federation archive."
@@ -438,7 +438,7 @@
       "kind": "competition",
       "eventDate": "",
       "addedOn": "2026-11-30",
-      "year": "Date to be confirmed",
+      "year": "",
       "hero": "album-spartan",
       "slideHero": "home-4",
       "slideKicker": "Spartan Classic · newest photos and video",
@@ -446,7 +446,7 @@
       "slideText": "Competitors line up with their trophies at the Spartan Classic, presented by former Mr. Belize Rigo Vellos.",
       "slideCta": "See the photos and video",
       "summary": "Photos and video from the Spartan Classic, presented by former Mr. Belize Rigo Vellos.",
-      "intro": "The Spartan Classic, presented by former Mr. Belize Rigo Vellos, brought bikini, physique and bodybuilding competitors to the stage. The event date, names, divisions and placings are still being confirmed. Know who is pictured or have more footage? Contact the federation.",
+      "intro": "The Spartan Classic, presented by former Mr. Belize Rigo Vellos, brought bikini, physique and bodybuilding competitors to the stage. Know who is pictured or have more footage? Contact the federation.",
       "event": "",
       "photos": [
         {
@@ -455,8 +455,8 @@
           "thumb": "/assets/photos/ps-08-thumb.webp",
           "original": "source-assets/originals/spartan-classic-lineup-desktop.jpg",
           "alt": "Competitors line up with trophies on the Spartan Classic stage.",
-          "caption": "Award line-up under the “Rigo Vellos Presents” banner. Names and placings to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Award line-up under the “Rigo Vellos Presents” banner.",
+          "credit": "",
           "id": "ps-08"
         },
         {
@@ -465,8 +465,8 @@
           "thumb": "/assets/photos/sc-01-thumb.webp",
           "original": "source-assets/originals/spartan-classic-bodybuilding-lineup.jpg",
           "alt": "Three bodybuilders hold a front pose on stage under the Spartan Classic logo.",
-          "caption": "Bodybuilding line-up on the Spartan Classic stage. Names, division and placings to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Bodybuilding line-up on the Spartan Classic stage.",
+          "credit": "",
           "id": "sc-01"
         },
         {
@@ -478,9 +478,9 @@
           "thumb": "/assets/video/spartan-classic-clip-1-thumb.webp",
           "duration": "0:57",
           "original": "source-assets/originals/spartan-classic-clip-1.mov",
-          "caption": "Video (0:57): a posing round seen from the audience. Names and division to be confirmed.",
+          "caption": "Video (0:57): a posing round seen from the audience.",
           "alt": "Video of competitors posing in a line on the Spartan Classic stage, filmed from the audience.",
-          "credit": "Videographer to be confirmed"
+          "credit": ""
         },
         {
           "id": "sc-v2",
@@ -491,9 +491,9 @@
           "thumb": "/assets/video/spartan-classic-clip-2-thumb.webp",
           "duration": "0:12",
           "original": "source-assets/originals/spartan-classic-clip-2.mov",
-          "caption": "Video (0:12): the pose-down at the front of the stage. Names to be confirmed.",
+          "caption": "Video (0:12): the pose-down at the front of the stage.",
           "alt": "Short video of bodybuilders crowding forward in a pose-down on the Spartan Classic stage.",
-          "credit": "Videographer to be confirmed"
+          "credit": ""
         },
         {
           "status": "supplied",
@@ -501,8 +501,8 @@
           "thumb": "/assets/photos/sc-02-thumb.webp",
           "original": "source-assets/originals/spartan-classic-backstage-selfie.jpg",
           "alt": "Three smiling competitors take a selfie backstage; the man in the middle holds up a Spartan Classic medal.",
-          "caption": "Backstage after the show: three competitors, one holding a Spartan Classic medal. Names to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Backstage after the show: three competitors, one holding a Spartan Classic medal.",
+          "credit": "",
           "id": "sc-02"
         }
       ]
@@ -513,8 +513,8 @@
       "event": "",
       "year": "Various years",
       "hero": "album-stage",
-      "summary": "Athletes on the Belizean stage, from photographs supplied for the federation’s new website.",
-      "intro": "Athletes on the Belizean stage. Names are shown where the federation has confirmed them; events, years and photographer credits are still being gathered. Recognise a face or took one of these photographs? Contact the federation.",
+      "summary": "Athletes on the Belizean stage.",
+      "intro": "Athletes on the Belizean stage. Recognise someone, or took one of these photographs? Contact the federation.",
       "photos": [
         {
           "status": "supplied",
@@ -522,8 +522,8 @@
           "thumb": "/assets/photos/ps-07-thumb.webp",
           "original": "source-assets/originals/edwin-cruz-obando-no19-mobile.png",
           "alt": "Edwin Cruz Obando, no. 19, holds a front double-biceps pose on the first-place podium beside a trophy.",
-          "caption": "Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Edwin Cruz Obando (no. 19) on the first-place podium.",
+          "credit": "",
           "id": "ps-07"
         },
         {
@@ -532,8 +532,8 @@
           "thumb": "/assets/photos/ps-01-thumb.webp",
           "original": "source-assets/originals/randy-hyde-podium-no26-photo-area.jpg",
           "alt": "Randy Hyde, no. 26, stands on the top step of a 3-1-2 podium under the Mr. Belize banner, with the second- and third-place finishers either side.",
-          "caption": "Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second.",
+          "credit": "",
           "id": "ps-01"
         },
         {
@@ -542,8 +542,8 @@
           "thumb": "/assets/photos/ps-02-thumb.webp",
           "original": "source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg",
           "alt": "Nikita L. Sutherland, no. 8, raises a trophy on stage.",
-          "caption": "Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Nikita L. Sutherland (no. 8) with her trophy.",
+          "credit": "",
           "id": "ps-02"
         },
         {
@@ -552,8 +552,8 @@
           "thumb": "/assets/photos/ps-03-thumb.webp",
           "original": "source-assets/originals/athlete-no30-mobile-1080x1920.jpg",
           "alt": "A bikini competitor, no. 30, poses on stage in front of black curtains.",
-          "caption": "Bikini competitor no. 30 on stage. Name, event and year to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Bikini competitor no. 30 on stage.",
+          "credit": "",
           "id": "ps-03"
         },
         {
@@ -562,8 +562,8 @@
           "thumb": "/assets/photos/ps-04-thumb.webp",
           "original": "source-assets/originals/athlete-no56-backstage-trophy-mobile-1080x1920.jpg",
           "alt": "A bodybuilder, no. 56, holds a double-biceps pose backstage with a trophy at his feet.",
-          "caption": "Bodybuilder no. 56 backstage with his trophy. Name, event and year to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Bodybuilder no. 56 backstage with his trophy.",
+          "credit": "",
           "id": "ps-04"
         },
         {
@@ -572,8 +572,8 @@
           "thumb": "/assets/photos/ps-05-thumb.webp",
           "original": "source-assets/originals/athlete-purple-drape-mobile.png",
           "alt": "A bodybuilder holds a most-muscular pose in front of a purple and blue drape.",
-          "caption": "Most-muscular pose in front of a purple drape. Name, event and year to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Most-muscular pose in front of a purple drape.",
+          "credit": "",
           "id": "ps-05"
         },
         {
@@ -582,8 +582,8 @@
           "thumb": "/assets/photos/ps-06-thumb.webp",
           "original": "source-assets/originals/athlete-no35-mobile.png",
           "alt": "A bodybuilder, no. 35, holds an arms-overhead pose on stage.",
-          "caption": "Bodybuilder no. 35 in an arms-overhead pose. Name, event and year to be confirmed.",
-          "credit": "Photographer to be confirmed",
+          "caption": "Bodybuilder no. 35 in an arms-overhead pose.",
+          "credit": "",
           "id": "ps-06"
         }
       ],
@@ -596,55 +596,55 @@
       "event": "mr-belize-2026",
       "year": "2026",
       "hero": "album-2026",
-      "intro": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026. This album is a layout preview: approved photographs and photographer credits will replace the placeholder frames.",
+      "intro": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026.",
       "photos": [
         {
           "id": "p2026-01",
           "motif": "award",
           "hue": 2,
           "ratio": "3:2",
-          "caption": "Overall award, Mr. Belize 2026 · Photograph pending: Edwin Cruz Obando receiving the title",
-          "credit": "Preview artwork"
+          "caption": "Overall award, Mr.",
+          "credit": ""
         },
         {
           "id": "p2026-02",
           "motif": "podium",
           "hue": 1,
           "ratio": "2:3",
-          "caption": "Masters Bodybuilding Over 176 lbs podium · Photograph pending",
-          "credit": "Preview artwork"
+          "caption": "",
+          "credit": ""
         },
         {
           "id": "p2026-03",
           "motif": "spotlight",
           "hue": 0,
           "ratio": "16:9",
-          "caption": "Final pose-down, left to right to be confirmed · Photograph pending",
-          "credit": "Preview artwork"
+          "caption": "",
+          "credit": ""
         },
         {
           "id": "p2026-04",
           "motif": "laurel",
           "hue": 3,
           "ratio": "4:5",
-          "caption": "Women’s Bikini Fitness · Photograph pending",
-          "credit": "Preview artwork"
+          "caption": "",
+          "credit": ""
         },
         {
           "id": "p2026-05",
           "motif": "curtains",
           "hue": 4,
           "ratio": "3:2",
-          "caption": "The Bliss stage before the show · Photograph pending",
-          "credit": "Preview artwork"
+          "caption": "",
+          "credit": ""
         },
         {
           "id": "p2026-06",
           "motif": "mirror",
           "hue": 2,
           "ratio": "2:3",
-          "caption": "Backstage preparation · Photograph pending",
-          "credit": "Preview artwork"
+          "caption": "",
+          "credit": ""
         }
       ],
       "summary": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026.",
@@ -665,8 +665,8 @@
           "motif": "lineup",
           "hue": 3,
           "ratio": "16:9",
-          "caption": "Mr. Belize welterweight division lineup, year to be confirmed · Photograph pending (lead from the federation’s Facebook page)",
-          "credit": "Preview artwork"
+          "caption": "Mr.",
+          "credit": ""
         }
       ],
       "summary": "Historical photographs of Belizean bodybuilding, and how to contribute your own.",
