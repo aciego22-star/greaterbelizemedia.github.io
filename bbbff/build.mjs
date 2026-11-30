@@ -250,7 +250,7 @@ function footer() {
 <div class="footer-brand"><img src="${settings.logo.mark}" width="44" height="46" alt="" loading="lazy"><p class="footer-name">${esc(settings.siteName)}</p><p>${esc(federation.purpose)}</p></div>
 <nav aria-label="Footer"><h2 class="h-small">Explore</h2><ul class="footer-links">${ALL_PAGES.map(([l, h]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>
 <div><h2 class="h-small">Contact</h2><p><a class="email-link" href="mailto:${settings.email}">${settings.email}</a></p><p>${esc(settings.location)}</p>${socialLinks('social footer-social')}</div>
-</div><div class="wrap footer-base"><p>© ${new Date().getFullYear()} ${esc(settings.siteName)} (${settings.shortName}). Press reports are summarised with links to their original publishers.</p></div></footer>`;
+</div><div class="wrap footer-base"><p>© ${new Date().getFullYear()} ${esc(settings.siteName)} (${settings.shortName}). Press reports are summarised with links to their original publishers.</p>${settings.credit ? `<p class="site-credit">${esc(settings.credit.text)} <a href="${esc(settings.credit.url)}" rel="noopener" target="_blank">${esc(settings.credit.name)}<span class="visually-hidden"> (opens in a new tab)</span></a></p>` : ''}</div></footer>`;
 }
 
 const routes = [];

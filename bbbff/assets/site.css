@@ -473,3 +473,5 @@ html:not(.js) .carousel-controls { display: none; }
 .social-link { gap: 0.5rem; padding: 0.35rem 1rem 0.35rem 0.45rem; }
 .social-link svg { width: 26px; height: 26px; flex: none; }
 .share-btn svg { width: 18px; height: 18px; margin-right: 0.4rem; flex: none; }
+.site-credit { margin-top: 0.4rem; }
+.site-credit a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }

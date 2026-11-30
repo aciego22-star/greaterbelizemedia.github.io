@@ -75,6 +75,7 @@ const internalWords = /to be confirmed|to be supplied|photo pending|credit to co
 check('Contact and sharing', 'No internal review wording on any page (only the header banner)', !htmlFiles.some((f) => { const h = fs.readFileSync(f, 'utf8'); return internalWords.test(h.slice(h.indexOf('<body'))); }));
 const footerOk = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('<footer')[1] || ''; return top.every((t) => h.includes(`href="${t}"`)); });
 check('Navigation', 'Footer links all nine destinations on every page', footerOk);
+check('Contact and sharing', 'Footer credit “Website by Austere Automations” links to austereautomations.com/work/ on every page', htmlFiles.every((f) => /Website by <a href="https:\/\/austereautomations\.com\/work\/"[^>]*>Austere Automations/.test(fs.readFileSync(f, 'utf8'))));
 check('Photos & Video', 'Photos & Video is one direct menu link; no page links to the retired /videos/ hub', htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8'); return /<li><a class="nav-link"[^>]*href="\/gallery\/"/.test(h.split('</header>')[0]) && !/href="\/videos\/"/.test(h); }));
 check('Photos & Video', '_redirects sends /videos/ to the Video section', /\/videos\/\s+\/gallery\/#video\s+301/.test(fs.readFileSync(path.join(site, '_redirects'), 'utf8')));
 const galHtml = fs.readFileSync(path.join(site, 'gallery/index.html'), 'utf8');

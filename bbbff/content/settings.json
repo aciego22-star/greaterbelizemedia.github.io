@@ -39,5 +39,10 @@
   "baseUrl": "",
   "preview": true,
   "lastContentReview": "2026-11-29",
-  "showEditorialNotes": false
+  "showEditorialNotes": false,
+  "credit": {
+    "text": "Website by",
+    "name": "Austere Automations",
+    "url": "https://austereautomations.com/work/"
+  }
 }
