@@ -17,11 +17,13 @@ Identities below come from Austere on 30 November (Edwin Cruz Obando’s photo a
 | `/` | home-1 | Edwin Cruz Obando (no. 19) on the first-place podium. Event, year and photographer to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-desktop-composite-1920x1080.jpg` |
 | `/` | home-2 | Randy Hyde (no. 26) first on the Mr. Belize podium. Edition and photographer to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg` |
 | `/` | home-3 | Nikita L. Sutherland (no. 8) with her trophy. Event, year and photographer to be confirmed. | `source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg` |
+| `/` | home-4 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed. | `source-assets/originals/spartan-classic-lineup-desktop-composite-1920x1080.jpg` |
 | `/competitions/` | page-competitions | Competitor no. 35 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-desktop.png` |
 | `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
 | `/gallery/` | page-gallery | Most-muscular pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-desktop.png` |
 | `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
 | `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-mobile.png` |
+| `/gallery/stage-photographs/` | ps-08 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed. | `source-assets/originals/spartan-classic-lineup-desktop.jpg` |
 | `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-photo-area.jpg` |
 | `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. | `source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg` |
 | `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-mobile-1080x1920.jpg` |
@@ -37,6 +39,7 @@ Notes on the supplied files:
 * Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.
 * Edwin Cruz Obando (no. 19, identified by Austere): home slide 01 and the album. The desktop frame trims plain curtain from both sides and sits on a tonal backdrop so the headline clears him and the trophy.
 * **Check before public use (home-1):** Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use.
+* **Check before public use (home-4):** Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use.
 
 ## Missing photographs by route
 
@@ -47,7 +50,7 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/` | home-1 | Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026 (not among the photos supplied on 30 Nov). Face, award and one recognisable stage detail visible; quiet area for the headline. |
 | `/` | home-2 | Randy Hyde, strong solo pose from his 2024 or 2025 title run. Ask Randy for his favourite frame, edition and photographer. |
 | `/` | home-3 | Identified image of Nikita L. Sutherland at the 2019 Central American championships (alternative: Juliet Baptist, Mr. Belize 2024). |
-| `/` | home-4 | Older Mr. Belize division lineup showing stage, posing order or period signage (lead: the welterweight post on the Facebook page). Original frame, year, division and credit. |
+| `/` | home-4 | Replaced on 30 Nov by the Spartan Classic line-up. The brief’s archive request (an older Mr. Belize division lineup, e.g. the 2013 welterweights) is still open for the album and the archive story. |
 | `/federation/` | page-federation | Candid of the federation team at work or a board-approved group portrait. Confirm who is pictured. |
 | `/competitions/` | page-competitions | Wide view from the auditorium of the stage ready for competition. |
 | `/results/` | page-results | A different award presentation or a close view of a genuine championship trophy. |
@@ -71,6 +74,7 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/videos/open-your-eyes-road-to-mr-belize-2026/` | video-open-your-eyes | Cleared poster frame from Greater Belize Media, or keep the original title treatment. |
 | `/404.html` | page-404 | Branded composition (may remain as artwork). |
 | `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. |
+| `/gallery/stage-photographs/` | ps-08 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed. |
 | `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. |
 | `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. |
 | `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. |
@@ -168,7 +172,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-30 02:32 UTC: **65/65 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-11-30 02:51 UTC: **65/65 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 

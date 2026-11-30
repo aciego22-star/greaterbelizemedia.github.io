@@ -90,12 +90,29 @@
       "route": "/",
       "motif": "lineup",
       "hue": 3,
-      "focal": "60% 50%",
-      "focalMobile": "50% 40%",
-      "alt": "Preview artwork: sepia-toned stage lineup lights, evoking an archive photograph",
-      "status": "provisional",
+      "focal": "50% 45%",
+      "focalMobile": "50% 0%",
+      "alt": "Bikini and bodybuilding competitors line up with their trophies on a stage under a “Rigo Vellos Presents Spartan Classic” banner, beside a man in a Spartan T-shirt.",
+      "status": "supplied",
       "credit": "",
-      "request": "Older Mr. Belize division lineup showing stage, posing order or period signage (lead: the welterweight post on the Facebook page). Original frame, year, division and credit."
+      "request": "Replaced on 30 Nov by the Spartan Classic line-up. The brief’s archive request (an older Mr. Belize division lineup, e.g. the 2013 welterweights) is still open for the album and the archive story.",
+      "desktop": "/assets/photos/home-4-d.jpg",
+      "mobile": "/assets/photos/home-4-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/home-4-d.webp",
+        "mobile": "/assets/photos/home-4-m.webp"
+      },
+      "share": "/assets/photos/home-4-share.jpg",
+      "thumb": "/assets/photos/home-4-thumb.webp",
+      "original": "source-assets/originals/spartan-classic-lineup-desktop-composite-1920x1080.jpg",
+      "usage": "Supplied by Austere Automations for the board preview; photographer credit and usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/home-4-d.avif",
+        "mobile": "/assets/photos/home-4-m.avif"
+      },
+      "caption": "Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed.",
+      "note": "Wide line-up: desktop shows the whole line-up (empty ceiling trimmed) on a tonal backdrop with the headline beside it; portrait shows it at the top with the text below. Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use.",
+      "integrityFlag": "Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use."
     },
     {
       "id": "page-federation",
@@ -420,6 +437,16 @@
           "caption": "Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed.",
           "credit": "Photographer to be confirmed",
           "id": "ps-07"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-08.jpg",
+          "thumb": "/assets/photos/ps-08-thumb.webp",
+          "original": "source-assets/originals/spartan-classic-lineup-desktop.jpg",
+          "alt": "Competitors line up with trophies on the Spartan Classic stage.",
+          "caption": "Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-08"
         },
         {
           "status": "supplied",

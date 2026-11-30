@@ -200,7 +200,7 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(BASE + '/');
   const titles4 = await page.$$eval('.slide-title', (n) => n.map((x) => x.textContent));
-  check('Heroes', 'Four home frames in order', titles4.length === 4 && titles4[0].includes('Edwin') && titles4[1].includes('Randy') && titles4[2].includes('women') && titles4[3].includes('archive'), titles4.join(' | '));
+  check('Heroes', 'Four home frames in order', titles4.length === 4 && titles4[0].includes('Edwin') && titles4[1].includes('Randy') && titles4[2].includes('women') && titles4[3].includes('stage'), titles4.join(' | '));
   await page.click('[data-next]');
   const second = await page.$eval('.slide.is-active .slide-title', (n) => n.textContent);
   await page.keyboard.press('ArrowRight');
