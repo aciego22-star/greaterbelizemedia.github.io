@@ -240,17 +240,6 @@
       "caption": "Most-muscular pose. Name, event and year to be confirmed."
     },
     {
-      "id": "page-videos",
-      "route": "/videos/",
-      "motif": "camera",
-      "hue": 0,
-      "focal": "65% 50%",
-      "alt": "Preview artwork: camera lens and frame guides",
-      "status": "provisional",
-      "credit": "",
-      "request": "Camera-side view of a competition or the production of an interview."
-    },
-    {
       "id": "page-contact",
       "route": "/contact/",
       "motif": "desk",
@@ -340,6 +329,30 @@
     },
     {
       "status": "supplied",
+      "desktop": "/assets/photos/album-spartan-d.jpg",
+      "mobile": "/assets/photos/album-spartan-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/album-spartan-d.webp",
+        "mobile": "/assets/photos/album-spartan-m.webp"
+      },
+      "share": "/assets/photos/album-spartan-share.jpg",
+      "thumb": "/assets/photos/album-spartan-thumb.webp",
+      "focal": "50% 30%",
+      "focalMobile": "50% 30%",
+      "original": "source-assets/originals/spartan-classic-bodybuilding-lineup.jpg",
+      "alt": "Three bodybuilders hold a front pose on the Spartan Classic stage beneath the “Rigo Vellos Presents” banner.",
+      "credit": "",
+      "usage": "Supplied by Austere Automations for the board preview; photographer credit and usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/album-spartan-d.avif",
+        "mobile": "/assets/photos/album-spartan-m.avif"
+      },
+      "id": "album-spartan",
+      "route": "/gallery/spartan-classic/",
+      "caption": "Spartan Classic bodybuilding line-up. Names, division and placings to be confirmed."
+    },
+    {
+      "status": "supplied",
       "desktop": "/assets/photos/album-stage-d.jpg",
       "mobile": "/assets/photos/album-stage-m.jpg",
       "webp": {
@@ -420,6 +433,81 @@
   ],
   "albums": [
     {
+      "slug": "spartan-classic",
+      "title": "Spartan Classic",
+      "kind": "competition",
+      "eventDate": "",
+      "addedOn": "2026-11-30",
+      "year": "Date to be confirmed",
+      "hero": "album-spartan",
+      "slideHero": "home-4",
+      "slideKicker": "Spartan Classic · newest photos and video",
+      "slideTitle": "Athletes on the stage",
+      "slideText": "Competitors line up with their trophies at the Spartan Classic, presented by former Mr. Belize Rigo Vellos.",
+      "slideCta": "See the photos and video",
+      "summary": "Photos and video from the Spartan Classic, presented by former Mr. Belize Rigo Vellos.",
+      "intro": "The Spartan Classic, presented by former Mr. Belize Rigo Vellos, brought bikini, physique and bodybuilding competitors to the stage. The event date, names, divisions and placings are still being confirmed. Know who is pictured or have more footage? Contact the federation.",
+      "event": "",
+      "photos": [
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-08.jpg",
+          "thumb": "/assets/photos/ps-08-thumb.webp",
+          "original": "source-assets/originals/spartan-classic-lineup-desktop.jpg",
+          "alt": "Competitors line up with trophies on the Spartan Classic stage.",
+          "caption": "Award line-up under the “Rigo Vellos Presents” banner. Names and placings to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-08"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/sc-01.jpg",
+          "thumb": "/assets/photos/sc-01-thumb.webp",
+          "original": "source-assets/originals/spartan-classic-bodybuilding-lineup.jpg",
+          "alt": "Three bodybuilders hold a front pose on stage under the Spartan Classic logo.",
+          "caption": "Bodybuilding line-up on the Spartan Classic stage. Names, division and placings to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "sc-01"
+        },
+        {
+          "id": "sc-v1",
+          "type": "video",
+          "status": "supplied",
+          "video": "/assets/video/spartan-classic-clip-1.mp4",
+          "poster": "/assets/video/spartan-classic-clip-1-poster.jpg",
+          "thumb": "/assets/video/spartan-classic-clip-1-thumb.webp",
+          "duration": "0:57",
+          "original": "source-assets/originals/spartan-classic-clip-1.mov",
+          "caption": "Video (0:57): a posing round seen from the audience. Names and division to be confirmed.",
+          "alt": "Video of competitors posing in a line on the Spartan Classic stage, filmed from the audience.",
+          "credit": "Videographer to be confirmed"
+        },
+        {
+          "id": "sc-v2",
+          "type": "video",
+          "status": "supplied",
+          "video": "/assets/video/spartan-classic-clip-2.mp4",
+          "poster": "/assets/video/spartan-classic-clip-2-poster.jpg",
+          "thumb": "/assets/video/spartan-classic-clip-2-thumb.webp",
+          "duration": "0:12",
+          "original": "source-assets/originals/spartan-classic-clip-2.mov",
+          "caption": "Video (0:12): the pose-down at the front of the stage. Names to be confirmed.",
+          "alt": "Short video of bodybuilders crowding forward in a pose-down on the Spartan Classic stage.",
+          "credit": "Videographer to be confirmed"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/sc-02.jpg",
+          "thumb": "/assets/photos/sc-02-thumb.webp",
+          "original": "source-assets/originals/spartan-classic-backstage-selfie.jpg",
+          "alt": "Three smiling competitors take a selfie backstage; the man in the middle holds up a Spartan Classic medal.",
+          "caption": "Backstage after the show: three competitors, one holding a Spartan Classic medal. Names to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "sc-02"
+        }
+      ]
+    },
+    {
       "slug": "stage-photographs",
       "title": "On stage: selected photographs",
       "event": "",
@@ -437,16 +525,6 @@
           "caption": "Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed.",
           "credit": "Photographer to be confirmed",
           "id": "ps-07"
-        },
-        {
-          "status": "supplied",
-          "display": "/assets/photos/ps-08.jpg",
-          "thumb": "/assets/photos/ps-08-thumb.webp",
-          "original": "source-assets/originals/spartan-classic-lineup-desktop.jpg",
-          "alt": "Competitors line up with trophies on the Spartan Classic stage.",
-          "caption": "Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed.",
-          "credit": "Photographer to be confirmed",
-          "id": "ps-08"
         },
         {
           "status": "supplied",
@@ -508,7 +586,9 @@
           "credit": "Photographer to be confirmed",
           "id": "ps-06"
         }
-      ]
+      ],
+      "kind": "collection",
+      "addedOn": "2026-11-30"
     },
     {
       "slug": "mr-belize-2026",
@@ -567,7 +647,10 @@
           "credit": "Preview artwork"
         }
       ],
-      "summary": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026."
+      "summary": "Scenes from the 45th Mr. Belize at the Bliss, 19 September 2026.",
+      "kind": "competition",
+      "eventDate": "2026-09-19",
+      "addedOn": "2026-11-29"
     },
     {
       "slug": "federation-archive",
@@ -586,7 +669,9 @@
           "credit": "Preview artwork"
         }
       ],
-      "summary": "Historical photographs of Belizean bodybuilding, and how to contribute your own."
+      "summary": "Historical photographs of Belizean bodybuilding, and how to contribute your own.",
+      "kind": "archive",
+      "addedOn": "2026-11-29"
     }
   ]
 }

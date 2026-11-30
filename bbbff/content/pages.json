@@ -30,12 +30,7 @@
         "href": "/competitions/central-american-championships-2019/"
       },
       {
-        "hero": "home-4",
-        "kicker": "Spartan Classic",
-        "title": "Athletes on the stage",
-        "text": "Competitors line up with their trophies at the Spartan Classic, presented by former Mr. Belize Rigo Vellos.",
-        "cta": "See the stage photographs",
-        "href": "/gallery/stage-photographs/"
+        "source": "latest-competition-album"
       }
     ]
   },
@@ -81,19 +76,11 @@
   },
   "gallery": {
     "hero": "page-gallery",
-    "title": "Photo Gallery",
-    "h1": "Photo Gallery",
+    "title": "Photos & Video",
+    "h1": "Photos & Video",
     "kicker": "Media",
-    "intro": "Albums by edition and year, with captions and credits.",
-    "description": "Photo albums from BBBFF championships and the federation archive."
-  },
-  "videos": {
-    "hero": "page-videos",
-    "title": "Videos",
-    "h1": "Videos",
-    "kicker": "Media",
-    "intro": "Competition highlights, interviews and historical clips.",
-    "description": "Interviews and broadcast coverage of Belizean bodybuilding."
+    "intro": "Competition albums, clips and interviews in one place, newest first.",
+    "description": "Photos and video from Belizean bodybuilding: competition albums, clips, interviews and broadcast coverage."
   },
   "contact": {
     "hero": "page-contact",

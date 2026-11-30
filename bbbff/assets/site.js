@@ -73,7 +73,7 @@
         var on = n === index;
         s.classList.toggle('is-active', on);
         s.setAttribute('aria-hidden', String(!on));
-        s.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+        s.querySelectorAll('a:not(.slide-link)').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
         if (on) { var img = s.querySelector('img'); if (img && img.loading === 'lazy') img.loading = 'eager'; }
       });
       dots.forEach(function (d, n) { if (n === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
@@ -122,6 +122,7 @@
   if (grid && viewer) {
     var items = Array.prototype.slice.call(grid.querySelectorAll('.thumb'));
     var vImg = viewer.querySelector('.viewer-img');
+    var vVid = viewer.querySelector('.viewer-video');
     var vCap = viewer.querySelector('.viewer-caption');
     var vCred = viewer.querySelector('.viewer-credit');
     var vCount = viewer.querySelector('.viewer-count');
@@ -129,11 +130,21 @@
     var current = 0, opener = null;
     function render() {
       var a = items[current];
-      vImg.src = a.getAttribute('href');
-      vImg.alt = a.dataset.alt || '';
+      var isVideo = a.dataset.type === 'video' && vVid;
+      if (vVid) { vVid.pause(); vVid.hidden = !isVideo; }
+      vImg.hidden = !!isVideo;
+      if (isVideo) {
+        // never autoplay: the visitor presses play
+        if (vVid.getAttribute('src') !== a.getAttribute('href')) { vVid.poster = a.dataset.poster || ''; vVid.src = a.getAttribute('href'); }
+        vVid.setAttribute('aria-label', a.dataset.alt || 'Video');
+        vImg.removeAttribute('src');
+      } else {
+        vImg.src = a.getAttribute('href');
+        vImg.alt = a.dataset.alt || '';
+      }
       vCap.textContent = a.dataset.caption || '';
       vCred.textContent = a.dataset.credit ? 'Credit: ' + a.dataset.credit : '';
-      vCount.textContent = items.length > 1 ? 'Photo ' + (current + 1) + ' of ' + items.length : '';
+      vCount.textContent = items.length > 1 ? (grid.querySelector('[data-type="video"]') ? 'Item ' : 'Photo ') + (current + 1) + ' of ' + items.length : '';
       prevBtn.hidden = nextBtn.hidden = items.length < 2;
       if (!window.__noHashWrite) try { history.replaceState(null, '', '#' + a.id); } catch (e) {}
     }
@@ -145,6 +156,7 @@
       viewer.querySelector('[data-close]').focus();
     }
     function close() {
+      if (vVid) vVid.pause();
       viewer.hidden = true;
       document.body.style.overflow = '';
       if (!window.__noHashWrite) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

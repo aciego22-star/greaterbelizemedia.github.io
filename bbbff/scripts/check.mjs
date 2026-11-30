@@ -62,8 +62,8 @@ for (const f of htmlFiles) {
   for (const m of html.matchAll(/mailto:([^?"]+)/g)) if (m[1] !== settings.email) emailBad.push(`${r}: ${m[1]}`);
   if (/bbbff\.belize@|bbff\.belize@gmail\.co[^m]/.test(html)) emailBad.push(`${r}: misspelt address in text`);
 }
-const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/whats-new/', '/gallery/', '/videos/', '/contact/'];
-check('Navigation', 'All ten main pages exist', top.every((t) => routes.includes(t)), top.filter((t) => !routes.includes(t)).join(', '));
+const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/whats-new/', '/gallery/', '/contact/'];
+check('Navigation', 'All nine main pages exist (Photos & Video merges the former Gallery and Videos)', top.every((t) => routes.includes(t)), top.filter((t) => !routes.includes(t)).join(', '));
 check('Navigation', 'Every internal link, image and anchor resolves', badLinks.length === 0, badLinks.slice(0, 8).join('; '));
 check('Navigation', 'Exactly one H1 per page', h1Bad.length === 0, h1Bad.join(', '));
 check('Contact and sharing', 'Unique page titles', [...titles.values()].every((v) => v.length === 1), [...titles.entries()].filter(([, v]) => v.length > 1).map(([t]) => t).join('; '));
@@ -71,7 +71,13 @@ check('Contact and sharing', 'Description, Open Graph title, description and ima
 check('Contact and sharing', `Every mailto uses ${settings.email} exactly`, emailBad.length === 0, emailBad.join('; '));
 check('Contact and sharing', 'Facebook link points at the federation page', fs.readFileSync(path.join(site, 'contact/index.html'), 'utf8').includes(settings.social.facebook.url));
 const footerOk = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('<footer')[1] || ''; return top.every((t) => h.includes(`href="${t}"`)); });
-check('Navigation', 'Footer links all ten destinations on every page', footerOk);
+check('Navigation', 'Footer links all nine destinations on every page', footerOk);
+check('Photos & Video', 'Photos & Video is one direct menu link; no page links to the retired /videos/ hub', htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8'); return /<li><a class="nav-link"[^>]*href="\/gallery\/"/.test(h.split('</header>')[0]) && !/href="\/videos\/"/.test(h); }));
+check('Photos & Video', '_redirects sends /videos/ to the Video section', /\/videos\/\s+\/gallery\/#video\s+301/.test(fs.readFileSync(path.join(site, '_redirects'), 'utf8')));
+const galHtml = fs.readFileSync(path.join(site, 'gallery/index.html'), 'utf8');
+check('Photos & Video', 'Merged page lists the newest competition, albums and a Video section with clips and broadcast pieces', galHtml.includes('<h1>Photos &amp; Video</h1>') && galHtml.includes('href="/gallery/spartan-classic/"') && galHtml.includes('id="video"') && galHtml.includes('href="/gallery/spartan-classic/#sc-v1"') && galHtml.includes('href="/videos/hyde-middleton-dominate-belize-bodybuilding-stage/"'));
+const homeS4 = fs.readFileSync(path.join(site, 'index.html'), 'utf8').split('id="slide-4"')[1].split('class="carousel-controls')[0];
+check('Heroes', 'Slide 04 links (image and button) to the newest competition album', (homeS4.match(/href="\/gallery\/spartan-classic\/"/g) || []).length >= 2);
 const headerArticles = htmlFiles.every((f) => (fs.readFileSync(f, 'utf8').split('</header>')[0] || '').includes('href="/articles/"'));
 check('Articles', 'Articles linked in the header/mobile menu on every page', headerArticles);
 const headerWN = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('</header>')[0] || ''; return /<li><a class="nav-link" href="\/whats-new\/"/.test(h); });
@@ -174,10 +180,10 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   const hiddenBefore = !(await page.isVisible('#site-nav a[href="/articles/"]'));
   await page.click('.menu-toggle');
   const articlesVisible = await page.isVisible('#site-nav a[href="/articles/"]');
-  const mediaVisible = await page.isVisible('#site-nav a[href="/videos/"]');
+  const mediaVisible = await page.isVisible('#site-nav a[href="/gallery/"]');
   await page.keyboard.press('Escape');
   const closed = !(await page.isVisible('#site-nav a[href="/articles/"]'));
-  check('Navigation', 'Mobile menu opens with Articles and Media links visible, closes with Escape', hiddenBefore && articlesVisible && mediaVisible && closed);
+  check('Navigation', 'Mobile menu opens with Articles and Photos & Video visible, closes with Escape', hiddenBefore && articlesVisible && mediaVisible && closed);
   await page.click('.menu-toggle');
   await page.click('#site-nav a[href="/whats-new/"]');
   let opened = 0;
@@ -287,6 +293,25 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   await single.close();
   await page.close();
 }
+{ // Slide 04 image click and album video
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/');
+  await page.click('[data-pause]');
+  await page.click('.cc-dot[data-go="3"]');
+  await page.waitForTimeout(800);
+  await Promise.all([page.waitForURL('**/gallery/spartan-classic/'), page.mouse.click(1100, 450)]);
+  check('Heroes', 'Clicking the slide 04 photo opens the newest competition album', page.url().endsWith('/gallery/spartan-classic/'));
+  await page.click('#sc-v1');
+  const v = await page.evaluate(() => { const x = document.querySelector('.viewer-video'); return [x.hidden, x.getAttribute('src'), x.paused, !!x.poster, document.querySelector('.viewer-img').hidden]; });
+  await page.keyboard.press('ArrowRight');
+  const v2 = await page.evaluate(() => document.querySelector('.viewer-video').getAttribute('src'));
+  await page.keyboard.press('ArrowRight');
+  const backToPhoto = await page.evaluate(() => document.querySelector('.viewer-video').hidden && !document.querySelector('.viewer-img').hidden);
+  check('Photos & Video', 'Album videos open in the viewer paused with a poster; arrows move between videos and photos', !v[0] && v[1].endsWith('spartan-classic-clip-1.mp4') && v[2] && v[3] && v[4] && v2.endsWith('clip-2.mp4') && backToPhoto, JSON.stringify([v, v2, backToPhoto]));
+  const r = await page.goto(BASE + '/videos/');
+  check('Photos & Video', 'Old /videos/ address lands on the Video section', page.url().endsWith('/gallery/#video') && r.status() === 200);
+  await page.close();
+}
 { // Video
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.route('**/*youtube-nocookie.com/**', (r) => r.abort()); // simulate a blocked embed
@@ -297,11 +322,11 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   const yt = await page.getAttribute('.watch-info a[href*="youtube.com/watch"]', 'href');
   check('Results and media', 'Player loads only after a click; Watch on YouTube link stays usable when embed is blocked', noIframe && iframe.includes('youtube-nocookie.com/embed/hJNJJy_4rxw') && yt === 'https://www.youtube.com/watch?v=hJNJJy_4rxw');
   await page.goto(BASE + '/');
-  await page.click('footer a[href="/videos/"]');
+  await page.click('footer a[href="/gallery/"]');
   await page.click('a[href="/videos/hyde-middleton-dominate-belize-bodybuilding-stage/"] >> visible=true');
   const watch = await page.getAttribute('.watch-info a.btn', 'href');
   await page.click('.related-edition a[href="/competitions/mr-belize-2025/"]');
-  check('Navigation', 'Home → Videos → News 5 report → related 2025 edition', watch.includes('greaterbelize.com/hyde-middleton') && page.url().endsWith('/competitions/mr-belize-2025/'));
+  check('Navigation', 'Home → Photos & Video → News 5 report → related 2025 edition', watch.includes('greaterbelize.com/hyde-middleton') && page.url().endsWith('/competitions/mr-belize-2025/'));
   const autoplay = await page.evaluate(() => [...document.querySelectorAll('video, audio')].some((m) => !m.paused));
   check('Results and media', 'Nothing plays with sound on entry', !autoplay);
   await page.close();

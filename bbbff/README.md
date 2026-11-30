@@ -50,7 +50,7 @@ bbbff/
 | `content/federation.json` | Purpose, people, timeline, earlier editions | `/federation/`, `/results/#earlier` |
 | `content/articles.json` | `federation` (BBBFF's own texts, each gets `/articles/<slug>/`) and `archive` (attributed reading cards) | `/articles/` |
 | `content/whats-new.json` | What’s New entries: headline, excerpt, full copy, category, `draft`/`published`, publication and revision dates, event/broadcast date, source credit, next step, hero, related event/media/publication | `/whats-new/`, `/whats-new/<slug>/`, Home teasers, edition pages |
-| `content/videos.json` | Videos: publisher, watch URL, optional YouTube ID | `/videos/`, `/videos/<slug>/` |
+| `content/videos.json` | Videos: publisher, watch URL, optional YouTube ID | `/gallery/#video`, `/videos/<slug>/` |
 | `content/media.json` | Every hero slot (route, focal point, alt, credit, status, photo request) and albums with photos | All heroes, `/gallery/` |
 | `content/pages.json` | Titles, intros and descriptions per main page, and the four home slides | Main pages |
 
@@ -90,7 +90,13 @@ Relations are stored once on the child record (an update's `event`, an album's `
 3. Use `"status": "draft"` while it is being checked. Drafts are excluded unless you build with `--drafts`.
 4. `npm run release`. The empty-state sentence disappears automatically once one article is published.
 
-### Upload an album
+### Upload an album (photos and video)
+Albums live in `media.json → albums` and appear on **Photos & Video** (`/gallery/`), newest first.
+* `kind`: `competition`, `collection` or `archive`. `eventDate` (YYYY-MM-DD) when known, otherwise `addedOn`; albums sort by `eventDate`, falling back to `addedOn`.
+* **Home slide 04 follows the newest `competition` album automatically**: its picture (`slideHero`, else the album hero), `slideKicker`, `slideTitle`, `slideText`, `slideCta`, and the link to the album. Add a newer competition album and slide 04 changes on the next build. Give it a `slideHero` slot prepared at home sizes (1920×1080 and 1080×1920).
+* Video items: convert the phone clip with `ffmpeg -i clip.mov -c:v libx264 -crf 27 -r 30 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k assets/video/name.mp4`, take a poster frame (`ffmpeg -ss 5 -i assets/video/name.mp4 -frames:v 1 assets/video/name-poster.jpg`), then add `{ "id": "…", "type": "video", "video": "/assets/video/name.mp4", "poster": "…", "thumb": "…", "duration": "0:57", "caption": "…", "alt": "…", "credit": "…" }` to the album. Videos never autoplay; they play in the album viewer and are listed in the Video section.
+* Keep clips short (under about 10 MB each): Netlify serves them directly, and the single-file preview embeds them.
+
 1. Put originals in `source-assets/originals/`.
 2. For each photo: `python3 scripts/process-photo.py album --id p2027-01 --src source-assets/originals/IMG_0001.jpg --focal 0.5,0.35`
 3. Add an album to `media.json → albums` with `slug`, `title`, `event`, `year`, `hero`, `summary`, `intro` and the `photos` array. Paste each photo's printed fields and fill `caption` (competition, division, athletes left to right, year), `credit` and `alt`.

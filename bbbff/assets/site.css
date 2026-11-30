@@ -432,3 +432,23 @@ html:not(.js) .carousel-controls { display: none; }
   .slide-title { font-size: clamp(1.8rem, 8vw, 2.3rem); }
   .slide-lede { display: none; }
 }
+
+/* Whole home slide is a link to its story (keyboard users use the slide's button) */
+.slide-link { position: absolute; inset: 0; z-index: 1; }
+.slide-text { z-index: 2; }
+.slide-text > * { position: relative; }
+.slide .prov-chip, .slide .photo-credit { z-index: 3; }
+
+/* Photos & Video */
+.feature-album { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 860px) { .feature-album { grid-template-columns: 1.2fr 1fr; gap: 3rem; } }
+.feature-album-media { display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
+.feature-album-media img { width: 100%; height: 100%; object-fit: cover; }
+.feature-album h2 a { color: inherit; text-decoration: none; }
+.thumb-video .play-badge { width: 52px; height: 52px; }
+.thumb-dur { left: auto; right: 0.4rem; background: rgba(6,14,32,0.85); color: #fff; }
+.viewer-video { max-width: min(100%, 960px); max-height: calc(100% - 7rem); background: #000; }
+.viewer-img[hidden], .viewer-video[hidden] { display: none; }
+.slide-text { pointer-events: none; }
+.slide-text a, .slide-text button { pointer-events: auto; }
+.slide { cursor: pointer; }

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.resolve(process.argv[2] || path.join(root, 'dist'));
 const out = path.resolve(process.argv[3] || path.join(root, 'deliverables/BBBFF_Board_Preview.html'));
-const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const files = walk(dist);
 
@@ -49,7 +49,7 @@ css += '\nhtml{color-scheme:light}\n';
 const js = fs.readFileSync(path.join(dist, 'assets/site.js'), 'utf8');
 
 // ---- images actually referenced ----
-const used = new Set((Object.values(pages).map((p) => p.body).join('\n')).match(/\/assets\/[A-Za-z0-9_\-/.]+\.(?:svg|png|jpg|webp)/g) || []);
+const used = new Set((Object.values(pages).map((p) => p.body).join('\n')).match(/\/assets\/[A-Za-z0-9_\-/.]+\.(?:svg|png|jpg|webp|mp4)/g) || []);
 const assets = {};
 for (const rel of used) {
   const f = path.join(dist, rel);

@@ -21,9 +21,14 @@ Identities below come from Austere on 30 November (Edwin Cruz Obando’s photo a
 | `/competitions/` | page-competitions | Competitor no. 35 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-desktop.png` |
 | `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
 | `/gallery/` | page-gallery | Most-muscular pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-desktop.png` |
+| `/gallery/spartan-classic/` | album-spartan | Spartan Classic bodybuilding line-up. Names, division and placings to be confirmed. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
 | `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
+| `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. Names and placings to be confirmed. | `source-assets/originals/spartan-classic-lineup-desktop.jpg` |
+| `/gallery/spartan-classic/` | sc-01 | Bodybuilding line-up on the Spartan Classic stage. Names, division and placings to be confirmed. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
+| `/gallery/spartan-classic/` | sc-v1 | Video (0:57): a posing round seen from the audience. Names and division to be confirmed. | `source-assets/originals/spartan-classic-clip-1.mov` |
+| `/gallery/spartan-classic/` | sc-v2 | Video (0:12): the pose-down at the front of the stage. Names to be confirmed. | `source-assets/originals/spartan-classic-clip-2.mov` |
+| `/gallery/spartan-classic/` | sc-02 | Backstage after the show: three competitors, one holding a Spartan Classic medal. Names to be confirmed. | `source-assets/originals/spartan-classic-backstage-selfie.jpg` |
 | `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-mobile.png` |
-| `/gallery/stage-photographs/` | ps-08 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed. | `source-assets/originals/spartan-classic-lineup-desktop.jpg` |
 | `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-photo-area.jpg` |
 | `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. | `source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg` |
 | `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-mobile-1080x1920.jpg` |
@@ -37,6 +42,7 @@ Notes on the supplied files:
 * The supplied desktop versions of no. 30 and no. 56 contain visibly extended or smeared backgrounds at the sides; ask for the original landscape frames if they exist.
 * The purple-drape and no. 35 photos were supplied at 1672×941 / 941×1672 and are upscaled about 15% for the 1920 and 1080 slots.
 * Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.
+* Spartan Classic album: two photos and two phone videos (0:57 and 0:12, converted to MP4) were added on 30 November. The event date is not known, so the album sorts by the date it was added; set `eventDate` once confirmed. Slide 04 always follows the newest competition album.
 * Edwin Cruz Obando (no. 19, identified by Austere): home slide 01 and the album. The desktop frame trims plain curtain from both sides and sits on a tonal backdrop so the headline clears him and the trophy.
 * **Check before public use (home-1):** Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use.
 * **Check before public use (home-4):** Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use.
@@ -58,7 +64,6 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/articles/` | page-articles | Close photograph of an approved federation publication, programme or archival document. |
 | `/whats-new/` | page-whats-new | A federation media appearance or an announcement at the microphone (cleared image), subject framed away from the headline. |
 | `/gallery/` | page-gallery | A different archival lineup or a small group of credited historical prints. |
-| `/videos/` | page-videos | Camera-side view of a competition or the production of an interview. |
 | `/contact/` | page-contact | An official or volunteer welcoming competitors at an event desk, or an approved federation banner. |
 | `/competitions/mr-belize-2026/` | event-2026 | A Mr. Belize 2026 stage frame (different from the home hero). |
 | `/competitions/mr-belize-2025/` | event-2025 | A Mr. Belize 2025 stage frame. |
@@ -67,14 +72,19 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/whats-new/edwin-cruz-obando-mr-belize-2026/` | whatsnew-edwin | An approved photo of the 2026 final, distinct from the home champion image. Credit year and photographer. |
 | `/whats-new/randy-hyde-open-your-eyes/` | whatsnew-randy | A cleared Open Your Eyes interview still or an approved portrait of Randy Hyde (a different frame from the home podium photo). |
 | `/whats-new/mr-belize-welterweights-2013/` | whatsnew-welter | An approved historical frame of the 2013 welterweight podium once year, identities and photographer are established (lead: the federation Facebook post). |
+| `/gallery/spartan-classic/` | album-spartan | undefined |
 | `/gallery/stage-photographs/` | album-stage | undefined |
 | `/gallery/mr-belize-2026/` | album-2026 | Album opener from Mr. Belize 2026. |
 | `/gallery/federation-archive/` | album-archive | Album opener from the federation archive. |
 | `/videos/hyde-middleton-dominate-belize-bodybuilding-stage/` | video-hyde-middleton | Cleared poster frame from News 5, or keep the original title treatment. |
 | `/videos/open-your-eyes-road-to-mr-belize-2026/` | video-open-your-eyes | Cleared poster frame from Greater Belize Media, or keep the original title treatment. |
 | `/404.html` | page-404 | Branded composition (may remain as artwork). |
+| `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. Names and placings to be confirmed. |
+| `/gallery/spartan-classic/` | sc-01 | Bodybuilding line-up on the Spartan Classic stage. Names, division and placings to be confirmed. |
+| `/gallery/spartan-classic/` | sc-v1 | Video (0:57): a posing round seen from the audience. Names and division to be confirmed. |
+| `/gallery/spartan-classic/` | sc-v2 | Video (0:12): the pose-down at the front of the stage. Names to be confirmed. |
+| `/gallery/spartan-classic/` | sc-02 | Backstage after the show: three competitors, one holding a Spartan Classic medal. Names to be confirmed. |
 | `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. |
-| `/gallery/stage-photographs/` | ps-08 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. Year, names and placings to be confirmed. |
 | `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. |
 | `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. |
 | `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. |
@@ -172,7 +182,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-30 02:51 UTC: **65/65 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-11-30 15:50 UTC: **72/72 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
@@ -189,10 +199,10 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 
 **Navigation**
 
-* ✓ All ten main pages exist
+* ✓ All nine main pages exist (Photos & Video merges the former Gallery and Videos)
 * ✓ Every internal link, image and anchor resolves
 * ✓ Exactly one H1 per page
-* ✓ Footer links all ten destinations on every page
+* ✓ Footer links all nine destinations on every page
 * ✓ Nested URL opens directly and survives refresh
 * ✓ Unknown URL returns the branded 404
 * ✓ Desktop Competitions dropdown opens (Events, Results) and closes with Escape
@@ -200,10 +210,10 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Mr. Belize 2026 → 2025 → Back returns to 2026
 * ✓ Home → What’s New → Edwin’s title story → 2026 results
 * ✓ Back returns to the What’s New list
-* ✓ Mobile menu opens with Articles and Media links visible, closes with Escape
+* ✓ Mobile menu opens with Articles and Photos & Video visible, closes with Escape
 * ✓ Home → Athlete Guide → prefilled email enquiry
 * ✓ Back from an album returns to the gallery list
-* ✓ Home → Videos → News 5 report → related 2025 edition
+* ✓ Home → Photos & Video → News 5 report → related 2025 edition
 
 **Contact and sharing**
 
@@ -211,6 +221,30 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Description, Open Graph title, description and image on every page
 * ✓ Every mailto uses bbff.belize@gmail.com exactly
 * ✓ Facebook link points at the federation page
+
+**Photos & Video**
+
+* ✓ Photos & Video is one direct menu link; no page links to the retired /videos/ hub
+* ✓ _redirects sends /videos/ to the Video section
+* ✓ Merged page lists the newest competition, albums and a Video section with clips and broadcast pieces
+* ✓ Album videos open in the viewer paused with a poster; arrows move between videos and photos
+* ✓ Old /videos/ address lands on the Video section
+
+**Heroes**
+
+* ✓ Slide 04 links (image and button) to the newest competition album
+* ✓ Four home frames in order
+* ✓ Next button and keyboard arrows change frames
+* ✓ Pause holds the current frame past the 6-second interval
+* ✓ First hero prioritised, others deferred
+* ✓ Results and How to compete reachable at or just below the first screen
+* ✓ Reduced motion: carousel starts static
+* ✓ Phones receive the separate portrait composition
+* ✓ Slide copy never overlaps the page heading on short or narrow screens
+* ✓ Slide 01 shows the supplied Edwin Cruz Obando photo with descriptive alt text
+* ✓ Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text
+* ✓ Inner pages serve their own portrait crop on phones
+* ✓ Clicking the slide 04 photo opens the newest competition album
 
 **Articles**
 
@@ -250,19 +284,5 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ No horizontal scroll on 23 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
 * ✓ No JavaScript errors
 * ✓ Header, button and share targets are at least 44×44 px
-
-**Heroes**
-
-* ✓ Four home frames in order
-* ✓ Next button and keyboard arrows change frames
-* ✓ Pause holds the current frame past the 6-second interval
-* ✓ First hero prioritised, others deferred
-* ✓ Results and How to compete reachable at or just below the first screen
-* ✓ Reduced motion: carousel starts static
-* ✓ Phones receive the separate portrait composition
-* ✓ Slide copy never overlaps the page heading on short or narrow screens
-* ✓ Slide 01 shows the supplied Edwin Cruz Obando photo with descriptive alt text
-* ✓ Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text
-* ✓ Inner pages serve their own portrait crop on phones
 
 Not covered by automated tests: real-device swipe feel, screen-reader announcement wording, contrast on the final photographs (recheck each once photos replace the preview art), Facebook/WhatsApp share previews (need the public domain; use Facebook’s Sharing Debugger after launch).

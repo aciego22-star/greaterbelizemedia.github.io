@@ -34,6 +34,7 @@ L.push('* The podium photo of Randy Hyde came as a portrait only. Its desktop fr
 L.push('* The supplied desktop versions of no. 30 and no. 56 contain visibly extended or smeared backgrounds at the sides; ask for the original landscape frames if they exist.');
 L.push('* The purple-drape and no. 35 photos were supplied at 1672×941 / 941×1672 and are upscaled about 15% for the 1920 and 1080 slots.');
 L.push('* Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.');
+L.push('* Spartan Classic album: two photos and two phone videos (0:57 and 0:12, converted to MP4) were added on 30 November. The event date is not known, so the album sorts by the date it was added; set `eventDate` once confirmed. Slide 04 always follows the newest competition album.');
 L.push('* Edwin Cruz Obando (no. 19, identified by Austere): home slide 01 and the album. The desktop frame trims plain curtain from both sides and sits on a tonal backdrop so the headline clears him and the trophy.');
 for (const h of media.heroes.filter((h) => h.integrityFlag)) L.push(`* **Check before public use (${h.id}):** ${h.integrityFlag}`);
 L.push('');

@@ -52,6 +52,14 @@ const updateBySlug = Object.fromEntries(updates.map((u) => [u.slug, u]));
 
 const heroes = Object.fromEntries(media.heroes.map((h) => [h.id, h]));
 const albums = media.albums;
+// Albums sort by event date, or by the date they were added when the event date is not yet known.
+const albumDate = (a) => a.eventDate || a.addedOn || '';
+const sortedAlbums = albums.slice().sort((x, y) => albumDate(y).localeCompare(albumDate(x)));
+const latestCompetitionAlbum = sortedAlbums.find((a) => a.kind === 'competition') || sortedAlbums[0];
+const countMedia = (a) => {
+  const v = a.photos.filter((p) => p.type === 'video').length, ph = a.photos.length - v;
+  return [ph ? `${ph} ${ph === 1 ? 'photo' : 'photos'}` : '', v ? `${v} ${v === 1 ? 'video' : 'videos'}` : ''].filter(Boolean).join(' · ');
+};
 const eventById = Object.fromEntries(events.map((e) => [e.id, e]));
 const sortedEvents = events.slice().sort((a, b) => b.date.localeCompare(a.date));
 const mrBelize = sortedEvents.filter((e) => e.series === 'Mr. Belize');
@@ -171,7 +179,7 @@ const videoCard = (v) => `<article class="card">
 <div class="card-body"><p class="label">${esc(v.label)}</p><h3><a href="/videos/${v.slug}/">${esc(v.title)}</a></h3><p class="meta">${esc(v.publisher)} · <time datetime="${v.date}">${fmtDate(v.date)}</time></p></div></article>`;
 const albumCard = (a) => `<article class="card">
 <a class="card-media" href="/gallery/${a.slug}/" tabindex="-1" aria-hidden="true">${thumb(a.hero)}</a>
-<div class="card-body"><p class="label">${esc(a.year)} · ${a.photos.length} ${a.photos.length === 1 ? 'photo' : 'photos'}</p><h3><a href="/gallery/${a.slug}/">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></div></article>`;
+<div class="card-body"><p class="label">${esc(a.year)} · ${countMedia(a)}</p><h3><a href="/gallery/${a.slug}/">${esc(a.title)}</a></h3><p>${esc(a.summary)}</p></div></article>`;
 const eventCard = (e) => `<article class="card event-card">
 <a class="card-media" href="/competitions/${e.slug}/" tabindex="-1" aria-hidden="true">${thumb(e.hero)}</a>
 <div class="card-body"><p class="label"><span class="status status-${e.status}">${statusLabel[e.status]}</span> <time datetime="${e.date}">${eventDate(e)}</time></p>
@@ -201,7 +209,7 @@ const NAV = [
   { label: 'Athlete Guide', href: '/athlete-guide/' },
   { label: 'What’s New', href: '/whats-new/' },
   { label: 'Articles', href: '/articles/' },
-  { label: 'Media', id: 'media', children: [{ label: 'Photo Gallery', href: '/gallery/' }, { label: 'Videos', href: '/videos/' }] },
+  { label: 'Photos & Video', href: '/gallery/' },
   { label: 'Contact', href: '/contact/', cta: true }
 ];
 const inSection = (route, href) => href !== '/' && route.startsWith(href);
@@ -223,7 +231,7 @@ ${settings.preview ? '<div class="preview-bar" role="note">Board review preview 
 <nav id="site-nav" class="site-nav" aria-label="Main"><ul class="nav-list">${NAV.map(item).join('')}</ul></nav>
 </div></header>`;
 }
-const ALL_PAGES = [['Home', '/'], ['Federation', '/federation/'], ['Competitions', '/competitions/'], ['Results', '/results/'], ['Athlete Guide', '/athlete-guide/'], ['Articles', '/articles/'], ['What’s New', '/whats-new/'], ['Photo Gallery', '/gallery/'], ['Videos', '/videos/'], ['Contact', '/contact/']];
+const ALL_PAGES = [['Home', '/'], ['Federation', '/federation/'], ['Competitions', '/competitions/'], ['Results', '/results/'], ['Athlete Guide', '/athlete-guide/'], ['Articles', '/articles/'], ['What’s New', '/whats-new/'], ['Photos & Video', '/gallery/'], ['Contact', '/contact/']];
 function socialLinks(cls = 'social') {
   const s = settings.social;
   const items = ['facebook', 'messenger', 'instagram', 'youtube'].filter((k) => s[k] && s[k].url);
@@ -289,18 +297,24 @@ ${footer()}
 
 // ---------- pages ----------
 function home() {
-  const slides = pages.home.slides;
+  // Slide 04 is resolved from the newest competition album, so adding a newer album updates it automatically.
+  const slides = pages.home.slides.map((s) => {
+    if (s.source !== 'latest-competition-album') return s;
+    const a = latestCompetitionAlbum;
+    return { hero: a.slideHero || a.hero, kicker: a.slideKicker || a.title, title: a.slideTitle || a.title, text: a.slideText || a.summary, cta: a.slideCta || 'See the photos and video', href: `/gallery/${a.slug}/` };
+  });
   const slideHtml = slides
     .map((s, i) => {
       const h = heroes[s.hero];
       return `<div class="slide${i === 0 ? ' is-active' : ''}" id="slide-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(s.title)}"${i === 0 ? '' : ' aria-hidden="true"'}>
 ${picture(h, { eager: i === 0, home: true })}
 <div class="slide-shade" aria-hidden="true"></div>
+<a class="slide-link" href="${s.href}" tabindex="-1" aria-hidden="true"></a>
 <div class="wrap slide-text"><p class="kicker"><span class="slide-num">0${i + 1}</span> ${esc(s.kicker)}</p><h2 class="slide-title">${esc(s.title)}</h2><p class="slide-lede">${esc(s.text)}</p><a class="btn btn-gold" href="${s.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(s.cta)}</a></div>
 ${provChip(h)}</div>`;
     })
     .join('');
-  const album = albums[0];
+  const album = latestCompetitionAlbum;
   const video = videos.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
   const latestUpdates = updates.slice(0, 3);
   // If a hero frame already links to one of the three stories, show a compact headline list instead of picture cards.
@@ -338,7 +352,7 @@ ${upcoming.length ? `<section class="section alt" aria-labelledby="next-h"><div 
 <p class="actions"><a class="btn btn-gold" href="/athlete-guide/">Read the Athlete Guide</a><a class="btn btn-light" href="${esc(mailto('Athlete enquiry', ATHLETE_BODY))}">Email the federation</a></p>
 </div></section>
 
-<section class="section alt" aria-labelledby="media-h"><div class="wrap"><div class="section-head"><h2 id="media-h">Photos and video</h2><p><a class="text-link" href="/gallery/">Photo Gallery</a> <a class="text-link" href="/videos/">Videos</a></p></div>
+<section class="section alt" aria-labelledby="media-h"><div class="wrap"><div class="section-head"><h2 id="media-h">Photos and video</h2><p><a class="text-link" href="/gallery/">All photos and video</a></p></div>
 <div class="grid cards-2">${album ? albumCard(album) : ''}${video ? videoCard(video) : ''}</div></div></section>
 
 <section class="section" aria-labelledby="intro-h"><div class="wrap narrow intro-block">
@@ -553,9 +567,22 @@ ${shareBar(route, u.title)}
 
 function galleryPages() {
   const p = pages.gallery;
+  const vids = videos.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const clips = sortedAlbums.flatMap((a) => a.photos.filter((x) => x.type === 'video').map((x) => ({ ...x, album: a })));
+  const clipCard = (c) => `<article class="card">
+<a class="card-media video-thumb" href="/gallery/${c.album.slug}/#${c.id}" tabindex="-1" aria-hidden="true"><img src="${esc(c.thumb)}" alt="" loading="lazy" decoding="async" width="640" height="360" style="object-position:50% 30%"><span class="play-badge"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+<div class="card-body"><p class="label">Competition clip · ${esc(c.duration || '')}</p><h3><a href="/gallery/${c.album.slug}/#${c.id}">${esc(c.album.title)}: ${esc(c.caption.replace(/^Video \([^)]*\): /, '').split('.')[0])}</a></h3><p class="meta">In the ${esc(c.album.title)} album</p></div></article>`;
+  const latest = latestCompetitionAlbum;
   const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
-<section class="section"><div class="wrap"><h2>Albums</h2><div class="grid cards-3">${albums.map(albumCard).join('')}</div>
-<div class="empty-state contributor"><p><strong>Help build the archive.</strong> If you have photographs, prints or programmes from past championships, send them with the year, division and photographer if known.</p><p><a class="btn btn-ghost" href="${esc(mailto('Archive submission: photographs'))}">Contribute photographs</a></p></div></div></section>`;
+<section class="section" aria-labelledby="latest-album-h"><div class="wrap feature-album">
+<a class="feature-album-media" href="/gallery/${latest.slug}/" tabindex="-1" aria-hidden="true">${thumb(latest.hero)}</a>
+<div><p class="kicker">Newest competition</p><h2 id="latest-album-h"><a href="/gallery/${latest.slug}/">${esc(latest.title)}</a></h2><p class="meta">${esc(latest.year)} · ${countMedia(latest)}</p><p>${esc(latest.summary)}</p><p><a class="btn btn-navy" href="/gallery/${latest.slug}/">Open the album</a></p></div>
+</div></section>
+<section class="section alt" aria-labelledby="albums-h"><div class="wrap"><h2 id="albums-h">Albums</h2><div class="grid cards-3">${sortedAlbums.map(albumCard).join('')}</div></div></section>
+<section class="section" id="video" aria-labelledby="video-h" tabindex="-1"><div class="wrap"><h2 id="video-h">Video</h2>
+<div class="grid cards-3">${clips.map(clipCard).join('')}${vids.map(videoCard).join('')}</div>
+<p class="muted small">Competition clips play on this site. Broadcast reports and interviews are coverage from their publishers, not federation statements.</p>
+<div class="empty-state contributor"><p><strong>Help build the archive.</strong> If you have photographs, video, prints or programmes from past championships, send them with the year, division and photographer if known.</p><p><a class="btn btn-ghost" href="${esc(mailto('Archive submission: photos or video'))}">Contribute photos or video</a></p></div></div></section>`;
   page({ route: '/gallery/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
 
   for (const a of albums) {
@@ -563,44 +590,41 @@ function galleryPages() {
     const ev = eventById[a.event];
     const grid = a.photos
       .map((ph, i) => {
+        if (ph.type === 'video') {
+          return `<li><a class="thumb thumb-video" id="${ph.id}" href="${esc(ph.video)}" data-index="${i}" data-type="video" data-poster="${esc(ph.poster)}" data-caption="${esc(ph.caption)}" data-credit="${esc(ph.credit)}" data-alt="${esc(ph.alt)}"><img src="${esc(ph.thumb)}" alt="${esc(ph.alt)}" loading="lazy" decoding="async" width="400" height="400"><span class="play-badge"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="thumb-chip thumb-dur">${esc(ph.duration || 'Video')}</span></a></li>`;
+        }
         const src = isPhoto(ph) ? ph.display : `/assets/art/${ph.id}.svg`;
         const th = isPhoto(ph) ? ph.thumb : src;
         return `<li><a class="thumb" id="${ph.id}" href="${esc(src)}" data-index="${i}" data-caption="${esc(ph.caption)}" data-credit="${esc(ph.credit)}" data-alt="${esc(ph.alt || ph.caption)}"><img src="${esc(th)}" alt="${esc(ph.alt || ph.caption)}" loading="lazy" decoding="async" width="400" height="400">${!isPhoto(ph) ? '<span class="thumb-chip">Preview</span>' : ''}</a></li>`;
       })
       .join('');
-    const b = `${pageHero({ hero: heroes[a.hero], title: a.title, kicker: `<a href="/gallery/">Photo Gallery</a> · ${esc(a.year)}`, intro: '', crumbsHtml: crumbs([['Home', '/'], ['Photo Gallery', '/gallery/'], [a.title, route]]) })}
+    const hasVideo = a.photos.some((x) => x.type === 'video');
+    const b = `${pageHero({ hero: heroes[a.hero], title: a.title, kicker: `<a href="/gallery/">Photos &amp; Video</a> · ${esc(a.year)}`, intro: '', crumbsHtml: crumbs([['Home', '/'], ['Photos & Video', '/gallery/'], [a.title, route]]) })}
 <section class="section"><div class="wrap">
-<div class="narrow-left"><p class="big">${esc(a.intro)}</p>${ev ? `<p>Edition: <a href="/competitions/${ev.slug}/">${esc(ev.name)}</a> · <a href="/competitions/${ev.slug}/#results">results</a></p>` : ''}</div>
-<ul class="thumb-grid${a.photos.length === 1 ? ' single' : ''}" data-gallery aria-label="${esc(a.title)} photographs">${grid}</ul>
-<p class="muted small">Select a photograph to see it in full with its caption and credit. Each photo has its own link for sharing.</p>
+<div class="narrow-left"><p class="big">${esc(a.intro)}</p><p class="meta">${countMedia(a)}</p>${ev ? `<p>Edition: <a href="/competitions/${ev.slug}/">${esc(ev.name)}</a> · <a href="/competitions/${ev.slug}/#results">results</a></p>` : ''}</div>
+<ul class="thumb-grid${a.photos.length === 1 ? ' single' : ''}" data-gallery aria-label="${esc(a.title)}: ${hasVideo ? 'photos and video' : 'photographs'}">${grid}</ul>
+<p class="muted small">Select a ${hasVideo ? 'photo or video' : 'photograph'} to see it in full with its caption and credit. Each item has its own link for sharing.${hasVideo ? ' Videos start only when you press play.' : ''}</p>
 ${shareBar(route, a.title)}
+<p><a class="text-link" href="/gallery/">← All photos and video</a></p>
 </div></section>
-<div class="viewer" data-viewer role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-<div class="viewer-stage"><img class="viewer-img" alt=""><div class="viewer-cap"><p class="viewer-caption"></p><p class="viewer-credit"></p><p class="viewer-count" aria-live="polite"></p></div></div>
+<div class="viewer" data-viewer role="dialog" aria-modal="true" aria-label="${hasVideo ? 'Photo and video viewer' : 'Photo viewer'}" hidden>
+<div class="viewer-stage"><img class="viewer-img" alt="">${hasVideo ? '<video class="viewer-video" controls playsinline preload="none" hidden></video>' : ''}<div class="viewer-cap"><p class="viewer-caption"></p><p class="viewer-credit"></p><p class="viewer-count" aria-live="polite"></p></div></div>
 <button type="button" class="viewer-btn viewer-close" data-close aria-label="Close viewer"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4"/></svg></button>
-<button type="button" class="viewer-btn viewer-prev" data-vprev aria-label="Previous photo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
-<button type="button" class="viewer-btn viewer-next" data-vnext aria-label="Next photo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button type="button" class="viewer-btn viewer-prev" data-vprev aria-label="Previous item"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+<button type="button" class="viewer-btn viewer-next" data-vnext aria-label="Next item"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
 </div>`;
-    page({ route, title: `${a.title} · Photos`, description: a.summary, body: b, hero: heroes[a.hero], ogKicker: 'Photo album' });
+    page({ route, title: `${a.title} · Photos & Video`, description: a.summary, body: b, hero: heroes[a.hero], ogKicker: hasVideo ? 'Photos and video' : 'Photo album' });
   }
-}
 
-function videoPages() {
-  const p = pages.videos;
-  const list = videos.slice().sort((a, b) => b.date.localeCompare(a.date));
-  const body = `${pageHero({ hero: heroes[p.hero], title: p.h1, kicker: p.kicker, intro: esc(p.intro) })}
-<section class="section"><div class="wrap"><div class="grid cards-2">${list.map(videoCard).join('')}</div>
-<p class="muted small">Broadcast reports are media coverage from their publishers, not federation statements.</p></div></section>`;
-  page({ route: '/videos/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
-
-  for (const v of list) {
+  // Watch pages for broadcaster videos keep their permanent addresses under /videos/<slug>/.
+  for (const v of vids) {
     const route = `/videos/${v.slug}/`;
     const ev = eventById[v.event];
     const poster = heroes[v.poster];
     const player = v.youtubeId
       ? `<div class="player" data-player data-yt="${esc(v.youtubeId)}" data-title="${esc(v.title)}">${picture(poster, { eager: true, cls: 'player-poster' })}<button type="button" class="player-play" data-play aria-label="Play video: ${esc(v.title)} (loads YouTube)"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Play</span></button><p class="player-note">Plays from YouTube after you press play.</p></div>`
       : `<div class="player"><a class="player-link" href="${esc(v.watchUrl)}" rel="noopener" target="_blank">${picture(poster, { eager: true, cls: 'player-poster' })}<span class="player-play"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Watch at publisher</span></span><span class="visually-hidden"> (opens ${esc(v.publisher)} in a new tab)</span></a></div>`;
-    const b = `<section class="watch"><div class="wrap">${crumbs([['Home', '/'], ['Videos', '/videos/'], [v.title, route]])}
+    const b = `<section class="watch"><div class="wrap">${crumbs([['Home', '/'], ['Photos & Video', '/gallery/'], [v.title, route]])}
 <div class="watch-grid"><div>${player}${provChip(poster)}</div>
 <div class="watch-info"><p class="label">${esc(v.label)}</p><h1>${esc(v.title)}</h1>
 <p class="meta-row"><span>${esc(v.publisher)}</span><time datetime="${v.date}">${fmtDate(v.date)}</time>${v.duration ? `<span>${esc(v.duration)}</span>` : ''}</p>
@@ -611,7 +635,7 @@ ${ev ? `<div class="panel related-edition"><p class="label">Related edition</p><
 <p class="muted small">Coverage by ${esc(v.publisher)}. Rights remain with the publisher.</p>
 ${flagsBlock(v.flag ? [v.flag] : [])}
 ${shareBar(route, v.title)}
-<p><a class="text-link" href="/videos/">← All videos</a></p></div></div></div></section>
+<p><a class="text-link" href="/gallery/#video">← All photos and video</a></p></div></div></div></section>
 ${ev ? relatedBlock(ev.id, { exclude: route }) : ''}`;
     page({ route, title: v.title, description: v.summary, body: b, hero: poster, ogKicker: v.label, type: 'video.other' });
   }
@@ -665,7 +689,9 @@ function extras() {
     '/news/edwin-cruz-obando-wins-mr-belize-2026/  /whats-new/edwin-cruz-obando-mr-belize-2026/  301',
     '/news/randy-hyde-back-to-back-mr-belize-titles/  /whats-new/randy-hyde-open-your-eyes/  301',
     '/news/*  /whats-new/  301',
-    '/news  /whats-new/  301', ''].join('\n'));
+    '/news  /whats-new/  301',
+    '/videos/  /gallery/#video  301',
+    '/videos  /gallery/#video  301', ''].join('\n'));
   const csp = "default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-HASH'; frame-src https://www.youtube-nocookie.com; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
   const inline = "document.documentElement.classList.add('js')";
   const hash = sha256(inline);
@@ -696,7 +722,6 @@ athleteGuide();
 articlesPage();
 whatsNewPages();
 galleryPages();
-videoPages();
 contactPage();
 notFound();
 extras();
