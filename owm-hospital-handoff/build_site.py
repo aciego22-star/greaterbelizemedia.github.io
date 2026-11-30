@@ -23,7 +23,10 @@ def socials(cls='socials'):
     return ('<div class="' + cls + '">'
             '<a class="social fb" href="' + FB + '" target="_blank" rel="noopener" aria-label="Facebook">' + brand(FB_PATH) + '</a>'
             '<a class="social ig" href="' + ig + '" target="_blank" rel="noopener" aria-label="Instagram">' + brand(IG_PATH) + '</a>'
+            '<a class="social wa" href="' + WHATSAPP + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + brand(WA_PATH) + '</a>'
             '</div>')
+WHATSAPP = 'https://wa.me/5016752328'
+WA_PATH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
 SOON = '<span class="soon" data-es="Próximamente">Coming soon</span>'
 
 
@@ -161,6 +164,7 @@ def footer():
           <li>''' + icon('mail') + '''<a href="mailto:info@owmhospital.bz">info@owmhospital.bz</a></li>
           <li>''' + brand(FB_PATH) + '''<a href="''' + FB + '''" target="_blank" rel="noopener">Facebook</a></li>
           <li>''' + brand(IG_PATH) + '''<a href="''' + (INSTAGRAM or IG_FALLBACK) + '''" target="_blank" rel="noopener">Instagram</a></li>
+          <li>''' + brand(WA_PATH) + '''<a href="''' + WHATSAPP + '''" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
       </div>
     </div>
@@ -298,6 +302,7 @@ def page(fname, active, title_en, title_es, desc_en, desc_es, body):
            '<script src="assets/i18n.js" defer></script>\n<script src="assets/main.js" defer></script>\n'
            '</head>\n<body>\n' + header(active) + '\n\n<main id="main">\n' + body + '\n</main>\n\n' +
            footer() + '\n' + overlays() + '\n</body>\n</html>\n')
+    out = re.sub(r'<span class="(?:label|kicker)"[^>]*>[^<]*</span>\s*', '', out)
     open(ROOT + fname, 'w', encoding='utf-8').write(out)
     print('wrote', fname, round(len(out) / 1024), 'KB')
 
@@ -623,12 +628,13 @@ whats_new = """
     <div class="wrap">
       <div class="cta-band reveal">
         <div>
-          <h2 data-es="Siga a OWMH en redes sociales">Follow OWMH on social media</h2>
-          <p data-es="Los anuncios más recientes del hospital se publican primero en Facebook e Instagram.">The hospital posts its newest announcements on Facebook and Instagram first.</p>
+          <h2 data-es="Conéctese con OWMH">Stay connected with OWMH</h2>
+          <p data-es="Siga las novedades en Facebook e Instagram, o escríbale al hospital por WhatsApp.">Follow the latest on Facebook and Instagram, or message the hospital on WhatsApp.</p>
         </div>
         <div class="hero-actions">
           <a class="btn btn-on-white" href=\"""" + FB + """\" target="_blank" rel="noopener">""" + brand(FB_PATH) + """Facebook</a>
           <a class="btn btn-glass" href=\"""" + (INSTAGRAM or IG_FALLBACK) + """\" target="_blank" rel="noopener">""" + brand(IG_PATH) + """Instagram</a>
+          <a class="btn btn-glass" href=\"""" + WHATSAPP + """\" target="_blank" rel="noopener">""" + brand(WA_PATH) + """WhatsApp</a>
         </div>
       </div>
     </div>
@@ -779,6 +785,12 @@ for fname, active in ACTIVE.items():
                  '<div class="contact-card reveal"><span class="card-icon">' + brand(IG_PATH) + '</span><div><h3>Instagram</h3>'
                  '<p><a href="' + (INSTAGRAM or IG_FALLBACK) + '" target="_blank" rel="noopener" data-es="Síganos en Instagram">Follow us on Instagram</a></p></div></div>\n        ')
         main = main[:fb_start] + cards + main[fb_end:]
+    if fname == 'contact.html' and 'WhatsApp</h3>' not in main:
+        ig_card = main.index('Instagram</h3>')
+        after = main.index('<div class="contact-card reveal">', ig_card)
+        wa = ('<div class="contact-card reveal"><span class="card-icon">' + brand(WA_PATH) + '</span><div><h3>WhatsApp</h3>'
+              '<p><a class="tnum" href="' + WHATSAPP + '" target="_blank" rel="noopener">+501 675-2328</a></p></div></div>\n        ')
+        main = main[:after] + wa + main[after:]
     if fname == 'owm-ai.html':
         main = main.replace('data-es="Capacidad futura propuesta">Proposed Future Capability</span>', 'data-es="Próximamente">Coming soon</span>')
         main = main.replace('<h1><span data-es="Próximamente:">Coming soon:</span> OWM AI</h1>', '<h1>OWM AI</h1>')
