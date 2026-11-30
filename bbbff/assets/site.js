@@ -19,7 +19,7 @@
     if (open) {
       nav.style.top = header.getBoundingClientRect().bottom + 'px';
       var first = nav.querySelector('a, button');
-      if (first) first.focus();
+      if (first) first.focus({ preventScroll: true });
     }
   }
   function syncSubs() {

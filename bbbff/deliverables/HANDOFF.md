@@ -168,7 +168,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-30 01:58 UTC: **64/64 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-11-30 02:25 UTC: **64/64 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
