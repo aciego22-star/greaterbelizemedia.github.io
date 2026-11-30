@@ -13,8 +13,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     setupHeader();
     setupNav();
-    setupDeck();
-    setupVideo();
+    setupHero();
     setupReveal();
     setupDialogs();
     setupFilters();
@@ -70,90 +69,132 @@
     });
   }
 
-  /* ---------- Hero preview deck ---------- */
-  function setupDeck() {
-    var deck = document.querySelector(".deck");
-    if (!deck) { return; }
-    var cards = Array.prototype.slice.call(deck.querySelectorAll(".deck-card"));
-    var order = cards.map(function (_, i) { return i; });
+  /* ---------- Hero slideshow: images advance exactly every 6 seconds ---------- */
+  function setupHero() {
+    var hero = document.getElementById("hero");
+    if (!hero) { return; }
+    var SLIDE_MS = 6000;
+    var VIDEO_MAX_MS = 60000;
+    var slides = Array.prototype.slice.call(hero.querySelectorAll(".slide"));
+    var dots = Array.prototype.slice.call(hero.querySelectorAll(".hero-dot"));
+    var pauseBtn = hero.querySelector(".hero-pause");
+    var videoSlide = hero.querySelector("[data-video-slide]");
+    var video = videoSlide ? videoSlide.querySelector("video") : null;
+    var current = 0;
     var timer = null;
-    var paused = false;
+    var paused = reduced.matches;
+    var offscreen = false;
+
+    function inRotation() {
+      return slides.filter(function (sl) { return !sl.hidden; });
+    }
 
     function render() {
-      order.forEach(function (cardIndex, pos) {
-        cards[cardIndex].setAttribute("data-pos", String(pos));
-        cards[cardIndex].setAttribute("aria-pressed", pos === 0 ? "true" : "false");
+      slides.forEach(function (sl, i) {
+        var on = i === current;
+        sl.classList.toggle("is-active", on);
+        sl.setAttribute("aria-hidden", on ? "false" : "true");
       });
+      dots.forEach(function (d, i) { d.setAttribute("aria-current", i === current ? "true" : "false"); });
+      hero.classList.remove("is-timing");
+      void hero.offsetWidth;
     }
-    function bringFront(cardIndex) {
-      order = [cardIndex].concat(order.filter(function (i) { return i !== cardIndex; }));
+
+    function stopTimer() { clearTimeout(timer); timer = null; hero.classList.remove("is-timing"); }
+
+    function startTimer() {
+      stopTimer();
+      if (paused || offscreen || document.hidden) { return; }
+      var isVideo = slides[current] === videoSlide;
+      if (isVideo && video) {
+        video.currentTime = 0;
+        var p = video.play();
+        if (p && p.catch) { p.catch(function () { schedule(SLIDE_MS); }); }
+        var ms = isFinite(video.duration) && video.duration > 0 ? Math.min(video.duration * 1000, VIDEO_MAX_MS) : SLIDE_MS;
+        schedule(ms);
+      } else {
+        schedule(SLIDE_MS);
+      }
+    }
+
+    function schedule(ms) {
+      hero.style.setProperty("--slide-ms", ms + "ms");
+      hero.classList.add("is-timing");
+      timer = setTimeout(function () { go(1); }, ms);
+    }
+
+    function go(step) {
+      var order = inRotation();
+      var pos = order.indexOf(slides[current]);
+      var next = order[(pos + step + order.length) % order.length];
+      if (video && slides[current] === videoSlide && next !== videoSlide) { video.pause(); }
+      current = slides.indexOf(next);
       render();
-    }
-    function next() { bringFront(order[1]); }
-    function schedule() {
-      clearInterval(timer);
-      if (reduced.matches) { return; }
-      timer = setInterval(function () {
-        if (!paused && !document.hidden && window.innerWidth > 1000) { next(); }
-      }, 6000);
+      startTimer();
     }
 
-    cards.forEach(function (card, i) {
-      card.addEventListener("click", function () { bringFront(i); schedule(); });
+    function setPaused(state) {
+      paused = state;
+      hero.classList.toggle("is-paused", paused);
+      pauseBtn.setAttribute("aria-label", paused ? t("Play slideshow", "Reproducir presentación") : t("Pause slideshow", "Pausar presentación"));
+      pauseBtn.setAttribute("data-es-aria", paused ? "Reproducir presentación" : "Pausar presentación");
+      pauseBtn.dataset.enAria = paused ? "Play slideshow" : "Pause slideshow";
+      if (paused) {
+        stopTimer();
+        if (video && !video.paused) { video.pause(); }
+      } else {
+        startTimer();
+      }
+    }
+
+    hero.querySelector(".hero-next").addEventListener("click", function () { go(1); });
+    hero.querySelector(".hero-prev").addEventListener("click", function () { go(-1); });
+    pauseBtn.addEventListener("click", function () { setPaused(!paused); });
+    dots.forEach(function (d, i) {
+      d.addEventListener("click", function () {
+        if (slides[i].hidden) { return; }
+        if (video && slides[current] === videoSlide) { video.pause(); }
+        current = i; render(); startTimer();
+      });
     });
-    deck.addEventListener("mouseenter", function () { paused = true; });
-    deck.addEventListener("mouseleave", function () { paused = false; });
-    deck.addEventListener("focusin", function () { paused = true; });
-    deck.addEventListener("focusout", function () { paused = false; });
-
-    render();
-    schedule();
-  }
-
-  /* ---------- Hero video: shown only once a real file can play ---------- */
-  function setupVideo() {
-    var hero = document.querySelector(".hero");
-    var video = hero ? hero.querySelector("video") : null;
-    var toggle = hero ? hero.querySelector(".video-toggle") : null;
-    if (!video || !toggle) { return; }
-
-    function syncToggle() {
-      var playing = !video.paused;
-      toggle.querySelector(".ic-pause").style.display = playing ? "" : "none";
-      toggle.querySelector(".ic-play").style.display = playing ? "none" : "";
-      var label = toggle.querySelector(".vt-label");
-      label.textContent = playing ? t("Pause video", "Pausar video") : t("Play video", "Reproducir video");
-      toggle.setAttribute("aria-label", label.textContent);
-    }
-
-    if (reduced.matches) { return; }
-
-    video.muted = true;
-    video.addEventListener("canplay", function () {
-      hero.classList.add("video-ready");
-      var p = video.play();
-      if (p && p.catch) { p.catch(function () { syncToggle(); }); }
-      syncToggle();
-    }, { once: true });
-    video.addEventListener("play", syncToggle);
-    video.addEventListener("pause", syncToggle);
-    toggle.addEventListener("click", function () {
-      if (video.paused) { video.play(); } else { video.pause(); }
+    hero.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { go(1); }
+      if (e.key === "ArrowLeft") { go(-1); }
     });
+    var x0 = null;
+    hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", function (e) {
+      if (x0 === null) { return; }
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 48) { go(dx < 0 ? 1 : -1); }
+      x0 = null;
+    }, { passive: true });
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
-        if (!hero.classList.contains("video-ready")) { return; }
-        if (!entries[0].isIntersecting) { video.pause(); }
-      }, { threshold: 0.1 }).observe(hero);
+        offscreen = !entries[0].isIntersecting;
+        if (offscreen) { stopTimer(); if (video) { video.pause(); } } else if (!timer) { startTimer(); }
+      }, { threshold: 0.2 }).observe(hero);
     }
-
-    document.addEventListener("owm:langchange", function () {
-      if (hero.classList.contains("video-ready")) { syncToggle(); }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { stopTimer(); } else if (!timer) { startTimer(); }
     });
 
-    video.preload = "auto";
-    video.load();
+    /* The video joins the rotation only once a real file is present and playable. */
+    if (video && !reduced.matches) {
+      video.muted = true;
+      video.addEventListener("loadedmetadata", function () {
+        videoSlide.hidden = false;
+        if (dots[3]) { dots[3].hidden = false; }
+      }, { once: true });
+      video.addEventListener("ended", function () { if (slides[current] === videoSlide && !paused) { go(1); } });
+      video.preload = "metadata";
+      video.load();
+    }
+
+    render();
+    hero.classList.toggle("is-paused", paused);
+    startTimer();
   }
 
   /* ---------- Scroll reveal with per-group stagger ---------- */

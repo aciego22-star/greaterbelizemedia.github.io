@@ -30,7 +30,7 @@
       <span class="wordmark"><span class="wm-top">Orange Walk</span><span class="wm-sub">Multicare Hospital</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-es-aria="Navegación principal">
-      <ul class="nav-links"><li><a href="centers.html" data-es="Centros">Centers</a></li><li><a href="specialists.html" data-es="Especialistas">Specialists</a></li><li><a href="patients.html" data-es="Pacientes">Patients</a></li><li><a href="about.html" data-es="Nosotros">About</a></li><li><a href="contact.html" data-es="Contacto">Contact</a></li></ul>
+      <ul class="nav-links"><li><a href="centers.html" data-es="Centros">Centers</a></li><li><a href="specialists.html" data-es="Especialistas">Specialists</a></li><li><a href="patients.html" data-es="Pacientes">Patients</a></li><li><a href="whats-new.html" data-es="Novedades">What&#x27;s New</a></li><li><a href="about.html" data-es="Nosotros">About</a></li><li><a href="contact.html" data-es="Contacto">Contact</a></li></ul>
       <div class="nav-panel-extra">
         <div class="more-links">
           <a href="gallery.html" data-es="Galería">Gallery</a>
@@ -58,39 +58,83 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-media" aria-hidden="true">
-      <img src="assets/images/exterior.webp" alt="" width="1284" height="838" fetchpriority="high">
-      <video muted loop playsinline preload="none" poster="assets/images/exterior.webp" tabindex="-1">
-        <source src="assets/media/hero-video.mp4" type="video/mp4">
-      </video>
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Orange Walk Multicare Hospital highlights" data-es-aria="Aspectos destacados de Orange Walk Multicare Hospital">
+    <div class="slides">
+      <article class="slide s-exterior is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" data-es-aria="1 de 3">
+        <picture class="slide-media">
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/media/hero/exterior-mobile.webp" width="941" height="1672">
+          <img src="assets/media/hero/exterior-desktop.webp" alt="Front of Orange Walk Multicare Hospital with its teal sign and covered entrance" data-es-alt="Fachada de Orange Walk Multicare Hospital con su letrero turquesa y entrada techada" width="1672" height="941" fetchpriority="high">
+        </picture>
+        <div class="slide-scrim"></div>
+        <div class="wrap slide-copy">
+          <span class="label" data-es="Orange Walk, norte de Belice">Orange Walk, Northern Belize</span>
+          <h1 id="hero-title"><span data-es="Lo mejor en atención médica y quirúrgica, cerca de">The best in surgical and medical care, close to</span> <em data-es="usted.">home.</em></h1>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="appointment.html" data-book><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg><span data-es="Agendar visita">Book a visit</span></a>
+            <a class="btn btn-glass" href="specialists.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></svg><span data-es="Buscar un especialista">Find a specialist</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="slide s-ct" role="group" aria-roledescription="slide" aria-label="2 of 3" data-es-aria="2 de 3" aria-hidden="true">
+        <picture class="slide-media">
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/media/hero/ct-mobile.webp" width="1080" height="1920">
+          <img src="assets/media/hero/ct-desktop.webp" alt="Patient lying on the table of the hospital's CT scanner" data-es-alt="Paciente en la camilla del tomógrafo del hospital" width="1672" height="941" loading="lazy">
+        </picture>
+        <div class="slide-scrim"></div>
+        <div class="wrap slide-copy">
+          <span class="label" data-es="Imagenología diagnóstica">Diagnostic imaging</span>
+          <h2 data-es="Tomografía disponible para emergencias">CT scan now available for emergencies</h2>
+          <p class="hero-lead tnum" data-es="De 8:00 a.m. a 5:00 p.m. Las imágenes pueden enviarse por WhatsApp o correo electrónico.">8:00 a.m. to 5:00 p.m. Images can be sent by WhatsApp or email.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="centers.html#imaging"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></svg><span data-es="Sobre la tomografía">About CT imaging</span></a>
+            <a class="btn btn-glass tnum" href="tel:+5016752328"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+501 675-2328</a>
+          </div>
+        </div>
+      </article>
+      <article class="slide s-team" role="group" aria-roledescription="slide" aria-label="3 of 3" data-es-aria="3 de 3" aria-hidden="true">
+        <div class="slide-backdrop" style="background-image:url('assets/media/hero/team-desktop.webp')"></div>
+        <picture class="slide-media">
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/media/hero/team-mobile.webp" width="941" height="1672">
+          <img src="assets/media/hero/team-desktop.webp" alt="Portraits of the hospital's eleven physicians with their names and specialties" data-es-alt="Retratos de los once médicos del hospital con sus nombres y especialidades" width="1672" height="941" loading="lazy">
+        </picture>
+        <div class="slide-scrim"></div>
+        <div class="wrap slide-copy">
+          <div>
+            <span class="label" data-es="Nuestros especialistas">Meet our specialists</span>
+            <h2 data-es="Once médicos. Diez especialidades. Un equipo.">Eleven physicians. Ten specialties. One team.</h2>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="specialists.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><span data-es="Conozca al equipo">Meet the team</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="slide s-video" role="group" aria-roledescription="slide" aria-label="Hospital video" data-es-aria="Video del hospital" aria-hidden="true" data-video-slide hidden>
+        <video class="slide-media" muted playsinline preload="none" poster="assets/media/hero/exterior-desktop.webp" tabindex="-1" aria-hidden="true">
+          <source src="assets/media/hero-video.mp4" type="video/mp4">
+        </video>
+        <div class="slide-scrim"></div>
+        <div class="wrap slide-copy">
+          <span class="label" data-es="Nuestras instalaciones">Our facility</span>
+          <h2 data-es="Conozca Orange Walk Multicare Hospital">A closer look at Orange Walk Multicare Hospital</h2>
+        </div>
+      </article>
     </div>
-    <div class="wrap hero-grid">
-      <div class="hero-anim">
-        <span class="label" data-es="Orange Walk, norte de Belice">Orange Walk, Northern Belize</span>
-        <h1 id="hero-title"><span data-es="Lo mejor en atención médica y quirúrgica, cerca de">The best in surgical and medical care, close to</span> <em data-es="usted.">home.</em></h1>
-        <p class="hero-lead" data-es="Once médicos en diez especialidades, tomografía computarizada y un quirófano moderno, sobre la carretera Philip Goldson en Orange Walk.">Eleven physicians across ten specialties, CT imaging and a modern operating theatre, on the Philip Goldson Highway in Orange Walk.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="appointment.html" data-book><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></svg><span data-es="Agendar visita">Book a visit</span></a>
-          <a class="btn btn-glass" href="specialists.html"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></svg><span data-es="Buscar un especialista">Find a specialist</span></a>
+
+    <div class="hero-controls">
+      <div class="wrap hero-controls-in">
+        <div class="hero-dots" role="group" aria-label="Choose a slide" data-es-aria="Elegir diapositiva">
+          <button type="button" class="hero-dot" aria-current="true" aria-label="Hospital" data-es-aria="Hospital"><span></span></button>
+          <button type="button" class="hero-dot" aria-label="CT imaging" data-es-aria="Tomografía"><span></span></button>
+          <button type="button" class="hero-dot" aria-label="Our physicians" data-es-aria="Nuestros médicos"><span></span></button>
+          <button type="button" class="hero-dot" aria-label="Hospital video" data-es-aria="Video del hospital" hidden><span></span></button>
+        </div>
+        <div class="hero-btns">
+          <button type="button" class="hero-btn hero-prev" aria-label="Previous slide" data-es-aria="Diapositiva anterior"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button>
+          <button type="button" class="hero-btn hero-pause" aria-label="Pause slideshow" data-es-aria="Pausar presentación"><svg class="i i-sm ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></svg><svg class="i i-sm ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></button>
+          <button type="button" class="hero-btn hero-next" aria-label="Next slide" data-es-aria="Siguiente diapositiva"><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
         </div>
       </div>
-      <div class="deck" role="group" aria-label="Facility highlights" data-es-aria="Instalaciones destacadas">
-        <button type="button" class="deck-card" data-pos="0">
-          <img src="assets/images/surgery-800.webp" alt="Surgical team at work in the operating theatre" data-es-alt="Equipo quirúrgico trabajando en el quirófano" width="800" height="593">
-          <span class="deck-cap"><b data-es="Quirófano">Operating theatre</b><span data-es="Cirugía">Surgery</span></span>
-        </button>
-        <button type="button" class="deck-card" data-pos="1">
-          <img src="assets/media/ct-portrait.webp" alt="CT scanner suite with a patient on the table" data-es-alt="Sala de tomografía con un paciente en la camilla" width="800" height="963">
-          <span class="deck-cap"><b data-es="Sala de tomografía">CT imaging suite</b><span data-es="Imagenología">Imaging</span></span>
-        </button>
-        <button type="button" class="deck-card" data-pos="2">
-          <img src="assets/images/ward-800.webp" alt="Inpatient room with two prepared beds and monitors" data-es-alt="Habitación con dos camas preparadas y monitores" width="800" height="597">
-          <span class="deck-cap"><b data-es="Habitaciones">Inpatient rooms</b><span data-es="Atención">Care</span></span>
-        </button>
-      </div>
     </div>
-    <button type="button" class="video-toggle"><svg class="i i-sm ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></svg><svg class="i i-sm ic-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><span class="vt-label">Pause video</span></button>
   </section>
 
   <section class="triage" aria-label="Quick actions" data-es-aria="Acciones rápidas">
@@ -180,13 +224,16 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0" aria-label="NHI referrals" data-es-aria="Referencias del NHI">
+  <section class="section section-rule" aria-labelledby="news-title">
     <div class="wrap">
-      <div class="nhi-band reveal">
-        <span class="icon-well"><svg class="i i-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></svg></span>
-        <div><h3 data-es="OWM ahora acepta referencias del NHI">OWM now accepts NHI referrals</h3><p data-es="Para personas registradas en los distritos de Orange Walk y Corozal. Traiga su referencia del NHI y su identificación al llegar.">For registered persons in the Orange Walk and Corozal districts. Bring your NHI referral and identification when you arrive.</p></div>
-        <a class="btn btn-ghost" href="patients.html#nhi"><span data-es="Cómo funcionan las referencias">How NHI referrals work</span><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+      <div class="section-head-row reveal">
+        <div class="section-head">
+          <span class="label" data-es="Novedades en OWMH">What's new at OWMH</span>
+          <h2 id="news-title" data-es="Lo más reciente del hospital">The latest from the hospital</h2>
+        </div>
+        <a class="link-arrow" href="whats-new.html"><span data-es="Todas las novedades">All updates</span><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
       </div>
+      <div class="news-grid"><a class="news-card reveal" id="news-ct" href="centers.html#imaging"><div class="news-media"><img src="assets/media/hero/ct-desktop.webp" alt="" width="1672" height="941" loading="lazy" style="object-position:70% 50%"></div><div class="news-body"><div class="news-meta"><span class="tag" data-es="Imagenología">Diagnostic imaging</span><span class="news-date" data-es="Fecha por confirmar">Date to be confirmed</span></div><h3 data-es="Tomografía ahora disponible para emergencias">CT scan now available for emergencies</h3><p data-es="Orange Walk Multicare Hospital ahora ofrece tomografías para emergencias, de 8:00 a.m. a 5:00 p.m. Las imágenes pueden enviarse a usted o a su médico por WhatsApp o correo electrónico.">Orange Walk Multicare Hospital now offers CT scans for emergencies, from 8:00 a.m. to 5:00 p.m. Images can be sent to you or your physician through WhatsApp or email.</p><span class="link-arrow"><span data-es="Sobre la tomografía">About CT imaging</span><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></div></a><a class="news-card reveal" id="news-nhi" href="patients.html#nhi"><div class="news-media news-media-plain"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /></svg></div><div class="news-body"><div class="news-meta"><span class="tag" data-es="Pacientes">Patients</span><span class="news-date" data-es="Fecha por confirmar">Date to be confirmed</span></div><h3 data-es="OWM ahora acepta referencias del NHI">OWM now accepts NHI referrals</h3><p data-es="Para personas registradas en los distritos de Orange Walk y Corozal. Traiga su referencia del NHI y su identificación al llegar.">For registered persons in the Orange Walk and Corozal districts. Bring your NHI referral and identification when you arrive.</p><span class="link-arrow"><span data-es="Cómo funcionan las referencias">How NHI referrals work</span><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></div></a><a class="news-card reveal" id="news-team" href="specialists.html"><div class="news-media"><img src="assets/media/hero/team-desktop.webp" alt="" width="1672" height="941" loading="lazy" style="object-position:50% 40%"></div><div class="news-body"><div class="news-meta"><span class="tag" data-es="Nuestro equipo">Our team</span><span class="news-date" data-es="Fecha por confirmar">Date to be confirmed</span></div><h3 data-es="Conozca a nuestro equipo médico">Meet our medical team</h3><p data-es="Once médicos en diez especialidades atienden ahora en OWMH, desde cirugía general y laparoscópica hasta pediatría.">Eleven physicians across ten specialties now see patients at OWMH, from general and laparoscopic surgery to pediatrics.</p><span class="link-arrow"><span data-es="Conozca a los médicos">Meet the physicians</span><svg class="i i-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></div></a></div>
     </div>
   </section>
 
@@ -231,6 +278,7 @@
         <ul>
           <li><a href="about.html" data-es="Nosotros">About</a></li>
           <li><a href="gallery.html" data-es="Galería">Gallery</a></li>
+          <li><a href="whats-new.html" data-es="Novedades">What's New</a></li>
           <li><a href="insights.html" data-es="Salud y Noticias">Insights</a></li>
           <li><a href="owm-ai.html">OWM AI</a></li>
           <li><a href="contact.html" data-es="Contacto">Contact</a></li>
