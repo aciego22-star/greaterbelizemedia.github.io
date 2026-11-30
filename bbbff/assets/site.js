@@ -1,6 +1,13 @@
 /* BBBFF site behaviour. Everything here is progressive enhancement: pages, links and content work without it. */
 (function () {
   'use strict';
+  // init() wires one page. The live site calls it once; the single-file board preview calls it after each page swap.
+  function init() {
+  if (window.__bbbffTeardown) window.__bbbffTeardown();
+  var ac = 'AbortController' in window ? new AbortController() : null;
+  var on = ac ? { signal: ac.signal } : false;
+  var timers = [];
+  window.__bbbffTeardown = function () { if (ac) ac.abort(); timers.forEach(clearInterval); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var desktopMq = window.matchMedia('(min-width: 1024px)');
 
@@ -37,19 +44,19 @@
   });
   document.addEventListener('click', function (e) {
     if (desktopMq.matches && !e.target.closest('.has-sub')) subToggles.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-  });
+  }, on);
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var openSub = subToggles.filter(function (b) { return desktopMq.matches && b.getAttribute('aria-expanded') === 'true'; })[0];
     if (openSub) { openSub.setAttribute('aria-expanded', 'false'); openSub.focus(); return; }
     if (toggle && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
-  });
+  }, on);
   if (nav) nav.addEventListener('focusout', function (e) {
     if (!desktopMq.matches) return;
     var li = e.target.closest('.has-sub');
     if (li && !li.contains(e.relatedTarget)) li.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false');
   });
-  (desktopMq.addEventListener ? desktopMq.addEventListener('change', syncSubs) : desktopMq.addListener(syncSubs));
+  (desktopMq.addEventListener ? desktopMq.addEventListener('change', syncSubs, on) : desktopMq.addListener(syncSubs));
   syncSubs();
 
   /* ---------- Home carousel ---------- */
@@ -73,7 +80,7 @@
       if (moveFocus) { var link = slides[index].querySelector('a'); if (link) link.focus({ preventScroll: true }); }
     }
     function stop() { clearInterval(timer); timer = null; }
-    function start() { stop(); if (!userPaused && !hoverPause) timer = setInterval(function () { show(index + 1); }, DELAY); }
+    function start() { stop(); if (!userPaused && !hoverPause) timer = setInterval(function () { show(index + 1); }, DELAY); timers.push(timer); }
     function setPaused(p) {
       userPaused = p;
       pauseBtn.setAttribute('aria-pressed', String(p));
@@ -103,9 +110,10 @@
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { show(index + (dx < 0 ? 1 : -1)); start(); }
       sx = null;
     });
-    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); }, on);
     // Defer the remaining hero images until the first one has loaded.
-    window.addEventListener('load', function () { slides.slice(1).forEach(function (s) { var img = s.querySelector('img'); if (img) img.loading = 'eager'; }); });
+    var eager = function () { slides.slice(1).forEach(function (s) { var img = s.querySelector('img'); if (img) img.loading = 'eager'; }); };
+    if (document.readyState === 'complete') setTimeout(eager, 400); else window.addEventListener('load', eager, on);
   }
 
   /* ---------- Gallery viewer ---------- */
@@ -127,7 +135,7 @@
       vCred.textContent = a.dataset.credit ? 'Credit: ' + a.dataset.credit : '';
       vCount.textContent = items.length > 1 ? 'Photo ' + (current + 1) + ' of ' + items.length : '';
       prevBtn.hidden = nextBtn.hidden = items.length < 2;
-      try { history.replaceState(null, '', '#' + a.id); } catch (e) {}
+      if (!window.__noHashWrite) try { history.replaceState(null, '', '#' + a.id); } catch (e) {}
     }
     function open(i, from) {
       current = i; opener = from || items[i];
@@ -139,7 +147,7 @@
     function close() {
       viewer.hidden = true;
       document.body.style.overflow = '';
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (!window.__noHashWrite) try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       if (opener) opener.focus();
     }
     function step(d) { current = (current + d + items.length) % items.length; render(); }
@@ -168,7 +176,7 @@
       if (target > -1) open(target, items[target]);
     }
     openFromHash(window.__anchor ? '#' + window.__anchor : location.hash);
-    window.addEventListener('hashchange', function () { if (viewer.hidden) openFromHash(location.hash); });
+    window.addEventListener('hashchange', function () { if (viewer.hidden) openFromHash(location.hash); }, on);
   }
 
   /* ---------- Video: load the player only after a click ---------- */
@@ -215,4 +223,7 @@
     var r = document.getElementById('results');
     if (r) { r.focus({ preventScroll: true }); if (window.__anchor) r.scrollIntoView(); }
   }
+  }
+  window.BBBFF_init = init;
+  if (!window.__manualInit) init();
 })();

@@ -308,36 +308,45 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
 }
 await browser.close();
 
-// ---------- 4. Single-file preview ----------
+// ---------- 4. Single-file preview (also the claude.ai artifact) ----------
 {
   const b2 = await chromium.launch();
   const page = await b2.newPage({ viewport: { width: 390, height: 844 } });
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
-  await page.goto('file://' + previewFile);
-  const frame = () => page.frame({ url: /about:srcdoc/ }) || page.frames()[1];
-  await page.waitForTimeout(800);
-  const h1 = await frame().textContent('h1');
-  const fontOk = await frame().evaluate(() => document.fonts.check('700 20px "Barlow Condensed"'));
-  const imgOk = await frame().evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length === 0);
-  await frame().click('.quick-link[href*="#results"]');
+  const F = 'file://' + previewFile;
+  await page.goto(F);
+  await page.waitForTimeout(900);
+  const h1 = await page.textContent('h1');
+  const fontOk = await page.evaluate(() => document.fonts.check('700 20px "Barlow Condensed"'));
+  const imgOk = await page.evaluate(() => [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0 && i.loading !== 'lazy').length === 0);
+  await page.click('.quick-link[href$="---results"]');
   await page.waitForTimeout(500);
-  const onEdition = page.url().includes('#/competitions/mr-belize-2026/') && (await frame().textContent('h1')).includes('Mr. Belize 2026');
-  await frame().click('.edition-nav a[href="/competitions/mr-belize-2025/"]');
+  const onEdition = page.url().endsWith('#competitions--mr-belize-2026---results') && (await page.textContent('h1')).includes('Mr. Belize 2026');
+  await page.click('.edition-nav a[href="#competitions--mr-belize-2025"]');
   await page.waitForTimeout(400);
   await page.goBack();
   await page.waitForTimeout(500);
-  const back = (await frame().textContent('h1')).includes('Mr. Belize 2026');
-  await page.goto('file://' + previewFile + '#/gallery/mr-belize-2026/');
-  await page.waitForTimeout(600);
-  await frame().click('.thumb');
-  const viewerOk = await frame().isVisible('[data-viewer]');
-  await page.goto('file://' + previewFile + '#/articles/');
+  const back = (await page.textContent('h1')).includes('Mr. Belize 2026');
+  await page.goto(F + '#whats-new');
   await page.waitForTimeout(500);
-  const artOk = (await frame().textContent('h1')).trim() === 'Articles';
+  await page.click('h3 a[href="#whats-new--edwin-cruz-obando-mr-belize-2026"]');
+  await page.waitForTimeout(400);
+  const story = (await page.textContent('h1')).includes('Edwin Cruz Obando wins');
+  await page.goto(F + '#gallery--stage-photographs');
+  await page.waitForTimeout(500);
+  await page.click('.thumb >> nth=0');
+  const viewerOk = await page.isVisible('[data-viewer]');
+  await page.goto(F + '#articles');
+  await page.waitForTimeout(500);
+  const artOk = (await page.textContent('h1')).trim() === 'Articles';
+  await page.goto(F + '#videos--open-your-eyes-road-to-mr-belize-2026');
+  await page.waitForTimeout(400);
+  const vid = await page.getAttribute('.player-play', 'href');
   check('Handoff', 'Single-file preview opens offline with fonts and images', h1.includes('Bodybuilding in Belize') && fontOk && imgOk, `${h1} font:${fontOk} img:${imgOk}`);
   check('Handoff', 'Preview: Home → 2026 results → 2025 → Back works', onEdition && back);
-  check('Handoff', 'Preview: gallery viewer and Articles route open', viewerOk && artOk);
+  check('Handoff', 'Preview: What’s New story, gallery viewer and Articles open', story && viewerOk && artOk);
+  check('Handoff', 'Preview: video play control links to YouTube (artifact-safe)', vid === 'https://www.youtube.com/watch?v=hJNJJy_4rxw');
   check('Handoff', 'Preview: no JavaScript errors', errs.length === 0, errs.join('; '));
   await b2.close();
 }
