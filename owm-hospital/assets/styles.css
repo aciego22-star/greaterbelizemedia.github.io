@@ -1395,3 +1395,142 @@ body.dialog-open { overflow: hidden; }
             mask-composite: intersect;
   }
 }
+
+/* ---------- Round 3 refinements ---------- */
+
+/* Smaller hero controls */
+.hero-controls { bottom: 84px; }
+.hero-controls-in { gap: 12px; }
+.hero-dots { gap: 2px; }
+.hero-dot { width: 30px; height: 28px; }
+.hero-dot span { left: 3px; right: 3px; height: 2px; margin-top: -1px; }
+.hero-btns { gap: 6px; }
+.hero-btn { width: 32px; height: 32px; }
+.hero-btn .i { width: 14px; height: 14px; }
+
+/* Centers tiles: the icon row has its own space so it never covers the title */
+.tile { padding-top: 88px; }
+.tile-photo { padding-top: 28px; }
+
+/* More dropdown in the desktop menu */
+.has-sub { position: relative; }
+.sub-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 14px;
+  border: 0; background: none; cursor: pointer;
+  font-size: 0.95rem; font-weight: 500; color: var(--navy);
+  border-radius: var(--r-sm);
+}
+.sub-toggle:hover, .sub-toggle.is-current { color: var(--teal-ink); }
+.sub-toggle.is-current { font-weight: 600; }
+.sub-toggle .i { transition: transform var(--dur-base) var(--ease-out); }
+.sub-toggle[aria-expanded="true"] .i { transform: rotate(180deg); }
+.sub {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  min-width: 230px;
+  list-style: none;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--lift-2);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+  z-index: 320;
+}
+.has-sub.open .sub { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-fast) ease, transform var(--dur-base) var(--ease-out), visibility 0s; }
+.sub a { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-sm); }
+.sub a::after { display: none; }
+.sub a:hover { background: var(--teal-wash); }
+.sub a[aria-current="page"] { background: var(--teal-wash); }
+
+/* "Coming soon" pill */
+.soon {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--teal-wash);
+  color: var(--teal-ink);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.site-foot .soon { background: rgba(94, 234, 212, .12); color: var(--teal-light); margin-right: 4px; }
+
+/* Social icons */
+.socials { display: flex; gap: 10px; }
+.social {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.social .i { width: 18px; height: 18px; }
+.social:hover { transform: translateY(-2px); }
+.socials-foot { margin-top: 22px; }
+.socials-foot .social { background: rgba(255, 255, 255, .08); color: #fff; }
+.socials-foot .social.fb:hover { background: #0866FF; }
+.socials-foot .social.ig:hover { background: #E1306C; }
+.socials-menu { justify-content: center; margin-top: 8px; }
+.socials-menu .social { border: 1px solid var(--hairline); color: var(--navy); }
+.socials-menu .social.fb:hover { color: #0866FF; border-color: #0866FF; }
+.socials-menu .social.ig:hover { color: #E1306C; border-color: #E1306C; }
+.foot-contact .i { width: 16px; height: 16px; margin-top: 4px; color: var(--teal-light); flex-shrink: 0; }
+.contact-card .card-icon .i { width: 22px; height: 22px; }
+
+@media (max-width: 1000px) {
+  /* Mobile menu: every page is a full row; the More group opens inline */
+  .has-sub { position: static; }
+  .sub-toggle { display: none; }
+  .sub { position: static; display: block; min-width: 0; padding: 0; border: 0; box-shadow: none; background: none; opacity: 1; visibility: visible; transform: none; }
+  .sub a { padding: 16px 4px; font-size: 1.2rem; border-bottom: 1px solid var(--hairline); border-radius: 0; gap: 10px; }
+  .sub a:hover, .sub a[aria-current="page"] { background: none; }
+  .sub .soon { font-size: 0.7rem; }
+}
+
+@media (max-width: 680px) {
+  .hero-controls { bottom: 72px; }
+  .tile { padding-top: 84px; }
+  /* Centered footer on phones */
+  .foot-grid { text-align: center; gap: 36px; }
+  .foot-brand { justify-content: center; }
+  .foot-tag { margin-inline: auto; }
+  .socials-foot { justify-content: center; }
+  .site-foot ul { justify-items: center; }
+  .foot-contact li { justify-content: center; text-align: center; max-width: 30ch; margin-inline: auto; }
+  .foot-bottom { flex-direction: column; align-items: center; text-align: center; }
+}
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .head-in { gap: 14px; }
+  .nav-links a, .sub-toggle { padding: 10px 6px; font-size: 0.88rem; }
+  .nav-links a::after { left: 6px; right: 6px; }
+}
+.nav-links a, .sub-toggle, .er-text small, .er-text b { white-space: nowrap; }
+@media (max-width: 1360px) and (min-width: 1001px) {
+  .er-desk { padding: 4px; border-radius: 50%; }
+  .er-text { display: none; }
+}
+@media (max-width: 680px) {
+  .foot-contact li { flex-direction: column; align-items: center; gap: 6px; }
+  .foot-contact .i { margin-top: 0; }
+}
+/* Header room: the coral strip already carries the emergency number, so the header keeps a compact call icon */
+@media (min-width: 1001px) {
+  .er-desk { padding: 4px; border-radius: 50%; }
+  .er-desk .er-dot { width: 34px; height: 34px; }
+  .er-text { display: none; }
+}
+@media (max-width: 1300px) and (min-width: 1001px) {
+  .er-desk { display: none; }
+}
+@media (max-width: 1100px) and (min-width: 1001px) {
+  .btn-book-head { display: none; }
+}
+@media (max-width: 1240px) and (min-width: 1001px) {
+  .head-in { gap: 14px; }
+  .nav-links a, .sub-toggle { padding: 10px 6px; font-size: 0.88rem; }
+  .nav-links a::after { left: 6px; right: 6px; }
+}
+@media (max-width: 1200px) and (min-width: 1001px) {
+  .btn-book-head { display: none; }
+}

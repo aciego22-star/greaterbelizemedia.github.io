@@ -10,6 +10,22 @@ FB = 'https://www.facebook.com/share/18UztZg9Fo/?mibextid=wwXIfr'
 FB_SVG = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.8v-7.5h2.7l.5-3.5h-3.2V7.8c0-.9.5-1.3 1.4-1.3H15z"/></svg>'
 
 E = html.escape
+# Facebook page supplied by the hospital. Instagram handle not yet confirmed: until it is,
+# the icon opens an Instagram search for the hospital's name. Set INSTAGRAM to the profile URL.
+INSTAGRAM = None
+IG_FALLBACK = 'https://www.instagram.com/explore/search/keyword/?q=Orange%20Walk%20Multicare%20Hospital'
+FB_PATH = "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"
+IG_PATH = "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"
+def brand(path_d, cls='i'):
+    return '<svg class="' + cls + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + path_d + '"/></svg>'
+def socials(cls='socials'):
+    ig = INSTAGRAM or IG_FALLBACK
+    return ('<div class="' + cls + '">'
+            '<a class="social fb" href="' + FB + '" target="_blank" rel="noopener" aria-label="Facebook">' + brand(FB_PATH) + '</a>'
+            '<a class="social ig" href="' + ig + '" target="_blank" rel="noopener" aria-label="Instagram">' + brand(IG_PATH) + '</a>'
+            '</div>')
+SOON = '<span class="soon" data-es="Próximamente">Coming soon</span>'
+
 
 def icon(name, cls='i'):
     src = open(LUCIDE + name + '.svg', encoding='utf-8').read()
@@ -60,6 +76,13 @@ def header(active):
              ('contact.html', 'Contact', 'Contacto')]
     lis = ''.join('<li><a href="' + h + '"' + (' aria-current="page"' if h == active else '') +
                   ' data-es="' + E(es) + '">' + E(en) + '</a></li>' for h, en, es in links)
+    more = [('gallery.html', tx('Gallery', 'Galería')), ('insights.html', tx('Insights', 'Salud y Noticias')),
+            ('owm-ai.html', SOON + ' <span>OWM AI</span>')]
+    in_more = active in [h for h, _ in more]
+    sub = ''.join('<li><a href="' + h + '"' + (' aria-current="page"' if h == active else '') + '>' + label + '</a></li>' for h, label in more)
+    lis += ('<li class="has-sub"><button type="button" class="sub-toggle' + (' is-current' if in_more else '') +
+            '" aria-expanded="false" aria-controls="nav-more">' + tx('More', 'Más') + icon('chevron-down', 'i i-sm') + '</button>'
+            '<ul class="sub" id="nav-more">' + sub + '</ul></li>')
     return '''<a class="skip-link" href="#main" data-es="Ir al contenido principal">Skip to main content</a>
 
 <div class="emergency-strip" role="region" aria-label="Emergency contact" data-es-aria="Contacto de emergencia">
@@ -78,13 +101,9 @@ def header(active):
     <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-es-aria="Navegación principal">
       <ul class="nav-links">''' + lis + '''</ul>
       <div class="nav-panel-extra">
-        <div class="more-links">
-          <a href="gallery.html" data-es="Galería">Gallery</a>
-          <a href="insights.html" data-es="Salud y Noticias">Insights</a>
-          <a href="owm-ai.html">OWM AI</a>
-        </div>
         <a class="btn btn-primary btn-block" href="appointment.html" data-book>''' + icon('calendar-check') + tx('Book a visit', 'Agendar visita') + '''</a>
         <a class="btn btn-emergency btn-block" href="''' + TEL + '''">''' + icon('phone') + tx('Call emergency desk', 'Llamar a emergencias') + '''</a>
+        ''' + socials('socials socials-menu') + '''
       </div>
     </nav>
     <div class="head-actions">
@@ -112,6 +131,7 @@ def footer():
           <span class="wordmark"><span class="wm-top">Orange Walk</span><span class="wm-sub">Multicare Hospital</span></span>
         </div>
         <p class="foot-tag" data-es="Lo mejor en atención médica y quirúrgica, cerca de usted.">The best in surgical and medical care, close to home.</p>
+        ''' + socials('socials socials-foot') + '''
       </div>
       <div>
         <h4 data-es="Atención">Care</h4>
@@ -129,7 +149,7 @@ def footer():
           <li><a href="gallery.html" data-es="Galería">Gallery</a></li>
           <li><a href="whats-new.html" data-es="Novedades">What's New</a></li>
           <li><a href="insights.html" data-es="Salud y Noticias">Insights</a></li>
-          <li><a href="owm-ai.html">OWM AI</a></li>
+          <li><a href="owm-ai.html">''' + SOON + ''' OWM AI</a></li>
           <li><a href="contact.html" data-es="Contacto">Contact</a></li>
         </ul>
       </div>
@@ -139,7 +159,8 @@ def footer():
           <li>''' + icon('map-pin') + tx('Mile 56.5 Philip Goldson Highway, Orange Walk, Belize', 'Milla 56.5, carretera Philip Goldson, Orange Walk, Belice') + '''</li>
           <li>''' + icon('phone') + '''<a class="foot-er tnum" href="''' + TEL + '''">''' + PHONE + '''</a></li>
           <li>''' + icon('mail') + '''<a href="mailto:info@owmhospital.bz">info@owmhospital.bz</a></li>
-          <li>''' + FB_SVG.replace('class="i"', 'class="i"') + '''<a href="''' + FB + '''" target="_blank" rel="noopener">Facebook</a></li>
+          <li>''' + brand(FB_PATH) + '''<a href="''' + FB + '''" target="_blank" rel="noopener">Facebook</a></li>
+          <li>''' + brand(IG_PATH) + '''<a href="''' + (INSTAGRAM or IG_FALLBACK) + '''" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
@@ -602,10 +623,13 @@ whats_new = """
     <div class="wrap">
       <div class="cta-band reveal">
         <div>
-          <h2 data-es="Siga a OWMH en Facebook">Follow OWMH on Facebook</h2>
-          <p data-es="Los anuncios más recientes se publican primero en la página de Facebook del hospital.">The hospital posts its newest announcements on Facebook first.</p>
+          <h2 data-es="Siga a OWMH en redes sociales">Follow OWMH on social media</h2>
+          <p data-es="Los anuncios más recientes del hospital se publican primero en Facebook e Instagram.">The hospital posts its newest announcements on Facebook and Instagram first.</p>
         </div>
-        <a class="btn btn-on-white" href=\"""" + FB + """\" target="_blank" rel="noopener">""" + FB_SVG + tx('Open Facebook page', 'Abrir página de Facebook') + """</a>
+        <div class="hero-actions">
+          <a class="btn btn-on-white" href=\"""" + FB + """\" target="_blank" rel="noopener">""" + brand(FB_PATH) + """Facebook</a>
+          <a class="btn btn-glass" href=\"""" + (INSTAGRAM or IG_FALLBACK) + """\" target="_blank" rel="noopener">""" + brand(IG_PATH) + """Instagram</a>
+        </div>
       </div>
     </div>
   </section>
@@ -734,18 +758,31 @@ LINK_MAP = [
     ('services.html#specialists', 'specialists.html'), ('"services.html"', '"centers.html"'),
 ]
 ACTIVE = {'about.html': 'about.html', 'patients.html': 'patients.html', 'contact.html': 'contact.html',
-          'gallery.html': None, 'insights.html': None, 'article-preparing-for-your-visit.html': None,
-          'appointment.html': None, 'owm-ai.html': None}
+          'gallery.html': 'gallery.html', 'insights.html': 'insights.html', 'article-preparing-for-your-visit.html': None,
+          'appointment.html': None, 'owm-ai.html': 'owm-ai.html'}
 
 for fname, active in ACTIVE.items():
     s = open(ROOT + fname, encoding='utf-8').read()
     title_en = re.search(r'<title data-es="([^"]*)">([^<]*)</title>', s)
+    s_title_guard = title_en
     desc = re.search(r'<meta name="description" content="([^"]*)" data-es-content="([^"]*)">', s)
     main = s[s.index('<main id="main">') + len('<main id="main">'):s.index('</main>')]
     for a, b in LINK_MAP:
         main = main.replace(a, b)
     main = main.replace('href="appointment.html"', 'href="appointment.html" data-book') if fname != 'appointment.html' else main
     main = main.replace('data-book data-book', 'data-book')
+    if fname == 'contact.html' and 'social ig' not in main and 'Instagram</h3>' not in main:
+        fb_start = main.index('<div class="contact-card reveal">', main.index('mailto:info@owmhospital.bz'))
+        fb_end = main.index('<div class="contact-card reveal">', fb_start + 10)
+        cards = ('<div class="contact-card reveal"><span class="card-icon">' + brand(FB_PATH) + '</span><div><h3>Facebook</h3>'
+                 '<p><a href="' + FB + '" target="_blank" rel="noopener" data-es="Síganos en Facebook">Follow us on Facebook</a></p></div></div>\n        '
+                 '<div class="contact-card reveal"><span class="card-icon">' + brand(IG_PATH) + '</span><div><h3>Instagram</h3>'
+                 '<p><a href="' + (INSTAGRAM or IG_FALLBACK) + '" target="_blank" rel="noopener" data-es="Síganos en Instagram">Follow us on Instagram</a></p></div></div>\n        ')
+        main = main[:fb_start] + cards + main[fb_end:]
+    if fname == 'owm-ai.html':
+        main = main.replace('data-es="Capacidad futura propuesta">Proposed Future Capability</span>', 'data-es="Próximamente">Coming soon</span>')
+        main = main.replace('<h1><span data-es="Próximamente:">Coming soon:</span> OWM AI</h1>', '<h1>OWM AI</h1>')
+        title_en = None
     if fname == 'gallery.html':
         main = main.replace('class="filter-bar reveal"', 'class="filter-bar gallery-filters reveal"')
     if fname == 'patients.html':
@@ -760,6 +797,10 @@ for fname, active in ACTIVE.items():
 '''
         if 'id="visiting"' not in main:
             main = main.replace('  <section class="section" id="faq">', extra + '  <section class="section" id="faq">', 1)
+    if fname == 'owm-ai.html':
+        class _T:
+            def group(self, n): return {1: 'Próximamente: OWM AI | Orange Walk Multicare Hospital', 2: 'Coming soon: OWM AI | Orange Walk Multicare Hospital'}[n]
+        title_en = _T()
     page(fname, active, html.unescape(title_en.group(2)), html.unescape(title_en.group(1)),
          html.unescape(desc.group(1)), html.unescape(desc.group(2)), main)
 

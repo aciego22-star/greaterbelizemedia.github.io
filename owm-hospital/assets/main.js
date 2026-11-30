@@ -34,8 +34,29 @@
     onScroll();
   }
 
+  /* ---------- Desktop "More" dropdown ---------- */
+  function setupMoreMenu() {
+    var item = document.querySelector(".has-sub");
+    if (!item) { return; }
+    var btn = item.querySelector(".sub-toggle");
+    function setOpen(open) {
+      item.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!item.classList.contains("open"));
+    });
+    document.addEventListener("click", function (e) { if (!item.contains(e.target)) { setOpen(false); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && item.classList.contains("open")) { setOpen(false); btn.focus(); }
+    });
+    item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) { setOpen(false); } });
+  }
+
   /* ---------- Mobile navigation ---------- */
   function setupNav() {
+    setupMoreMenu();
     var toggle = document.querySelector(".nav-toggle");
     var nav = document.querySelector(".main-nav");
     if (!toggle || !nav) { return; }
