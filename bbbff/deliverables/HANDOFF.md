@@ -10,16 +10,18 @@ Generated 2026-11-30 from the content records. Regenerate with `node scripts/han
 
 ## Photographs supplied on 30 November
 
-Identities below come from Austere’s answers on 30 November. Everyone else is described only by bib number and pose until the federation confirms names. All are marked “Photo · credit to confirm” in the preview until photographer credit and usage approval arrive.
+Identities below come from Austere on 30 November (Edwin Cruz Obando’s photo arrived separately). Everyone else is described only by bib number and pose until the federation confirms names. All are marked “Photo · credit to confirm” in the preview until photographer credit and usage approval arrive.
 
 | Route | Slot | Caption used | Original |
 |---|---|---|---|
+| `/` | home-1 | Edwin Cruz Obando (no. 19) on the first-place podium. Event, year and photographer to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-desktop-composite-1920x1080.jpg` |
 | `/` | home-2 | Randy Hyde (no. 26) first on the Mr. Belize podium. Edition and photographer to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg` |
 | `/` | home-3 | Nikita L. Sutherland (no. 8) with her trophy. Event, year and photographer to be confirmed. | `source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg` |
 | `/competitions/` | page-competitions | Competitor no. 35 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-desktop.png` |
 | `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
 | `/gallery/` | page-gallery | Most-muscular pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-desktop.png` |
 | `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
+| `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. | `source-assets/originals/edwin-cruz-obando-no19-mobile.png` |
 | `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-photo-area.jpg` |
 | `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. | `source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg` |
 | `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-mobile-1080x1920.jpg` |
@@ -33,7 +35,8 @@ Notes on the supplied files:
 * The supplied desktop versions of no. 30 and no. 56 contain visibly extended or smeared backgrounds at the sides; ask for the original landscape frames if they exist.
 * The purple-drape and no. 35 photos were supplied at 1672×941 / 941×1672 and are upscaled about 15% for the 1920 and 1080 slots.
 * Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.
-* Edwin Cruz Obando: no supplied photo shows him, so home slide 01 keeps labelled artwork.
+* Edwin Cruz Obando (no. 19, identified by Austere): home slide 01 and the album. The desktop frame trims plain curtain from both sides and sits on a tonal backdrop so the headline clears him and the trophy.
+* **Check before public use (home-1):** Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use.
 
 ## Missing photographs by route
 
@@ -67,6 +70,7 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/videos/hyde-middleton-dominate-belize-bodybuilding-stage/` | video-hyde-middleton | Cleared poster frame from News 5, or keep the original title treatment. |
 | `/videos/open-your-eyes-road-to-mr-belize-2026/` | video-open-your-eyes | Cleared poster frame from Greater Belize Media, or keep the original title treatment. |
 | `/404.html` | page-404 | Branded composition (may remain as artwork). |
+| `/gallery/stage-photographs/` | ps-07 | Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed. |
 | `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. |
 | `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. |
 | `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. |
@@ -164,7 +168,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-30 01:54 UTC: **62/62 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-11-30 01:58 UTC: **64/64 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
@@ -251,6 +255,8 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Results and How to compete reachable at or just below the first screen
 * ✓ Reduced motion: carousel starts static
 * ✓ Phones receive the separate portrait composition
+* ✓ Slide copy never overlaps the page heading on short or narrow screens
+* ✓ Slide 01 shows the supplied Edwin Cruz Obando photo with descriptive alt text
 * ✓ Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text
 * ✓ Inner pages serve their own portrait crop on phones
 

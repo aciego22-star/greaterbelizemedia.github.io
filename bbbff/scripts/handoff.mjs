@@ -25,7 +25,7 @@ L.push('* `deliverables/BBBFF_Netlify_Deploy.zip`: static site, `index.html` at 
 L.push('* Source: `bbbff/` in this repository. Build with `npm run release` (see README).', '');
 
 L.push('## Photographs supplied on 30 November', '');
-L.push('Identities below come from Austere’s answers on 30 November. Everyone else is described only by bib number and pose until the federation confirms names. All are marked “Photo · credit to confirm” in the preview until photographer credit and usage approval arrive.', '');
+L.push('Identities below come from Austere on 30 November (Edwin Cruz Obando’s photo arrived separately). Everyone else is described only by bib number and pose until the federation confirms names. All are marked “Photo · credit to confirm” in the preview until photographer credit and usage approval arrive.', '');
 L.push('| Route | Slot | Caption used | Original |', '|---|---|---|---|');
 for (const h of media.heroes.filter((h) => h.status === 'supplied' || h.status === 'approved')) L.push(`| \`${h.route}\` | ${h.id} | ${h.caption || ''} | \`${h.original || ''}\` |`);
 for (const a of media.albums) for (const p of a.photos.filter((p) => p.status === 'supplied' || p.status === 'approved')) L.push(`| \`/gallery/${a.slug}/\` | ${p.id} | ${p.caption} | \`${p.original || ''}\` |`);
@@ -34,7 +34,9 @@ L.push('* The podium photo of Randy Hyde came as a portrait only. Its desktop fr
 L.push('* The supplied desktop versions of no. 30 and no. 56 contain visibly extended or smeared backgrounds at the sides; ask for the original landscape frames if they exist.');
 L.push('* The purple-drape and no. 35 photos were supplied at 1672×941 / 941×1672 and are upscaled about 15% for the 1920 and 1080 slots.');
 L.push('* Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.');
-L.push('* Edwin Cruz Obando: no supplied photo shows him, so home slide 01 keeps labelled artwork.', '');
+L.push('* Edwin Cruz Obando (no. 19, identified by Austere): home slide 01 and the album. The desktop frame trims plain curtain from both sides and sits on a tonal backdrop so the headline clears him and the trophy.');
+for (const h of media.heroes.filter((h) => h.integrityFlag)) L.push(`* **Check before public use (${h.id}):** ${h.integrityFlag}`);
+L.push('');
 L.push('## Missing photographs by route', '');
 L.push('Every slot below currently shows labelled preview artwork ("Preview artwork · photo pending"). Each is replaced on its own (README: *Replace preview art*).', '');
 L.push('| Route | Slot | Photograph to request |', '|---|---|---|');

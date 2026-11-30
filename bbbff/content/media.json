@@ -6,12 +6,29 @@
       "route": "/",
       "motif": "award",
       "hue": 0,
-      "focal": "65% 40%",
-      "focalMobile": "50% 30%",
-      "alt": "Preview artwork: stage spotlights over a championship trophy",
-      "status": "provisional",
+      "focal": "50% 15%",
+      "focalMobile": "50% 20%",
+      "alt": "Edwin Cruz Obando, competitor no. 19, holds a front double-biceps pose on the first-place podium beside a trophy, in front of dark blue curtains.",
+      "status": "supplied",
       "credit": "",
-      "request": "Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026 (not among the photos supplied on 30 Nov). Face, award and one recognisable stage detail visible; quiet area for the headline."
+      "request": "Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026 (not among the photos supplied on 30 Nov). Face, award and one recognisable stage detail visible; quiet area for the headline.",
+      "desktop": "/assets/photos/home-1-d.jpg",
+      "mobile": "/assets/photos/home-1-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/home-1-d.webp",
+        "mobile": "/assets/photos/home-1-m.webp"
+      },
+      "share": "/assets/photos/home-1-share.jpg",
+      "thumb": "/assets/photos/home-1-thumb.webp",
+      "original": "source-assets/originals/edwin-cruz-obando-no19-desktop-composite-1920x1080.jpg",
+      "usage": "Supplied by Austere Automations for the board preview; photographer credit and usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/home-1-d.avif",
+        "mobile": "/assets/photos/home-1-m.avif"
+      },
+      "caption": "Edwin Cruz Obando (no. 19) on the first-place podium. Event, year and photographer to be confirmed.",
+      "note": "Desktop frame: plain curtain trimmed from both sides and the photo placed on a tonal backdrop so the headline clears the athlete and trophy. Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use.",
+      "integrityFlag": "Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use."
     },
     {
       "id": "home-2",
@@ -394,6 +411,16 @@
       "summary": "Athletes on the Belizean stage, from photographs supplied for the federation’s new website.",
       "intro": "Athletes on the Belizean stage. Names are shown where the federation has confirmed them; events, years and photographer credits are still being gathered. Recognise a face or took one of these photographs? Contact the federation.",
       "photos": [
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-07.jpg",
+          "thumb": "/assets/photos/ps-07-thumb.webp",
+          "original": "source-assets/originals/edwin-cruz-obando-no19-mobile.png",
+          "alt": "Edwin Cruz Obando, no. 19, holds a front double-biceps pose on the first-place podium beside a trophy.",
+          "caption": "Edwin Cruz Obando (no. 19) on the first-place podium. Event and year to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-07"
+        },
         {
           "status": "supplied",
           "display": "/assets/photos/ps-01.jpg",

@@ -422,3 +422,13 @@ html:not(.js) .carousel-controls { display: none; }
 .chip-photo { background: rgba(255,255,255,0.92); }
 @media (min-width: 1024px) { .nav-link { white-space: nowrap; } }
 @media (min-width: 1024px) and (max-width: 1199px) { .brand-name { display: none; } .nav-link { padding-inline: 0.55rem; } .nav-cta { margin-left: 0.25rem; } }
+/* Short screens (landscape tablets, small laptops, short phones): keep the slide copy clear of the page heading */
+@media (max-height: 780px) and (min-width: 701px) {
+  .slide-title { font-size: clamp(2rem, 4.6vw, 3.3rem); max-width: 16ch; }
+  .slide-lede { font-size: 1.02rem; margin-bottom: 0.8rem; }
+  .slide-text { bottom: 4.4rem; }
+}
+@media (max-height: 640px) and (max-width: 700px) {
+  .slide-title { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+  .slide-lede { display: none; }
+}

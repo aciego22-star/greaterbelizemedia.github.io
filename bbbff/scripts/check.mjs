@@ -231,6 +231,22 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   await mp.goto(BASE + '/');
   const src = await mp.$eval('.slide img', (i) => i.currentSrc);
   check('Heroes', 'Phones receive the separate portrait composition', /-m\.(svg|webp|avif|jpg)$/.test(src), src);
+  let overlap = [];
+  for (const [w, h] of [[1024, 700], [1366, 650], [390, 560], [360, 740], [1440, 900]]) {
+    const cp = await browser.newPage({ viewport: { width: w, height: h } });
+    await cp.goto(BASE + '/');
+    await cp.click('[data-pause]');
+    for (const i of [0, 1, 2, 3]) {
+      await cp.click(`.cc-dot[data-go="${i}"]`);
+      await cp.waitForTimeout(750);
+      const gap = await cp.evaluate(() => document.querySelector('.slide.is-active .slide-text').getBoundingClientRect().top - document.querySelector('.home-h1').getBoundingClientRect().bottom);
+      if (gap < 8) overlap.push(`${w}×${h} slide ${i + 1} (${Math.round(gap)}px)`);
+    }
+    await cp.close();
+  }
+  check('Heroes', 'Slide copy never overlaps the page heading on short or narrow screens', overlap.length === 0, overlap.join(', '));
+  const s1 = await mp.$eval('#slide-1 img', (i) => [i.currentSrc, i.alt]);
+  check('Heroes', 'Slide 01 shows the supplied Edwin Cruz Obando photo with descriptive alt text', /photos\/home-1-m\.(avif|webp|jpg)$/.test(s1[0]) && s1[1].includes('Edwin Cruz Obando'), s1[0]);
   await mp.click('[data-pause]');
   await mp.click('.cc-dot[data-go="1"]');
   await mp.waitForTimeout(800);
