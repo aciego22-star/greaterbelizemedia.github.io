@@ -2,22 +2,114 @@
   "home": {
     "title": "Bodybuilding in Belize",
     "h1": "Bodybuilding in Belize",
-    "description": "Follow Belizean athletes from their first competition to the national stage. Mr. Belize results, athlete guidance, news, photos and video from the BBBFF.",
+    "description": "Federation updates, Mr. Belize results, athlete guidance, photos and video from the Belize Body Building & Fitness Federation (BBBFF).",
     "intro": "Follow Belizean athletes from their first competition to the national stage. Explore results, meet the competitors and find out how to take part.",
     "slides": [
-      { "hero": "home-1", "kicker": "Mr. Belize 2026 · 19 September · The Bliss", "title": "Edwin Cruz Obando wins Mr. Belize 2026", "text": "Junior champion in 2024 and 2025, overall Mr. Belize at the 45th championship.", "cta": "See 2026 results", "href": "/competitions/mr-belize-2026/#results" },
-      { "hero": "home-2", "kicker": "Mr. Belize 2024 and 2025", "title": "Randy Hyde, back-to-back champion", "text": "Open and Masters winner in 2024, and Mr. Belize again in 2025.", "cta": "Meet Randy Hyde", "href": "/news/randy-hyde-back-to-back-mr-belize-titles/" },
-      { "hero": "home-3", "kicker": "2019 · Central American championships", "title": "Belizean women on stage", "text": "Nikita L. Sutherland won Junior Bikini gold for Belize when the federation hosted the region in Belize City.", "cta": "Explore the 2019 championship story", "href": "/competitions/central-american-championships-2019/" },
-      { "hero": "home-4", "kicker": "Decades of Mr. Belize", "title": "From the federation’s archive", "text": "Lineups, posing orders and period stages from past championships.", "cta": "Open the photo archive", "href": "/gallery/federation-archive/" }
+      {
+        "hero": "home-1",
+        "kicker": "Mr. Belize 2026 · 19 September · The Bliss",
+        "title": "Edwin Cruz Obando wins Mr. Belize 2026",
+        "text": "Junior champion in 2024 and 2025, overall Mr. Belize at the 45th championship.",
+        "cta": "See 2026 results",
+        "href": "/competitions/mr-belize-2026/#results"
+      },
+      {
+        "hero": "home-2",
+        "kicker": "Mr. Belize 2024 and 2025",
+        "title": "Randy Hyde, twice Mr. Belize",
+        "text": "Open and Masters winner in 2024, Mr. Belize again in 2025. Hear how he prepares on Open Your Eyes.",
+        "cta": "Meet Randy Hyde",
+        "href": "/whats-new/randy-hyde-open-your-eyes/"
+      },
+      {
+        "hero": "home-3",
+        "kicker": "Athlete spotlight · Nikita L. Sutherland",
+        "title": "Belizean women on stage",
+        "text": "Nikita L. Sutherland won Junior Bikini gold for Belize when the federation hosted the 2019 Central American championships in Belize City.",
+        "cta": "Explore the 2019 championship story",
+        "href": "/competitions/central-american-championships-2019/"
+      },
+      {
+        "hero": "home-4",
+        "kicker": "Decades of Mr. Belize",
+        "title": "From the federation’s archive",
+        "text": "Lineups, posing orders and period stages from past championships.",
+        "cta": "Open the photo archive",
+        "href": "/gallery/federation-archive/"
+      }
     ]
   },
-  "federation": { "hero": "page-federation", "title": "The Federation", "h1": "The Federation", "kicker": "About BBBFF", "intro": "Belize’s national body for bodybuilding and fitness competition, based in Belize City.", "description": "The purpose, people and history of the Belize Body Building & Fitness Federation." },
-  "competitions": { "hero": "page-competitions", "title": "Competitions", "h1": "Competitions", "kicker": "Events", "intro": "Announced events, dates and venues, plus every past edition with its results.", "description": "BBBFF competitions: upcoming events and past Mr. Belize editions with dates, venues and results." },
-  "results": { "hero": "page-results", "title": "Results", "h1": "Results", "kicker": "Championship archive", "intro": "Find a year, a champion or a division.", "description": "Mr. Belize results by year and division, with champions, venues and sources." },
-  "athlete-guide": { "hero": "page-athlete-guide", "title": "Athlete Guide", "h1": "Athlete Guide", "kicker": "Your first show", "intro": "How to make a first enquiry, find an event and get its current division and entry details.", "description": "A plain guide for Belizean athletes considering their first BBBFF competition." },
-  "articles": { "hero": "page-articles", "title": "Articles", "h1": "Articles", "kicker": "Publications and archive", "intro": "Explore publications and archive material from Belizean bodybuilding.", "description": "Federation publications and attributed archive material about bodybuilding in Belize." },
-  "news": { "hero": "page-news", "title": "News", "h1": "News", "kicker": "Media", "intro": "Federation notices, competition reports and athlete features.", "description": "News from Belizean bodybuilding: competition reports, athlete spotlights and federation notices." },
-  "gallery": { "hero": "page-gallery", "title": "Photo Gallery", "h1": "Photo Gallery", "kicker": "Media", "intro": "Albums by edition and year, with captions and credits.", "description": "Photo albums from BBBFF championships and the federation archive." },
-  "videos": { "hero": "page-videos", "title": "Videos", "h1": "Videos", "kicker": "Media", "intro": "Competition highlights, interviews and historical clips.", "description": "Interviews and broadcast coverage of Belizean bodybuilding." },
-  "contact": { "hero": "page-contact", "title": "Contact", "h1": "Contact the federation", "kicker": "Get in touch", "intro": "Questions about competing, media, partnerships or historical material.", "description": "Contact the Belize Body Building & Fitness Federation by email: bbff.belize@gmail.com, Belize City." }
+  "federation": {
+    "hero": "page-federation",
+    "title": "The Federation",
+    "h1": "The Federation",
+    "kicker": "About BBBFF",
+    "intro": "Belize’s national body for bodybuilding and fitness competition, based in Belize City.",
+    "description": "The purpose, people and history of the Belize Body Building & Fitness Federation."
+  },
+  "competitions": {
+    "hero": "page-competitions",
+    "title": "Competitions",
+    "h1": "Competitions",
+    "kicker": "Events",
+    "intro": "Announced events, dates and venues, plus every past edition with its results.",
+    "description": "BBBFF competitions: upcoming events and past Mr. Belize editions with dates, venues and results."
+  },
+  "results": {
+    "hero": "page-results",
+    "title": "Results",
+    "h1": "Results",
+    "kicker": "Championship archive",
+    "intro": "Find a year, a champion or a division.",
+    "description": "Mr. Belize results by year and division, with champions, venues and sources."
+  },
+  "athlete-guide": {
+    "hero": "page-athlete-guide",
+    "title": "Athlete Guide",
+    "h1": "Athlete Guide",
+    "kicker": "Your first show",
+    "intro": "How to make a first enquiry, find an event and get its current division and entry details.",
+    "description": "A plain guide for Belizean athletes considering their first BBBFF competition."
+  },
+  "articles": {
+    "hero": "page-articles",
+    "title": "Articles",
+    "h1": "Articles",
+    "kicker": "Publications and archive",
+    "intro": "Explore publications and archive material from Belizean bodybuilding.",
+    "description": "Federation publications and attributed archive material about bodybuilding in Belize."
+  },
+  "gallery": {
+    "hero": "page-gallery",
+    "title": "Photo Gallery",
+    "h1": "Photo Gallery",
+    "kicker": "Media",
+    "intro": "Albums by edition and year, with captions and credits.",
+    "description": "Photo albums from BBBFF championships and the federation archive."
+  },
+  "videos": {
+    "hero": "page-videos",
+    "title": "Videos",
+    "h1": "Videos",
+    "kicker": "Media",
+    "intro": "Competition highlights, interviews and historical clips.",
+    "description": "Interviews and broadcast coverage of Belizean bodybuilding."
+  },
+  "contact": {
+    "hero": "page-contact",
+    "title": "Contact",
+    "h1": "Contact the federation",
+    "kicker": "Get in touch",
+    "intro": "Questions about competing, media, partnerships or historical material.",
+    "description": "Contact the Belize Body Building & Fitness Federation by email: bbff.belize@gmail.com, Belize City."
+  },
+  "whats-new": {
+    "hero": "page-whats-new",
+    "title": "What’s New with BBBF",
+    "seoTitle": "What’s New with BBBF | Belize Bodybuilding News",
+    "h1": "What’s New with BBBF",
+    "kicker": "Federation updates",
+    "intro": "Catch up on competition news, hear from Belizean athletes and find the latest notices from the federation.",
+    "description": "Catch up on competition news, hear from Belizean athletes and find the latest notices from the federation."
+  }
 }

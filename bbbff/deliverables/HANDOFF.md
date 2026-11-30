@@ -1,6 +1,6 @@
 # BBBFF website: handoff notes
 
-Generated 2026-11-29 from the content records. Regenerate with `node scripts/handoff.mjs`.
+Generated 2026-11-30 from the content records. Regenerate with `node scripts/handoff.mjs`.
 
 ## Deliverables
 
@@ -8,13 +8,40 @@ Generated 2026-11-29 from the content records. Regenerate with `node scripts/han
 * `deliverables/BBBFF_Netlify_Deploy.zip`: static site, `index.html` at the root, `_headers` included, preview mode (noindex). Ready for Netlify Drop once extracted.
 * Source: `bbbff/` in this repository. Build with `npm run release` (see README).
 
+## Photographs supplied on 30 November
+
+Identities below come from Austere’s answers on 30 November. Everyone else is described only by bib number and pose until the federation confirms names. All are marked “Photo · credit to confirm” in the preview until photographer credit and usage approval arrive.
+
+| Route | Slot | Caption used | Original |
+|---|---|---|---|
+| `/` | home-2 | Randy Hyde (no. 26) first on the Mr. Belize podium. Edition and photographer to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg` |
+| `/` | home-3 | Nikita L. Sutherland (no. 8) with her trophy. Event, year and photographer to be confirmed. | `source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg` |
+| `/competitions/` | page-competitions | Competitor no. 35 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-desktop.png` |
+| `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
+| `/gallery/` | page-gallery | Most-muscular pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-desktop.png` |
+| `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
+| `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. | `source-assets/originals/randy-hyde-podium-no26-photo-area.jpg` |
+| `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. | `source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg` |
+| `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. | `source-assets/originals/athlete-no30-mobile-1080x1920.jpg` |
+| `/gallery/stage-photographs/` | ps-04 | Bodybuilder no. 56 backstage with his trophy. Name, event and year to be confirmed. | `source-assets/originals/athlete-no56-backstage-trophy-mobile-1080x1920.jpg` |
+| `/gallery/stage-photographs/` | ps-05 | Most-muscular pose in front of a purple drape. Name, event and year to be confirmed. | `source-assets/originals/athlete-purple-drape-mobile.png` |
+| `/gallery/stage-photographs/` | ps-06 | Bodybuilder no. 35 in an arms-overhead pose. Name, event and year to be confirmed. | `source-assets/originals/athlete-no35-mobile.png` |
+
+Notes on the supplied files:
+
+* The podium photo of Randy Hyde came as a portrait only. Its desktop frame shows the complete photo on a tonal backdrop (no pixels of the photo altered). Its edition is not yet known (Randy won in 2024 and 2025).
+* The supplied desktop versions of no. 30 and no. 56 contain visibly extended or smeared backgrounds at the sides; ask for the original landscape frames if they exist.
+* The purple-drape and no. 35 photos were supplied at 1672×941 / 941×1672 and are upscaled about 15% for the 1920 and 1080 slots.
+* Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.
+* Edwin Cruz Obando: no supplied photo shows him, so home slide 01 keeps labelled artwork.
+
 ## Missing photographs by route
 
 Every slot below currently shows labelled preview artwork ("Preview artwork · photo pending"). Each is replaced on its own (README: *Replace preview art*).
 
 | Route | Slot | Photograph to request |
 |---|---|---|
-| `/` | home-1 | Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026. Face, award and one recognisable stage detail visible; quiet area for the headline. |
+| `/` | home-1 | Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026 (not among the photos supplied on 30 Nov). Face, award and one recognisable stage detail visible; quiet area for the headline. |
 | `/` | home-2 | Randy Hyde, strong solo pose from his 2024 or 2025 title run. Ask Randy for his favourite frame, edition and photographer. |
 | `/` | home-3 | Identified image of Nikita L. Sutherland at the 2019 Central American championships (alternative: Juliet Baptist, Mr. Belize 2024). |
 | `/` | home-4 | Older Mr. Belize division lineup showing stage, posing order or period signage (lead: the welterweight post on the Facebook page). Original frame, year, division and credit. |
@@ -23,7 +50,7 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/results/` | page-results | A different award presentation or a close view of a genuine championship trophy. |
 | `/athlete-guide/` | page-athlete-guide | A local athlete rehearsing a pose with a coach or preparing backstage. |
 | `/articles/` | page-articles | Close photograph of an approved federation publication, programme or archival document. |
-| `/news/` | page-news | Federation media appearance, press interview or championship announcement (federation-owned or cleared). |
+| `/whats-new/` | page-whats-new | A federation media appearance or an announcement at the microphone (cleared image), subject framed away from the headline. |
 | `/gallery/` | page-gallery | A different archival lineup or a small group of credited historical prints. |
 | `/videos/` | page-videos | Camera-side view of a competition or the production of an interview. |
 | `/contact/` | page-contact | An official or volunteer welcoming competitors at an event desk, or an approved federation banner. |
@@ -31,13 +58,21 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/competitions/mr-belize-2025/` | event-2025 | A Mr. Belize 2025 stage frame. |
 | `/competitions/mr-belize-2024/` | event-2024 | A Mr. Belize 2024 stage frame. |
 | `/competitions/central-american-championships-2019/` | event-2019 | A 2019 Central American championships frame, ideally Belize’s medallists. |
-| `/news/edwin-cruz-obando-wins-mr-belize-2026/` | news-edwin | Edwin Cruz Obando, a different frame from the home hero. |
-| `/news/randy-hyde-back-to-back-mr-belize-titles/` | news-randy | Randy Hyde, a different frame from the home hero. |
+| `/whats-new/edwin-cruz-obando-mr-belize-2026/` | whatsnew-edwin | An approved photo of the 2026 final, distinct from the home champion image. Credit year and photographer. |
+| `/whats-new/randy-hyde-open-your-eyes/` | whatsnew-randy | A cleared Open Your Eyes interview still or an approved portrait of Randy Hyde (a different frame from the home podium photo). |
+| `/whats-new/mr-belize-welterweights-2013/` | whatsnew-welter | An approved historical frame of the 2013 welterweight podium once year, identities and photographer are established (lead: the federation Facebook post). |
+| `/gallery/stage-photographs/` | album-stage | undefined |
 | `/gallery/mr-belize-2026/` | album-2026 | Album opener from Mr. Belize 2026. |
 | `/gallery/federation-archive/` | album-archive | Album opener from the federation archive. |
 | `/videos/hyde-middleton-dominate-belize-bodybuilding-stage/` | video-hyde-middleton | Cleared poster frame from News 5, or keep the original title treatment. |
 | `/videos/open-your-eyes-road-to-mr-belize-2026/` | video-open-your-eyes | Cleared poster frame from Greater Belize Media, or keep the original title treatment. |
 | `/404.html` | page-404 | Branded composition (may remain as artwork). |
+| `/gallery/stage-photographs/` | ps-01 | Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed. |
+| `/gallery/stage-photographs/` | ps-02 | Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed. |
+| `/gallery/stage-photographs/` | ps-03 | Bikini competitor no. 30 on stage. Name, event and year to be confirmed. |
+| `/gallery/stage-photographs/` | ps-04 | Bodybuilder no. 56 backstage with his trophy. Name, event and year to be confirmed. |
+| `/gallery/stage-photographs/` | ps-05 | Most-muscular pose in front of a purple drape. Name, event and year to be confirmed. |
+| `/gallery/stage-photographs/` | ps-06 | Bodybuilder no. 35 in an arms-overhead pose. Name, event and year to be confirmed. |
 | `/gallery/mr-belize-2026/` | p2026-01 | Overall award, Mr. Belize 2026 |
 | `/gallery/mr-belize-2026/` | p2026-02 | Masters Bodybuilding Over 176 lbs podium |
 | `/gallery/mr-belize-2026/` | p2026-03 | Final pose-down, left to right to be confirmed |
@@ -52,17 +87,19 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 | Source | URL | Status |
 |---|---|---|
-| Amandala: Edwin Cruz Obando wins BBBFF Mr. Belize 2026 | https://amandala.com.bz/news/edwin-cruz-obando-wins-bbbff-mr-belize-2026/ | Opened and read 2026-11-29 |
-| Greater Belize Media: Mr. Belize: The Road to the Bodybuilding Crown | https://www.greaterbelize.com/mr-belize-the-road-to-the-bodybuilding-crown/ | Opened and read 2026-11-29 |
+| Amandala: Edwin Cruz Obando wins BBBFF Mr. Belize 2026 | https://amandala.com.bz/news/edwin-cruz-obando-wins-bbbff-mr-belize-2026/ | Opened and read 2026-11-30 |
+| Greater Belize Media: Mr. Belize: The Road to the Bodybuilding Crown | https://www.greaterbelize.com/mr-belize-the-road-to-the-bodybuilding-crown/ | Opened and read 2026-11-30 |
 | Amandala: Randy Hyde wins BBBFF Mr. Belize | https://amandala.com.bz/news/randy-hyde-wins-bbbff-mr-belize/ | Opened and read 2026-11-29 |
 | Greater Belize Media (News 5): Hyde & Middleton Dominate Belize Bodybuilding Stage | https://www.greaterbelize.com/hyde-middleton-dominate-belize-bodybuilding-stage/ | Opened and read 2026-11-29 |
 | Amandala: Randy Hyde wins BBBFF Mr. Belize 2024 | https://amandala.com.bz/news/randy-hyde-wins-bbbff-mr-belize-2024/ | Opened and read 2026-11-29 |
 | Amandala: Mr. Belize Bodybuilding Championship this Saturday at the Ramada, Princess Hotel | https://amandala.com.bz/news/mr-belize-bodybuilding-championship-this-saturday-at-the-ramada-princess-hotel/ | Opened and read 2026-11-29 |
 | Amandala: Mr. Belize Bodybuilding Championship 2018 official results | https://amandala.com.bz/news/mr-belize-bodybuilding-championship-2018-official-results/ | Opened and read 2026-11-29 |
+| The Guardian (Belize): Rigo Vellos is Mr. Belize and Kaya Cattouse is Ms. Body Building | https://www.belizenews.com/131110.html | Opened and read 2026-11-30 |
 | IFBB: Women are the stars in Belize | https://ifbb.com/women-are-the-stars-in-belize/ | Search summary only; page did not load for automated check |
 | Breaking Belize News: Now a pro, Belizean bodybuilding champion Clayton Greenidge aims to compete in IFBB World Master Elite Pro Championship | https://www.breakingbelizenews.com/2021/11/28/now-a-pro-belizean-bodybuilding-champion-clayton-greenidge-aims-to-compete-in-ifbb-world-master-elite-pro-championship/ | Search summary only |
 | IFBB: New presidency in the Belize fitness and bodybuilding community | https://ifbb.com/new-presidency-in-the-belize-fitness-and-bodybuilding-community/ | Search summary only; page did not load for automated check |
 | To be supplied: 2021 report on the federation's move to the Marion Jones Sporting Complex | (not supplied) | Link not yet supplied |
+| BBBFF Facebook page: Mr. Belize 2013 welterweight division post | (not supplied) | Seen in the supplied page screenshot; permalink and publication date not confirmed |
 | Facebook page | https://www.facebook.com/belizebodybuildingandfitnessfederation | Resolved on 29 Nov 2026 from the share link supplied by Austere (facebook.com/share/1ELuKj4T8Q). Federation to confirm. |
 | Messenger | https://m.me/belizebodybuildingandfitnessfederation | Derived from the Facebook page username. Test from a phone before launch. |
 | Video: Hyde & Middleton Dominate Belize Bodybuilding Stage | https://www.greaterbelize.com/hyde-middleton-dominate-belize-bodybuilding-stage/ | The YouTube link for this report has not been confirmed. The watch link opens the broadcaster’s own page. |
@@ -103,6 +140,18 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 * Request current athlete entry instructions, membership and judging guidance for the Athlete Guide.
 * No upcoming event is announced, so Competitions shows the empty state and points to Mr. Belize 2026 and the email.
 
+## What’s New stories
+
+* `/whats-new/edwin-cruz-obando-mr-belize-2026/`: Edwin Cruz Obando wins Mr. Belize 2026 (Competition report). Source: Amandala, 30 September 2026. Report by William Ysaguirre.
+* `/whats-new/randy-hyde-open-your-eyes/`: Randy Hyde on the work behind a Mr. Belize title (Interview). Source: Open Your Eyes, Greater Belize Media, 14 September 2026.
+* `/whats-new/mr-belize-welterweights-2013/`: Remembering the 2013 Mr. Belize welterweights (Archive spotlight). Source: The Guardian, as preserved in the 8 November 2013 Belize news roundup. Inspired by a post on the federation’s Facebook page (permalink to be confirmed).
+
+* The Amandala 2026 report is by William Ysaguirre (byline confirmed 30 November). The page header also shows a site author field (“Jaden Flowers”); the story credits the article byline.
+* Interview story: every point was checked against Greater Belize Media’s write-up of the 14 September 2026 Open Your Eyes episode. One sentence was adjusted to match it: Daland Jones “spoke about the need for more physical activity among younger and older Belizeans alike” (the brief’s “making physical activity part of everyday life” is not in the source).
+* 2013 welterweights: The Guardian’s report is preserved in BelizeNews.com’s roundup for 1–10 November 2013 (https://www.belizenews.com/131110.html), in the Guardian section dated 8 November. All names in the brief match it. The federation’s Facebook post permalink is still to be confirmed; the photo of that lineup has not been supplied.
+* Publication dates: all three show 30 November 2026 (the build date). Change `publishedOn` if the live site goes up on another day.
+* Naming: the brief asks for “What’s New with BBBF” (three Bs) as the page title, while the federation abbreviation elsewhere is BBBFF. The site follows the brief; confirm which the board prefers.
+
 ## Source conflicts noted during the build
 
 * The pre-event interview says “45th” Mr. Belize; the Amandala results report does not mention an edition number.
@@ -115,7 +164,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-29 21:44 UTC: **48/48 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-11-30 01:54 UTC: **62/62 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
@@ -140,6 +189,8 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Desktop Competitions dropdown opens (Events, Results) and closes with Escape
 * ✓ Home → Mr. Belize 2026 results
 * ✓ Mr. Belize 2026 → 2025 → Back returns to 2026
+* ✓ Home → What’s New → Edwin’s title story → 2026 results
+* ✓ Back returns to the What’s New list
 * ✓ Mobile menu opens with Articles and Media links visible, closes with Escape
 * ✓ Home → Athlete Guide → prefilled email enquiry
 * ✓ Back from an album returns to the gallery list
@@ -159,6 +210,20 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Both archive source links present
 * ✓ Home → Articles → archive item opens the original publication
 
+**What’s New**
+
+* ✓ What’s New is a direct header/mobile-menu link on every page (not inside Media)
+* ✓ Hub: H1 “What’s New with BBBF”, search title and meta description as specified
+* ✓ Hub lists the three stories in the specified order with their labels
+* ✓ Each story: one H1, next step, linked source credit, Article data, back link, share links
+* ✓ Archive story shows competition date, subject year on cards and a working email link
+* ✓ Home: What’s New directly below the hero, three teasers with dates, “See all federation updates”
+* ✓ No page links to the retired /news/ addresses
+* ✓ _redirects maps /news/ and the earlier story URLs permanently
+* ✓ Old /news/ URL lands on the What’s New hub
+* ✓ Old story URL lands on its new story
+* ✓ All three stories open from the hub on a phone, and Back returns to the hub
+
 **Results and media**
 
 * ✓ Athlete names spelt as sourced
@@ -173,7 +238,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 
 **Responsive**
 
-* ✓ No horizontal scroll on 21 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
+* ✓ No horizontal scroll on 23 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
 * ✓ No JavaScript errors
 * ✓ Header, button and share targets are at least 44×44 px
 
@@ -186,6 +251,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Results and How to compete reachable at or just below the first screen
 * ✓ Reduced motion: carousel starts static
 * ✓ Phones receive the separate portrait composition
+* ✓ Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text
 * ✓ Inner pages serve their own portrait crop on phones
 
 Not covered by automated tests: real-device swipe feel, screen-reader announcement wording, contrast on the final photographs (recheck each once photos replace the preview art), Facebook/WhatsApp share previews (need the public domain; use Facebook’s Sharing Debugger after launch).

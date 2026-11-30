@@ -1,6 +1,6 @@
 // Generates provisional preview artwork (SVG) for every hero slot, album photo and video poster
 // listed in content/media.json and content/videos.json. Real photographs replace these files
-// through scripts/process-photo.py; this script never overwrites a slot whose status is "approved".
+// through scripts/process-photo.py; this script never overwrites a slot that holds a photograph (status "supplied" or "approved").
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const media = JSON.parse(fs.readFileSync(path.join(root, 'content/media.json'), 'utf8'));
 const outDir = path.join(root, 'assets/art');
+fs.rmSync(outDir, { recursive: true, force: true }); // all files here are generated
 fs.mkdirSync(outDir, { recursive: true });
 
 const PALETTES = [
@@ -191,7 +192,7 @@ const write = (name, content) => fs.writeFileSync(path.join(outDir, name), conte
 let count = 0;
 
 for (const hero of media.heroes) {
-  if (hero.status === 'approved') continue;
+  if (hero.status && hero.status !== 'provisional') continue; // a photograph fills this slot
   const home = hero.route === '/';
   write(`${hero.id}-d.svg`, svg(hero.id, hero.motif, hero.hue, 1920, home ? 1080 : 960, false));
   write(`${hero.id}-m.svg`, svg(hero.id + 'm', hero.motif, hero.hue, 1080, home ? 1920 : 1350, true));
@@ -200,7 +201,7 @@ for (const hero of media.heroes) {
 const RATIOS = { '3:2': [1500, 1000], '2:3': [1000, 1500], '16:9': [1600, 900], '4:5': [1200, 1500], '1:1': [1200, 1200] };
 for (const album of media.albums) {
   for (const photo of album.photos) {
-    if (photo.status === 'approved') continue;
+    if (photo.status && photo.status !== 'provisional') continue;
     const [w, h] = RATIOS[photo.ratio] || RATIOS['3:2'];
     write(`${photo.id}.svg`, svg(photo.id, photo.motif, photo.hue, w, h, h > w));
     count++;

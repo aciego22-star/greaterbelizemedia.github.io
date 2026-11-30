@@ -12,6 +12,7 @@ const sources = read('content/sources.json');
 const settings = read('content/settings.json');
 const fed = read('content/federation.json');
 const videos = read('content/videos.json');
+const updates = read('content/whats-new.json');
 const reportPath = path.join(root, '.cache/check-report.json');
 const report = fs.existsSync(reportPath) ? read('.cache/check-report.json') : null;
 
@@ -23,6 +24,17 @@ L.push('* `deliverables/BBBFF_Board_Preview.html`: single offline file built fro
 L.push('* `deliverables/BBBFF_Netlify_Deploy.zip`: static site, `index.html` at the root, `_headers` included, preview mode (noindex). Ready for Netlify Drop once extracted.');
 L.push('* Source: `bbbff/` in this repository. Build with `npm run release` (see README).', '');
 
+L.push('## Photographs supplied on 30 November', '');
+L.push('Identities below come from Austere’s answers on 30 November. Everyone else is described only by bib number and pose until the federation confirms names. All are marked “Photo · credit to confirm” in the preview until photographer credit and usage approval arrive.', '');
+L.push('| Route | Slot | Caption used | Original |', '|---|---|---|---|');
+for (const h of media.heroes.filter((h) => h.status === 'supplied' || h.status === 'approved')) L.push(`| \`${h.route}\` | ${h.id} | ${h.caption || ''} | \`${h.original || ''}\` |`);
+for (const a of media.albums) for (const p of a.photos.filter((p) => p.status === 'supplied' || p.status === 'approved')) L.push(`| \`/gallery/${a.slug}/\` | ${p.id} | ${p.caption} | \`${p.original || ''}\` |`);
+L.push('', 'Notes on the supplied files:', '');
+L.push('* The podium photo of Randy Hyde came as a portrait only. Its desktop frame shows the complete photo on a tonal backdrop (no pixels of the photo altered). Its edition is not yet known (Randy won in 2024 and 2025).');
+L.push('* The supplied desktop versions of no. 30 and no. 56 contain visibly extended or smeared backgrounds at the sides; ask for the original landscape frames if they exist.');
+L.push('* The purple-drape and no. 35 photos were supplied at 1672×941 / 941×1672 and are upscaled about 15% for the 1920 and 1080 slots.');
+L.push('* Inner-page fit: no. 35 (Competitions), no. 56 backstage (Athlete Guide), purple drape (Photo Gallery) and no. 30 (album opener) are used because they are real Belizean stage photos, but the brief’s directions for those pages (wide auditorium view, rehearsal with a coach, archival prints) are still worth requesting.');
+L.push('* Edwin Cruz Obando: no supplied photo shows him, so home slide 01 keeps labelled artwork.', '');
 L.push('## Missing photographs by route', '');
 L.push('Every slot below currently shows labelled preview artwork ("Preview artwork · photo pending"). Each is replaced on its own (README: *Replace preview art*).', '');
 L.push('| Route | Slot | Photograph to request |', '|---|---|---|');
@@ -52,6 +64,13 @@ L.push('* Request approved federation articles and the authenticated constitutio
 L.push('* Request current athlete entry instructions, membership and judging guidance for the Athlete Guide.');
 L.push('* No upcoming event is announced, so Competitions shows the empty state and points to Mr. Belize 2026 and the email.', '');
 
+L.push('## What’s New stories', '');
+for (const u of updates) L.push(`* \`/whats-new/${u.slug}/\`: ${u.title} (${u.category}). Source: ${u.sourceCredit}${u.sourceNote ? ' ' + u.sourceNote : ''}`);
+L.push('', '* The Amandala 2026 report is by William Ysaguirre (byline confirmed 30 November). The page header also shows a site author field (“Jaden Flowers”); the story credits the article byline.');
+L.push('* Interview story: every point was checked against Greater Belize Media’s write-up of the 14 September 2026 Open Your Eyes episode. One sentence was adjusted to match it: Daland Jones “spoke about the need for more physical activity among younger and older Belizeans alike” (the brief’s “making physical activity part of everyday life” is not in the source).');
+L.push('* 2013 welterweights: The Guardian’s report is preserved in BelizeNews.com’s roundup for 1–10 November 2013 (https://www.belizenews.com/131110.html), in the Guardian section dated 8 November. All names in the brief match it. The federation’s Facebook post permalink is still to be confirmed; the photo of that lineup has not been supplied.');
+L.push('* Publication dates: all three show 30 November 2026 (the build date). Change `publishedOn` if the live site goes up on another day.');
+L.push('* Naming: the brief asks for “What’s New with BBBF” (three Bs) as the page title, while the federation abbreviation elsewhere is BBBFF. The site follows the brief; confirm which the board prefers.', '');
 L.push('## Source conflicts noted during the build', '');
 L.push('* The pre-event interview says “45th” Mr. Belize; the Amandala results report does not mention an edition number.');
 L.push('* Amandala (2025) names the organiser “Belize Bodybuilding and Body Fitness Federation”; the Facebook page uses “Belize Body Building & Fitness Federation”.');

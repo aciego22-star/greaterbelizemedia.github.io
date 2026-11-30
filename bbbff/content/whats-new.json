@@ -1,0 +1,109 @@
+[
+  {
+    "id": "edwin-2026",
+    "slug": "edwin-cruz-obando-mr-belize-2026",
+    "title": "Edwin Cruz Obando wins Mr. Belize 2026",
+    "category": "Competition report",
+    "excerpt": "A junior bodybuilder claimed the overall title at the Bliss in Belize City after facing the winners of the two masters divisions.",
+    "status": "published",
+    "publishedOn": "2026-11-30",
+    "revisedOn": "",
+    "dateLabel": "Competition date",
+    "dateValue": "2026-09-19",
+    "body": [
+      "On 19 September 2026, Edwin Cruz Obando won Junior Men’s Bodybuilding at the Bliss in Belize City. Later that evening he returned to the stage alongside defending champion Randy Hyde and fellow division winner David Requeña. This time the three were competing for the overall Mr. Belize title.",
+      "The judges placed Cruz Obando first, Hyde second and Requeña third. Keera Ford won Women’s Bikini Fitness and Kareem Middleton took first in Junior Men’s Physique. The {link:/competitions/mr-belize-2026/#results|2026 competition page} brings the reported placings together by division."
+    ],
+    "nextStep": {
+      "label": "See the 2026 results",
+      "href": "/competitions/mr-belize-2026/#results"
+    },
+    "sourceCredit": "Amandala, 30 September 2026. Report by William Ysaguirre.",
+    "sources": [
+      "amandala-2026-results"
+    ],
+    "hero": "whatsnew-edwin",
+    "event": "mr-belize-2026",
+    "related": {
+      "videos": [],
+      "albums": [],
+      "articles": []
+    },
+    "corrections": [],
+    "sourceNote": ""
+  },
+  {
+    "id": "randy-oye",
+    "slug": "randy-hyde-open-your-eyes",
+    "title": "Randy Hyde on the work behind a Mr. Belize title",
+    "category": "Interview",
+    "excerpt": "Randy Hyde joined George Myvett and Daland Jones on Open Your Eyes to talk about competition preparation and the future of bodybuilding in Belize.",
+    "status": "published",
+    "publishedOn": "2026-11-30",
+    "revisedOn": "",
+    "dateLabel": "Broadcast date",
+    "dateValue": "2026-09-14",
+    "body": [
+      "Randy Hyde came to bodybuilding through basketball in 2009. On the 14 September 2026 edition of Open Your Eyes, he described how an effort to strengthen his knees grew into a sport he trained for all year. He also spoke about the pressure of assessing his own physique as a competition approached.",
+      "George Myvett recalled Belizean athletes bringing medals home from Central America. Daland Jones spoke about the need for more physical activity among younger and older Belizeans alike. For anyone considering a first show, the {link:/athlete-guide/|Athlete Guide} explains where to ask about divisions and entry."
+    ],
+    "nextStep": {
+      "label": "Explore the Athlete Guide",
+      "href": "/athlete-guide/"
+    },
+    "sourceCredit": "Open Your Eyes, Greater Belize Media, 14 September 2026.",
+    "sources": [
+      "gbm-2026-road-to-crown"
+    ],
+    "hero": "whatsnew-randy",
+    "event": "mr-belize-2026",
+    "related": {
+      "videos": [
+        "open-your-eyes-road-to-mr-belize-2026"
+      ],
+      "albums": [
+        "stage-photographs"
+      ],
+      "articles": []
+    },
+    "corrections": [],
+    "sourceNote": ""
+  },
+  {
+    "id": "welter-2013",
+    "slug": "mr-belize-welterweights-2013",
+    "title": "Remembering the 2013 Mr. Belize welterweights",
+    "category": "Archive spotlight",
+    "excerpt": "A look back at the welterweight podium at the Bliss, inspired by the federation’s own Facebook archive.",
+    "status": "published",
+    "publishedOn": "2026-11-30",
+    "revisedOn": "",
+    "dateLabel": "Competition date",
+    "dateValue": "2013-11-01",
+    "subjectYear": "2013",
+    "body": [
+      "On 1 November 2013, Edgar Rogers won the welterweight division at the Bliss in Belize City. The Guardian’s coverage places Deon Ortiz second and Deon Danderson third. Rogers also finished third overall. Rigo Vellos retained the Mr. Belize title, with Clayton Greenidge in second place.",
+      "Were you in the audience that night? If you kept a programme or an original photograph, you can reach the federation at {email}. The date, the names you recognise and the photographer’s credit can help put a name to a face in the archive."
+    ],
+    "nextStep": {
+      "label": "Explore the photo archive",
+      "href": "/gallery/"
+    },
+    "sourceCredit": "The Guardian, as preserved in the 8 November 2013 Belize news roundup.",
+    "sources": [
+      "guardian-2013-mr-belize",
+      "bbbff-facebook-2013-post"
+    ],
+    "hero": "whatsnew-welter",
+    "event": "",
+    "related": {
+      "videos": [],
+      "albums": [
+        "federation-archive"
+      ],
+      "articles": []
+    },
+    "corrections": [],
+    "sourceNote": "Inspired by a post on the federation’s Facebook page (permalink to be confirmed)."
+  }
+]

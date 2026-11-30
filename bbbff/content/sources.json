@@ -1,13 +1,120 @@
 [
-  { "id": "amandala-2026-results", "publisher": "Amandala", "title": "Edwin Cruz Obando wins BBBFF Mr. Belize 2026", "date": "2026-09-30", "url": "https://amandala.com.bz/news/edwin-cruz-obando-wins-bbbff-mr-belize-2026/", "kind": "Press report", "checked": "2026-11-29" },
-  { "id": "gbm-2026-road-to-crown", "publisher": "Greater Belize Media", "title": "Mr. Belize: The Road to the Bodybuilding Crown", "date": "2026-09-14", "url": "https://www.greaterbelize.com/mr-belize-the-road-to-the-bodybuilding-crown/", "kind": "Broadcast interview (Open Your Eyes)", "checked": "2026-11-29" },
-  { "id": "amandala-2025-results", "publisher": "Amandala", "title": "Randy Hyde wins BBBFF Mr. Belize", "date": "2025-11-26", "url": "https://amandala.com.bz/news/randy-hyde-wins-bbbff-mr-belize/", "kind": "Press report", "checked": "2026-11-29" },
-  { "id": "gbm-2025-hyde-middleton", "publisher": "Greater Belize Media (News 5)", "title": "Hyde & Middleton Dominate Belize Bodybuilding Stage", "date": "2025-11-24", "url": "https://www.greaterbelize.com/hyde-middleton-dominate-belize-bodybuilding-stage/", "kind": "Broadcast report", "checked": "2026-11-29" },
-  { "id": "amandala-2024-results", "publisher": "Amandala", "title": "Randy Hyde wins BBBFF Mr. Belize 2024", "date": "2024-10-30", "url": "https://amandala.com.bz/news/randy-hyde-wins-bbbff-mr-belize-2024/", "kind": "Press report", "checked": "2026-11-29" },
-  { "id": "amandala-2022-announcement", "publisher": "Amandala", "title": "Mr. Belize Bodybuilding Championship this Saturday at the Ramada, Princess Hotel", "date": "2022-11-26", "url": "https://amandala.com.bz/news/mr-belize-bodybuilding-championship-this-saturday-at-the-ramada-princess-hotel/", "kind": "Federation press release", "checked": "2026-11-29" },
-  { "id": "amandala-2018-results", "publisher": "Amandala", "title": "Mr. Belize Bodybuilding Championship 2018 official results", "date": "2018-11-03", "url": "https://amandala.com.bz/news/mr-belize-bodybuilding-championship-2018-official-results/", "kind": "Press report", "checked": "2026-11-29" },
-  { "id": "ifbb-2019-central-american", "publisher": "IFBB", "title": "Women are the stars in Belize", "date": "2019", "url": "https://ifbb.com/women-are-the-stars-in-belize/", "kind": "International federation report", "checked": "Search summary only; page did not load for automated check" },
-  { "id": "bbn-2021-greenidge-pro", "publisher": "Breaking Belize News", "title": "Now a pro, Belizean bodybuilding champion Clayton Greenidge aims to compete in IFBB World Master Elite Pro Championship", "date": "2021-11-28", "url": "https://www.breakingbelizenews.com/2021/11/28/now-a-pro-belizean-bodybuilding-champion-clayton-greenidge-aims-to-compete-in-ifbb-world-master-elite-pro-championship/", "kind": "Press report", "checked": "Search summary only" },
-  { "id": "ifbb-2022-presidency", "publisher": "IFBB", "title": "New presidency in the Belize fitness and bodybuilding community", "date": "2022", "url": "https://ifbb.com/new-presidency-in-the-belize-fitness-and-bodybuilding-community/", "kind": "International federation report", "checked": "Search summary only; page did not load for automated check" },
-  { "id": "location-2021", "publisher": "To be supplied", "title": "2021 report on the federation's move to the Marion Jones Sporting Complex", "date": "2021", "url": "", "kind": "Press report", "checked": "Link not yet supplied" }
+  {
+    "id": "amandala-2026-results",
+    "publisher": "Amandala",
+    "title": "Edwin Cruz Obando wins BBBFF Mr. Belize 2026",
+    "date": "2026-09-30",
+    "url": "https://amandala.com.bz/news/edwin-cruz-obando-wins-bbbff-mr-belize-2026/",
+    "kind": "Press report",
+    "checked": "2026-11-30",
+    "author": "William Ysaguirre"
+  },
+  {
+    "id": "gbm-2026-road-to-crown",
+    "publisher": "Greater Belize Media",
+    "title": "Mr. Belize: The Road to the Bodybuilding Crown",
+    "date": "2026-09-14",
+    "url": "https://www.greaterbelize.com/mr-belize-the-road-to-the-bodybuilding-crown/",
+    "kind": "Broadcast interview (Open Your Eyes)",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "amandala-2025-results",
+    "publisher": "Amandala",
+    "title": "Randy Hyde wins BBBFF Mr. Belize",
+    "date": "2025-11-26",
+    "url": "https://amandala.com.bz/news/randy-hyde-wins-bbbff-mr-belize/",
+    "kind": "Press report",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "gbm-2025-hyde-middleton",
+    "publisher": "Greater Belize Media (News 5)",
+    "title": "Hyde & Middleton Dominate Belize Bodybuilding Stage",
+    "date": "2025-11-24",
+    "url": "https://www.greaterbelize.com/hyde-middleton-dominate-belize-bodybuilding-stage/",
+    "kind": "Broadcast report",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "amandala-2024-results",
+    "publisher": "Amandala",
+    "title": "Randy Hyde wins BBBFF Mr. Belize 2024",
+    "date": "2024-10-30",
+    "url": "https://amandala.com.bz/news/randy-hyde-wins-bbbff-mr-belize-2024/",
+    "kind": "Press report",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "amandala-2022-announcement",
+    "publisher": "Amandala",
+    "title": "Mr. Belize Bodybuilding Championship this Saturday at the Ramada, Princess Hotel",
+    "date": "2022-11-26",
+    "url": "https://amandala.com.bz/news/mr-belize-bodybuilding-championship-this-saturday-at-the-ramada-princess-hotel/",
+    "kind": "Federation press release",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "amandala-2018-results",
+    "publisher": "Amandala",
+    "title": "Mr. Belize Bodybuilding Championship 2018 official results",
+    "date": "2018-11-03",
+    "url": "https://amandala.com.bz/news/mr-belize-bodybuilding-championship-2018-official-results/",
+    "kind": "Press report",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "guardian-2013-mr-belize",
+    "publisher": "The Guardian (Belize)",
+    "title": "Rigo Vellos is Mr. Belize and Kaya Cattouse is Ms. Body Building",
+    "date": "2013-11-08",
+    "url": "https://www.belizenews.com/131110.html",
+    "kind": "Press report preserved in the BelizeNews.com roundup for 1–10 November 2013",
+    "checked": "2026-11-30"
+  },
+  {
+    "id": "ifbb-2019-central-american",
+    "publisher": "IFBB",
+    "title": "Women are the stars in Belize",
+    "date": "2019",
+    "url": "https://ifbb.com/women-are-the-stars-in-belize/",
+    "kind": "International federation report",
+    "checked": "Search summary only; page did not load for automated check"
+  },
+  {
+    "id": "bbn-2021-greenidge-pro",
+    "publisher": "Breaking Belize News",
+    "title": "Now a pro, Belizean bodybuilding champion Clayton Greenidge aims to compete in IFBB World Master Elite Pro Championship",
+    "date": "2021-11-28",
+    "url": "https://www.breakingbelizenews.com/2021/11/28/now-a-pro-belizean-bodybuilding-champion-clayton-greenidge-aims-to-compete-in-ifbb-world-master-elite-pro-championship/",
+    "kind": "Press report",
+    "checked": "Search summary only"
+  },
+  {
+    "id": "ifbb-2022-presidency",
+    "publisher": "IFBB",
+    "title": "New presidency in the Belize fitness and bodybuilding community",
+    "date": "2022",
+    "url": "https://ifbb.com/new-presidency-in-the-belize-fitness-and-bodybuilding-community/",
+    "kind": "International federation report",
+    "checked": "Search summary only; page did not load for automated check"
+  },
+  {
+    "id": "location-2021",
+    "publisher": "To be supplied",
+    "title": "2021 report on the federation's move to the Marion Jones Sporting Complex",
+    "date": "2021",
+    "url": "",
+    "kind": "Press report",
+    "checked": "Link not yet supplied"
+  },
+  {
+    "id": "bbbff-facebook-2013-post",
+    "publisher": "BBBFF Facebook page",
+    "title": "Mr. Belize 2013 welterweight division post",
+    "date": "",
+    "url": "",
+    "kind": "Federation social post",
+    "checked": "Seen in the supplied page screenshot; permalink and publication date not confirmed"
+  }
 ]

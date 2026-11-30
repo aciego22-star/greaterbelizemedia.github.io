@@ -11,31 +11,62 @@
       "alt": "Preview artwork: stage spotlights over a championship trophy",
       "status": "provisional",
       "credit": "",
-      "request": "Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026. Face, award and one recognisable stage detail visible; quiet area for the headline."
+      "request": "Edwin Cruz Obando receiving the overall award at the Bliss, Mr. Belize 2026 (not among the photos supplied on 30 Nov). Face, award and one recognisable stage detail visible; quiet area for the headline."
     },
     {
       "id": "home-2",
       "route": "/",
       "motif": "laurel",
       "hue": 1,
-      "focal": "70% 45%",
-      "focalMobile": "50% 30%",
-      "alt": "Preview artwork: gold laurel arcs under a single spotlight",
-      "status": "provisional",
+      "focal": "50% 50%",
+      "focalMobile": "50% 42%",
+      "alt": "Randy Hyde, competitor no. 26, stands first on the Mr. Belize podium between the second- and third-place finishers, under the championship banner.",
+      "status": "supplied",
       "credit": "",
-      "request": "Randy Hyde, strong solo pose from his 2024 or 2025 title run. Ask Randy for his favourite frame, edition and photographer."
+      "request": "Randy Hyde, strong solo pose from his 2024 or 2025 title run. Ask Randy for his favourite frame, edition and photographer.",
+      "desktop": "/assets/photos/home-2-d.jpg",
+      "mobile": "/assets/photos/home-2-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/home-2-d.webp",
+        "mobile": "/assets/photos/home-2-m.webp"
+      },
+      "share": "/assets/photos/home-2-share.jpg",
+      "thumb": "/assets/photos/home-2-thumb.webp",
+      "original": "source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg",
+      "usage": "Photographer, event and year to be confirmed. Supplied by Austere Automations for the board preview; usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/home-2-d.avif",
+        "mobile": "/assets/photos/home-2-m.avif"
+      },
+      "caption": "Randy Hyde (no. 26) first on the Mr. Belize podium. Edition and photographer to be confirmed.",
+      "note": "Desktop frame is the complete supplied portrait on a tonal backdrop (no landscape original supplied)."
     },
     {
       "id": "home-3",
       "route": "/",
       "motif": "spotlight",
       "hue": 2,
-      "focal": "65% 40%",
-      "focalMobile": "50% 30%",
-      "alt": "Preview artwork: twin spotlights across a competition stage",
-      "status": "provisional",
+      "focal": "50% 40%",
+      "focalMobile": "50% 35%",
+      "alt": "Nikita L. Sutherland, competitor no. 8, raises a trophy on stage in front of grey curtains.",
+      "status": "supplied",
       "credit": "",
-      "request": "Identified image of Nikita L. Sutherland at the 2019 Central American championships (alternative: Juliet Baptist, Mr. Belize 2024)."
+      "request": "Identified image of Nikita L. Sutherland at the 2019 Central American championships (alternative: Juliet Baptist, Mr. Belize 2024).",
+      "desktop": "/assets/photos/home-3-d.jpg",
+      "mobile": "/assets/photos/home-3-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/home-3-d.webp",
+        "mobile": "/assets/photos/home-3-m.webp"
+      },
+      "share": "/assets/photos/home-3-share.jpg",
+      "thumb": "/assets/photos/home-3-thumb.webp",
+      "original": "source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg",
+      "usage": "Photographer, event and year to be confirmed. Supplied by Austere Automations for the board preview; usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/home-3-d.avif",
+        "mobile": "/assets/photos/home-3-m.avif"
+      },
+      "caption": "Nikita L. Sutherland (no. 8) with her trophy. Event, year and photographer to be confirmed."
     },
     {
       "id": "home-4",
@@ -65,11 +96,27 @@
       "route": "/competitions/",
       "motif": "curtains",
       "hue": 0,
-      "focal": "50% 50%",
-      "alt": "Preview artwork: stage curtains and venue lighting",
-      "status": "provisional",
+      "focal": "50% 12%",
+      "alt": "A bodybuilder, competitor no. 35, holds an arms-overhead pose on a stage with black curtains.",
+      "status": "supplied",
       "credit": "",
-      "request": "Wide view from the auditorium of the stage ready for competition."
+      "request": "Wide view from the auditorium of the stage ready for competition.",
+      "desktop": "/assets/photos/page-competitions-d.jpg",
+      "mobile": "/assets/photos/page-competitions-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/page-competitions-d.webp",
+        "mobile": "/assets/photos/page-competitions-m.webp"
+      },
+      "share": "/assets/photos/page-competitions-share.jpg",
+      "thumb": "/assets/photos/page-competitions-thumb.webp",
+      "focalMobile": "50% 36%",
+      "original": "source-assets/originals/athlete-no35-desktop.png",
+      "usage": "Photographer, event and year to be confirmed. Supplied by Austere Automations for the board preview; usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/page-competitions-d.avif",
+        "mobile": "/assets/photos/page-competitions-m.avif"
+      },
+      "caption": "Competitor no. 35 on stage. Name, event and year to be confirmed."
     },
     {
       "id": "page-results",
@@ -87,11 +134,27 @@
       "route": "/athlete-guide/",
       "motif": "mirror",
       "hue": 2,
-      "focal": "65% 50%",
-      "alt": "Preview artwork: backstage mirror lights",
-      "status": "provisional",
+      "focal": "50% 18%",
+      "alt": "A bodybuilder, competitor no. 56, holds a double-biceps pose backstage with a trophy at his feet.",
+      "status": "supplied",
       "credit": "",
-      "request": "A local athlete rehearsing a pose with a coach or preparing backstage."
+      "request": "A local athlete rehearsing a pose with a coach or preparing backstage.",
+      "desktop": "/assets/photos/page-athlete-guide-d.jpg",
+      "mobile": "/assets/photos/page-athlete-guide-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/page-athlete-guide-d.webp",
+        "mobile": "/assets/photos/page-athlete-guide-m.webp"
+      },
+      "share": "/assets/photos/page-athlete-guide-share.jpg",
+      "thumb": "/assets/photos/page-athlete-guide-thumb.webp",
+      "focalMobile": "50% 38%",
+      "original": "source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg",
+      "usage": "Photographer, event and year to be confirmed. Supplied by Austere Automations for the board preview; usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/page-athlete-guide-d.avif",
+        "mobile": "/assets/photos/page-athlete-guide-m.avif"
+      },
+      "caption": "Competitor no. 56 backstage with his trophy. Name, event and year to be confirmed."
     },
     {
       "id": "page-articles",
@@ -105,26 +168,42 @@
       "request": "Close photograph of an approved federation publication, programme or archival document."
     },
     {
-      "id": "page-news",
-      "route": "/news/",
+      "id": "page-whats-new",
+      "route": "/whats-new/",
       "motif": "mic",
       "hue": 4,
       "focal": "70% 50%",
       "alt": "Preview artwork: a broadcast microphone silhouette",
       "status": "provisional",
       "credit": "",
-      "request": "Federation media appearance, press interview or championship announcement (federation-owned or cleared)."
+      "request": "A federation media appearance or an announcement at the microphone (cleared image), subject framed away from the headline."
     },
     {
       "id": "page-gallery",
       "route": "/gallery/",
       "motif": "prints",
       "hue": 3,
-      "focal": "65% 50%",
-      "alt": "Preview artwork: scattered framed prints",
-      "status": "provisional",
+      "focal": "50% 22%",
+      "alt": "A bodybuilder holds a most-muscular pose in front of a purple and blue stage drape.",
+      "status": "supplied",
       "credit": "",
-      "request": "A different archival lineup or a small group of credited historical prints."
+      "request": "A different archival lineup or a small group of credited historical prints.",
+      "desktop": "/assets/photos/page-gallery-d.jpg",
+      "mobile": "/assets/photos/page-gallery-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/page-gallery-d.webp",
+        "mobile": "/assets/photos/page-gallery-m.webp"
+      },
+      "share": "/assets/photos/page-gallery-share.jpg",
+      "thumb": "/assets/photos/page-gallery-thumb.webp",
+      "focalMobile": "50% 38%",
+      "original": "source-assets/originals/athlete-purple-drape-desktop.png",
+      "usage": "Photographer, event and year to be confirmed. Supplied by Austere Automations for the board preview; usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/page-gallery-d.avif",
+        "mobile": "/assets/photos/page-gallery-m.avif"
+      },
+      "caption": "Most-muscular pose. Name, event and year to be confirmed."
     },
     {
       "id": "page-videos",
@@ -193,26 +272,61 @@
       "request": "A 2019 Central American championships frame, ideally Belize’s medallists."
     },
     {
-      "id": "news-edwin",
-      "route": "/news/edwin-cruz-obando-wins-mr-belize-2026/",
+      "id": "whatsnew-edwin",
+      "route": "/whats-new/edwin-cruz-obando-mr-belize-2026/",
       "motif": "podium",
       "hue": 2,
       "focal": "65% 45%",
       "alt": "Preview artwork for the Mr. Belize 2026 report",
       "status": "provisional",
       "credit": "",
-      "request": "Edwin Cruz Obando, a different frame from the home hero."
+      "request": "An approved photo of the 2026 final, distinct from the home champion image. Credit year and photographer."
     },
     {
-      "id": "news-randy",
-      "route": "/news/randy-hyde-back-to-back-mr-belize-titles/",
-      "motif": "laurel",
-      "hue": 0,
+      "id": "whatsnew-randy",
+      "route": "/whats-new/randy-hyde-open-your-eyes/",
+      "motif": "mic",
+      "hue": 1,
       "focal": "65% 45%",
-      "alt": "Preview artwork for the Randy Hyde spotlight",
+      "alt": "Preview artwork for the Randy Hyde interview",
       "status": "provisional",
       "credit": "",
-      "request": "Randy Hyde, a different frame from the home hero."
+      "request": "A cleared Open Your Eyes interview still or an approved portrait of Randy Hyde (a different frame from the home podium photo)."
+    },
+    {
+      "id": "whatsnew-welter",
+      "route": "/whats-new/mr-belize-welterweights-2013/",
+      "motif": "lineup",
+      "hue": 3,
+      "focal": "60% 50%",
+      "alt": "Preview artwork for the 2013 welterweights archive spotlight",
+      "status": "provisional",
+      "credit": "",
+      "request": "An approved historical frame of the 2013 welterweight podium once year, identities and photographer are established (lead: the federation Facebook post)."
+    },
+    {
+      "status": "supplied",
+      "desktop": "/assets/photos/album-stage-d.jpg",
+      "mobile": "/assets/photos/album-stage-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/album-stage-d.webp",
+        "mobile": "/assets/photos/album-stage-m.webp"
+      },
+      "share": "/assets/photos/album-stage-share.jpg",
+      "thumb": "/assets/photos/album-stage-thumb.webp",
+      "focal": "50% 12%",
+      "focalMobile": "50% 35%",
+      "original": "source-assets/originals/athlete-no30-desktop-1920x1080.jpg",
+      "alt": "Bikini competitor no. 30 poses on stage in front of black curtains.",
+      "credit": "",
+      "usage": "Photographer, event and year to be confirmed. Supplied by Austere Automations for the board preview; usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/album-stage-d.avif",
+        "mobile": "/assets/photos/album-stage-m.avif"
+      },
+      "id": "album-stage",
+      "route": "/gallery/stage-photographs/",
+      "caption": "Competitor no. 30 on stage. Name, event and year to be confirmed."
     },
     {
       "id": "album-2026",
@@ -271,6 +385,77 @@
     }
   ],
   "albums": [
+    {
+      "slug": "stage-photographs",
+      "title": "On stage: selected photographs",
+      "event": "",
+      "year": "Various years",
+      "hero": "album-stage",
+      "summary": "Athletes on the Belizean stage, from photographs supplied for the federation’s new website.",
+      "intro": "Athletes on the Belizean stage. Names are shown where the federation has confirmed them; events, years and photographer credits are still being gathered. Recognise a face or took one of these photographs? Contact the federation.",
+      "photos": [
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-01.jpg",
+          "thumb": "/assets/photos/ps-01-thumb.webp",
+          "original": "source-assets/originals/randy-hyde-podium-no26-photo-area.jpg",
+          "alt": "Randy Hyde, no. 26, stands on the top step of a 3-1-2 podium under the Mr. Belize banner, with the second- and third-place finishers either side.",
+          "caption": "Mr. Belize podium: Randy Hyde (no. 26) first and competitor no. 35 second. Edition and third-place finisher to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-01"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-02.jpg",
+          "thumb": "/assets/photos/ps-02-thumb.webp",
+          "original": "source-assets/originals/nikita-sutherland-no8-mobile-1080x1920.jpg",
+          "alt": "Nikita L. Sutherland, no. 8, raises a trophy on stage.",
+          "caption": "Nikita L. Sutherland (no. 8) with her trophy. Event and year to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-02"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-03.jpg",
+          "thumb": "/assets/photos/ps-03-thumb.webp",
+          "original": "source-assets/originals/athlete-no30-mobile-1080x1920.jpg",
+          "alt": "A bikini competitor, no. 30, poses on stage in front of black curtains.",
+          "caption": "Bikini competitor no. 30 on stage. Name, event and year to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-03"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-04.jpg",
+          "thumb": "/assets/photos/ps-04-thumb.webp",
+          "original": "source-assets/originals/athlete-no56-backstage-trophy-mobile-1080x1920.jpg",
+          "alt": "A bodybuilder, no. 56, holds a double-biceps pose backstage with a trophy at his feet.",
+          "caption": "Bodybuilder no. 56 backstage with his trophy. Name, event and year to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-04"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-05.jpg",
+          "thumb": "/assets/photos/ps-05-thumb.webp",
+          "original": "source-assets/originals/athlete-purple-drape-mobile.png",
+          "alt": "A bodybuilder holds a most-muscular pose in front of a purple and blue drape.",
+          "caption": "Most-muscular pose in front of a purple drape. Name, event and year to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-05"
+        },
+        {
+          "status": "supplied",
+          "display": "/assets/photos/ps-06.jpg",
+          "thumb": "/assets/photos/ps-06-thumb.webp",
+          "original": "source-assets/originals/athlete-no35-mobile.png",
+          "alt": "A bodybuilder, no. 35, holds an arms-overhead pose on stage.",
+          "caption": "Bodybuilder no. 35 in an arms-overhead pose. Name, event and year to be confirmed.",
+          "credit": "Photographer to be confirmed",
+          "id": "ps-06"
+        }
+      ]
+    },
     {
       "slug": "mr-belize-2026",
       "title": "Mr. Belize 2026",

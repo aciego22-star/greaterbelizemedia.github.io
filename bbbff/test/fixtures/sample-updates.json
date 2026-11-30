@@ -1,0 +1,36 @@
+[
+  {
+    "id": "test-notice",
+    "slug": "template-test-federation-notice-update",
+    "title": "Template test: venue change notice",
+    "category": "Federation notice",
+    "excerpt": "Test excerpt for the publishing-flow check.",
+    "status": "published",
+    "publishedOn": "2026-12-01",
+    "revisedOn": "",
+    "dateLabel": "Event date",
+    "dateValue": "2027-03-20",
+    "body": ["Test body. See the {link:/athlete-guide/|Athlete Guide} or write to {email}."],
+    "nextStep": { "label": "See the event", "href": "/competitions/" },
+    "sourceCredit": "Issued by the federation (test).",
+    "sources": [],
+    "hero": "page-whats-new",
+    "event": "",
+    "related": { "videos": [], "albums": [], "articles": [] },
+    "corrections": []
+  },
+  {
+    "id": "test-draft",
+    "slug": "template-test-draft-update",
+    "title": "Template test: draft update that must be excluded",
+    "category": "Federation notice",
+    "excerpt": "Draft.",
+    "status": "draft",
+    "publishedOn": "2026-12-02",
+    "body": ["Draft."],
+    "nextStep": { "label": "x", "href": "/" },
+    "sourceCredit": "",
+    "sources": [],
+    "hero": "page-whats-new"
+  }
+]

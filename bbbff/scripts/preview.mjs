@@ -17,7 +17,7 @@ const assets = {};
 for (const f of files) {
   const rel = '/' + path.relative(dist, f).split(path.sep).join('/');
   if (!rel.startsWith('/assets/') || rel.startsWith('/assets/og/') || /\.(css|js|txt)$/.test(rel)) continue;
-  if (rel.includes('/brand/icon-512') || rel.includes('bbbff-mark-gold-512')) continue;
+  if (rel.includes('/brand/icon-512') || rel.includes('bbbff-mark-gold-512') || rel.endsWith('.avif') || rel.includes('-share.jpg')) continue;
   assets[rel] = { type: MIME[path.extname(f)] || 'application/octet-stream', b64: fs.readFileSync(f).toString('base64') };
 }
 const css = fs.readFileSync(path.join(dist, 'assets/site.css'), 'utf8');
@@ -33,9 +33,15 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
     .replace(/<link rel="(icon|apple-touch-icon)"[^>]*>\n?/g, '')
     .replace('<link rel="stylesheet" href="/assets/site.css">', '<style>/*__CSS__*/</style>')
     .replace('<script src="/assets/site.js" defer></script>', '');
+  html = html.replace(/<source type="image\/avif"[^>]*>/g, ''); // review-size: WebP/JPEG only
+  html = html.replace(/(\/assets\/photos\/[a-z0-9-]+-(?:d|m))\.jpg/g, '$1.webp'); // hero fallbacks: use the WebP crop
   html = html.replace('</body>', '<script>/*__BOOT__*/</script><script>/*__JS__*/</script></body>');
   pages[rel] = html;
 }
+
+// embed only the assets the pages and stylesheet actually reference
+const used = new Set((Object.values(pages).join('\n') + css).match(/\/assets\/[A-Za-z0-9_\-\/.]+/g) || []);
+for (const k of Object.keys(assets)) if (!used.has(k)) delete assets[k];
 
 const shell = `<!DOCTYPE html>
 <html lang="en-BZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,6 +56,7 @@ var ASSETS = ${JSON.stringify(assets)};
 var CSS = ${JSON.stringify(css)};
 var JS = ${JSON.stringify(js).replace(/<\/(script)/gi, '<\\/$1')};
 (function () {
+  var REDIRECTS = {'/news/': '/whats-new/', '/news/edwin-cruz-obando-wins-mr-belize-2026/': '/whats-new/edwin-cruz-obando-mr-belize-2026/', '/news/randy-hyde-back-to-back-mr-belize-titles/': '/whats-new/randy-hyde-open-your-eyes/'};
   var urls = {};
   Object.keys(ASSETS).forEach(function (k) {
     var bin = atob(ASSETS[k].b64), arr = new Uint8Array(bin.length);
@@ -72,6 +79,7 @@ var JS = ${JSON.stringify(js).replace(/<\/(script)/gi, '<\\/$1')};
   function render() {
     var p = parse();
     if (current) scrolls[current] = frame.contentWindow ? frame.contentWindow.scrollY : 0;
+    if (REDIRECTS[p.route]) { location.replace('#' + REDIRECTS[p.route]); return; }
     var html = PAGES[p.route] || PAGES['/404.html'];
     var boot = 'window.__anchor=' + JSON.stringify(p.anchor) + ';window.__shareUrl=' + JSON.stringify(location.href.split('#')[0] + '#' + p.route) + ';' +
       'document.addEventListener("click",function(e){var a=e.target.closest("a");if(!a||a.target==="_blank")return;var h=a.getAttribute("href")||"";' +

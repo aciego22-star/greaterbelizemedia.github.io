@@ -19,7 +19,7 @@ Requirements: Node 18+. Share images (`scripts/og.mjs`) and the browser tests us
 | `SITE_URL=https://bbbff.example npm run build:production` | Public build: indexable, canonical and absolute Open Graph URLs, `sitemap.xml`, no preview notes. Refuses to run without `SITE_URL`. |
 | `npm run preview` | Writes `deliverables/BBBFF_Board_Preview.html`, a single offline file made from `dist/`. |
 | `npm run package` | Writes `deliverables/BBBFF_Netlify_Deploy.zip` with `index.html` at the root. |
-| `npm test` | Content-template test, then 48 acceptance checks against the **unzipped ZIP** and the preview file. Report: `.cache/check-report.json`. |
+| `npm test` | Publishing-flow test (draft and published update and article, a correction), then 62 acceptance checks against the **unzipped ZIP** and the preview file. Report: `.cache/check-report.json`. |
 
 ## Folder map
 
@@ -32,7 +32,7 @@ bbbff/
     brand/               logo badge, gold mark, favicons (made from the supplied logo)
     fonts/               Barlow Condensed + Source Sans 3 (OFL, self-hosted)
     art/                 provisional preview artwork (generated, replace with photos)
-    photos/              approved photo crops (created by process-photo.py)
+    photos/              photo crops for heroes and albums (created by process-photo.py)
     og/                  1200×630 share images (generated)
   source-assets/originals/   originals: NEVER published (the build only copies assets/)
   scripts/               art, og, preview, package, serve, check, test-template, process-photo
@@ -49,14 +49,32 @@ bbbff/
 | `content/events.json` | Editions: date, venue, status, champion, divisions and placings, results status (`reported` / `confirmed` / `selected`), flags | `/competitions/`, `/competitions/<slug>/`, `/results/`, Home |
 | `content/federation.json` | Purpose, people, timeline, earlier editions | `/federation/`, `/results/#earlier` |
 | `content/articles.json` | `federation` (BBBFF's own texts, each gets `/articles/<slug>/`) and `archive` (attributed reading cards) | `/articles/` |
-| `content/news.json` | News stories and athlete spotlights | `/news/`, `/news/<slug>/`, related blocks |
+| `content/whats-new.json` | What’s New entries: headline, excerpt, full copy, category, `draft`/`published`, publication and revision dates, event/broadcast date, source credit, next step, hero, related event/media/publication | `/whats-new/`, `/whats-new/<slug>/`, Home teasers, edition pages |
 | `content/videos.json` | Videos: publisher, watch URL, optional YouTube ID | `/videos/`, `/videos/<slug>/` |
 | `content/media.json` | Every hero slot (route, focal point, alt, credit, status, photo request) and albums with photos | All heroes, `/gallery/` |
 | `content/pages.json` | Titles, intros and descriptions per main page, and the four home slides | Main pages |
 
-Relations are stored once on the child record (a story's `event`, an album's `event`, a video's `event`). Edition pages collect them automatically. Every route gets its own title, description, Open Graph tags and share image.
+Relations are stored once on the child record (an update's `event`, an album's `event`, a video's `event`). Edition pages collect them automatically. Every route gets its own title, description, Open Graph tags and share image.
 
 ## Common tasks
+
+### Publish a What’s New update
+1. Add a record at the top of `content/whats-new.json`:
+   ```json
+   { "id": "venue-2027", "slug": "mr-belize-2027-venue-change", "title": "Mr. Belize 2027 moves to …",
+     "category": "Federation notice", "excerpt": "One sentence: what changed, who it affects, the effective date.",
+     "status": "draft", "publishedOn": "2027-02-01", "revisedOn": "", "dateLabel": "Event date", "dateValue": "2027-03-20",
+     "body": ["Paragraph… Links: {link:/athlete-guide/|Athlete Guide}. Email: {email}."],
+     "nextStep": { "label": "See the event", "href": "/competitions/mr-belize-2027/" },
+     "sourceCredit": "Issued by the federation.", "sourceNote": "", "sources": [],
+     "hero": "whatsnew-venue-2027", "event": "mr-belize-2027",
+     "related": { "videos": [], "albums": [], "articles": [] }, "corrections": [] }
+   ```
+2. Categories: `Federation notice` (only for announcements actually issued or approved by the federation), `Competition report`, `Interview`, `Archive spotlight`. Historical features add `"subjectYear": "2013"`. For an upcoming event, use `"dateLabel": "Event date"` so cards show the event date as well as the publication date.
+3. Preview with `npm run build && npm run serve` (or `node build.mjs --drafts` to see drafts), then set `"status": "published"` and run `npm run release`. The newest three published entries appear on Home automatically.
+4. **A show moves or is cancelled:** update the event record (`status`: `changed` or `cancelled`, new `date`/`venue`), publish one Federation notice, and set `"notice": "<update-slug>"` on the event. Every listing reads the event record, so all pages show the corrected schedule, and the event page links the notice. Share the story URL on Facebook.
+5. **Correcting an update:** edit the record, set `revisedOn`, and add `{ "date": "…", "text": "What was corrected." }` to `corrections` where the change matters to readers. The URL never changes.
+6. `/news/` and the earlier preview story addresses redirect permanently to `/whats-new/` (see `_redirects`, written by the build).
 
 ### Add a federation article
 1. Add a record to `articles.json → federation`:
@@ -93,7 +111,9 @@ python3 scripts/process-photo.py hero --id home-1 \
   --src source-assets/originals/edwin-award.jpg --focal 0.62,0.38 \
   --mobile-src source-assets/originals/edwin-award-portrait.jpg --mobile-focal 0.5,0.3
 ```
-Paste the printed fields into that slot in `media.json` and fill `alt`, `credit` and `usage`. Then `npm run release`. Approved slots are never overwritten by the art generator. The output sizes follow the brief: home 1920×1080 and 1080×1920; inner and detail pages 1920×960 and 1080×1350; share 1200×630; AVIF, WebP and JPEG.
+Paste the printed fields into that slot in `media.json` and fill `alt`, `caption`, `credit` and `usage`. Set `status` to `supplied` while the photographer credit or usage approval is pending (preview builds then show “Photo · credit to confirm”), and to `approved` once cleared. The art generator never touches a slot holding a photograph.
+
+Name a person in `alt` or `caption` only when the federation has confirmed who it is; otherwise describe what is visible (bib number, pose, stage). The output sizes follow the brief: home 1920×1080 and 1080×1920; inner and detail pages 1920×960 and 1080×1350; share 1200×630; AVIF, WebP and JPEG.
 
 ### Social links
 Set `settings.json → social.<network>.url`. An empty URL renders no button.

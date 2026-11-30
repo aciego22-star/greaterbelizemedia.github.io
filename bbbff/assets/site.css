@@ -407,3 +407,18 @@ html:not(.js) .carousel-controls { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 @media print { .site-header, .site-footer, .carousel-controls, .share, .preview-bar { display: none; } }
+
+/* What's New */
+.update-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 2px solid var(--navy); }
+.update-list li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.update-list h3 { font-size: 1.6rem; margin: 0.1rem 0 0.3rem; }
+.update-list p:last-child { margin-bottom: 0; }
+@media (min-width: 900px) { .update-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; } .update-list li { border-bottom: 0; } }
+.whats-new-home { padding-top: 2rem; }
+.next-step { margin: 1.75rem 0 1rem; }
+.notice-banner { background: #fff4dc; border-left: 4px solid var(--gold); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 0 0 1rem; }
+.plain { list-style: none; padding: 0; margin: 0; }
+.plain li { margin-bottom: 0.3rem; }
+.chip-photo { background: rgba(255,255,255,0.92); }
+@media (min-width: 1024px) { .nav-link { white-space: nowrap; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .brand-name { display: none; } .nav-link { padding-inline: 0.55rem; } .nav-cta { margin-left: 0.25rem; } }

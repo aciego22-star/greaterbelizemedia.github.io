@@ -62,7 +62,7 @@ for (const f of htmlFiles) {
   for (const m of html.matchAll(/mailto:([^?"]+)/g)) if (m[1] !== settings.email) emailBad.push(`${r}: ${m[1]}`);
   if (/bbbff\.belize@|bbff\.belize@gmail\.co[^m]/.test(html)) emailBad.push(`${r}: misspelt address in text`);
 }
-const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/news/', '/gallery/', '/videos/', '/contact/'];
+const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/whats-new/', '/gallery/', '/videos/', '/contact/'];
 check('Navigation', 'All ten main pages exist', top.every((t) => routes.includes(t)), top.filter((t) => !routes.includes(t)).join(', '));
 check('Navigation', 'Every internal link, image and anchor resolves', badLinks.length === 0, badLinks.slice(0, 8).join('; '));
 check('Navigation', 'Exactly one H1 per page', h1Bad.length === 0, h1Bad.join(', '));
@@ -74,6 +74,31 @@ const footerOk = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').s
 check('Navigation', 'Footer links all ten destinations on every page', footerOk);
 const headerArticles = htmlFiles.every((f) => (fs.readFileSync(f, 'utf8').split('</header>')[0] || '').includes('href="/articles/"'));
 check('Articles', 'Articles linked in the header/mobile menu on every page', headerArticles);
+const headerWN = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('</header>')[0] || ''; return /<li><a class="nav-link" href="\/whats-new\/"/.test(h); });
+check('What’s New', 'What’s New is a direct header/mobile-menu link on every page (not inside Media)', headerWN);
+const hubHtml = fs.readFileSync(path.join(site, 'whats-new/index.html'), 'utf8');
+check('What’s New', 'Hub: H1 “What’s New with BBBF”, search title and meta description as specified', hubHtml.includes('<h1>What’s New with BBBF</h1>') && hubHtml.includes('<title>What’s New with BBBF | Belize Bodybuilding News</title>') && hubHtml.includes('name="description" content="Catch up on competition news, hear from Belizean athletes and find the latest notices from the federation."'));
+const STORIES = [['edwin-cruz-obando-mr-belize-2026', 'Competition report', '/competitions/mr-belize-2026/#results', 'amandala.com.bz/news/edwin-cruz-obando-wins-bbbff-mr-belize-2026'], ['randy-hyde-open-your-eyes', 'Interview', '/athlete-guide/', 'greaterbelize.com/mr-belize-the-road-to-the-bodybuilding-crown'], ['mr-belize-welterweights-2013', 'Archive spotlight', '/gallery/', 'belizenews.com/131110.html']];
+const order = STORIES.map(([slug]) => hubHtml.indexOf(`href="/whats-new/${slug}/"`));
+check('What’s New', 'Hub lists the three stories in the specified order with their labels', order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])) && STORIES.every(([, label]) => hubHtml.includes(`<p class="label">${label}</p>`)));
+let storyBad = [];
+for (const [slug, , next, src] of STORIES) {
+  const h = fs.readFileSync(path.join(site, `whats-new/${slug}/index.html`), 'utf8');
+  if ((h.match(/<h1[\s>]/g) || []).length !== 1) storyBad.push(slug + ' h1');
+  if (!h.includes(`class="btn btn-navy" href="${next}"`)) storyBad.push(slug + ' next step');
+  if (!h.includes(src)) storyBad.push(slug + ' source link');
+  if (!h.includes('"@type":"Article"') || !h.includes('"datePublished"')) storyBad.push(slug + ' structured data');
+  if (!h.includes('href="/whats-new/"')) storyBad.push(slug + ' back link');
+  if (!h.includes('data-share')) storyBad.push(slug + ' share');
+}
+check('What’s New', 'Each story: one H1, next step, linked source credit, Article data, back link, share links', storyBad.length === 0, storyBad.join(', '));
+const welter = fs.readFileSync(path.join(site, 'whats-new/mr-belize-welterweights-2013/index.html'), 'utf8');
+check('What’s New', 'Archive story shows competition date, subject year on cards and a working email link', welter.includes('Competition date · <time datetime="2013-11-01">') && hubHtml.includes('Subject year 2013') && welter.includes(`<a href="mailto:${settings.email}">`));
+const homeHtml = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+const wnPos = homeHtml.indexOf('id="wn-h"'), heroEnd = homeHtml.indexOf('class="quick-strip"'), guidePos = homeHtml.indexOf('id="guide-h"');
+check('What’s New', 'Home: What’s New directly below the hero, three teasers with dates, “See all federation updates”', wnPos > heroEnd && wnPos < guidePos && STORIES.every(([slug]) => homeHtml.includes(`href="/whats-new/${slug}/"`)) && homeHtml.includes('See all federation updates') && (homeHtml.split('id="wn-h"')[1].split('</section>')[0].match(/<time/g) || []).length >= 3);
+check('What’s New', 'No page links to the retired /news/ addresses', !htmlFiles.some((f) => /href="\/news\//.test(fs.readFileSync(f, 'utf8'))));
+check('What’s New', '_redirects maps /news/ and the earlier story URLs permanently', /\/news\/\*\s+\/whats-new\/\s+301/.test(fs.readFileSync(path.join(site, '_redirects'), 'utf8')));
 const arts = fs.readFileSync(path.join(site, 'articles/index.html'), 'utf8');
 check('Articles', 'Empty state for pending federation originals', arts.includes('Federation articles will appear here as they become available.') && arts.includes('href="/contact/"'));
 check('Articles', 'Both archive source links present', arts.includes('mr-belize-bodybuilding-championship-this-saturday-at-the-ramada-princess-hotel') && arts.includes('mr-belize-bodybuilding-championship-2018-official-results'));
@@ -126,6 +151,17 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   await page.goBack();
   check('Navigation', 'Mr. Belize 2026 → 2025 → Back returns to 2026', page.url().includes('/competitions/mr-belize-2026/'));
   await page.goto(BASE + '/');
+  await page.click('header a[href="/whats-new/"]');
+  await page.click('a[href="/whats-new/edwin-cruz-obando-mr-belize-2026/"] >> visible=true');
+  await page.click('.next-step a');
+  check('Navigation', 'Home → What’s New → Edwin’s title story → 2026 results', page.url().endsWith('/competitions/mr-belize-2026/#results') && (await page.isVisible('#results')));
+  await page.goBack(); await page.goBack();
+  check('Navigation', 'Back returns to the What’s New list', page.url().endsWith('/whats-new/'));
+  const old = await page.goto(BASE + '/news/');
+  check('What’s New', 'Old /news/ URL lands on the What’s New hub', page.url().endsWith('/whats-new/') && old.status() === 200);
+  await page.goto(BASE + '/news/edwin-cruz-obando-wins-mr-belize-2026/');
+  check('What’s New', 'Old story URL lands on its new story', page.url().endsWith('/whats-new/edwin-cruz-obando-mr-belize-2026/'));
+  await page.goto(BASE + '/');
   await page.click('header a[href="/articles/"]');
   await page.click('#archive-2022 a');
   const pages = page.context().pages();
@@ -142,6 +178,15 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   await page.keyboard.press('Escape');
   const closed = !(await page.isVisible('#site-nav a[href="/articles/"]'));
   check('Navigation', 'Mobile menu opens with Articles and Media links visible, closes with Escape', hiddenBefore && articlesVisible && mediaVisible && closed);
+  await page.click('.menu-toggle');
+  await page.click('#site-nav a[href="/whats-new/"]');
+  let opened = 0;
+  for (const [slug] of STORIES) {
+    await page.click(`h3 a[href="/whats-new/${slug}/"]`);
+    if (page.url().endsWith(`/whats-new/${slug}/`) && (await page.isVisible('h1'))) opened++;
+    await page.goBack();
+  }
+  check('What’s New', 'All three stories open from the hub on a phone, and Back returns to the hub', opened === 3 && page.url().endsWith('/whats-new/'));
   await page.click('.menu-toggle');
   await page.click('#site-nav a[href="/athlete-guide/"]');
   const mail = await page.getAttribute('.panel-gold a.btn', 'href');
@@ -186,6 +231,12 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   await mp.goto(BASE + '/');
   const src = await mp.$eval('.slide img', (i) => i.currentSrc);
   check('Heroes', 'Phones receive the separate portrait composition', /-m\.(svg|webp|avif|jpg)$/.test(src), src);
+  await mp.click('[data-pause]');
+  await mp.click('.cc-dot[data-go="1"]');
+  await mp.waitForTimeout(800);
+  const s2 = await mp.$eval('#slide-2 img', (i) => i.currentSrc);
+  const s2alt = await mp.$eval('#slide-2 img', (i) => i.alt);
+  check('Heroes', 'Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text', /photos\/home-2-m\.(avif|webp|jpg)$/.test(s2) && s2alt.includes('Randy Hyde'), s2);
   await mp.goto(BASE + '/results/');
   const isrc = await mp.$eval('.page-hero img', (i) => i.currentSrc);
   check('Heroes', 'Inner pages serve their own portrait crop on phones', /page-results-m/.test(isrc), isrc);
