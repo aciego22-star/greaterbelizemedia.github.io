@@ -1528,3 +1528,21 @@ body.dialog-open { overflow: hidden; }
 .socials-foot .social.wa:hover { background: #25D366; }
 .socials-menu .social.wa:hover { color: #128C4A; border-color: #25D366; }
 @media (max-width: 680px) { .foot-grid { gap: 36px; } }
+
+/* Video slide: heading sits high so the footage and its closing card stay clear */
+.s-video .slide-media { background: var(--navy); }
+.s-video .slide-scrim { background: linear-gradient(180deg, rgba(11, 25, 44, .72) 0%, rgba(11, 25, 44, .25) 26%, rgba(11, 25, 44, 0) 40%); }
+.s-video .slide-copy { top: 40px; bottom: auto; }
+.s-video h2 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.8rem); max-width: 22ch; }
+.hero-sound { display: none; }
+.hero.on-video .hero-sound { display: grid; }
+.hero-sound .ic-sound { display: none; }
+.hero-sound[aria-pressed="true"] .ic-sound { display: block; }
+.hero-sound[aria-pressed="true"] .ic-muted { display: none; }
+@media (max-width: 680px) {
+  .s-video .slide-copy { top: 28px; bottom: auto; }
+}
+
+/* Footer credit link */
+.foot-credit { color: rgba(255, 255, 255, .6) !important; text-decoration: underline !important; text-decoration-color: rgba(255, 255, 255, .25) !important; text-underline-offset: 3px; }
+.foot-credit:hover { color: #fff !important; text-decoration-color: var(--teal-light) !important; }

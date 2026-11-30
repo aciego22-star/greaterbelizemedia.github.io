@@ -117,6 +117,9 @@
         sl.setAttribute("aria-hidden", on ? "false" : "true");
       });
       dots.forEach(function (d, i) { d.setAttribute("aria-current", i === current ? "true" : "false"); });
+      var onVideo = slides[current] === videoSlide;
+      hero.classList.toggle("on-video", onVideo);
+      if (!onVideo && video && !video.muted) { setSound(false); }
       hero.classList.remove("is-timing");
       void hero.offsetWidth;
     }
@@ -168,6 +171,17 @@
       }
     }
 
+    var soundBtn = hero.querySelector(".hero-sound");
+    function setSound(on) {
+      if (!video || !soundBtn) { return; }
+      video.muted = !on;
+      soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      soundBtn.setAttribute("aria-label", on ? t("Turn sound off", "Desactivar sonido") : t("Turn sound on", "Activar sonido"));
+      soundBtn.setAttribute("data-es-aria", on ? "Desactivar sonido" : "Activar sonido");
+      soundBtn.dataset.enAria = on ? "Turn sound off" : "Turn sound on";
+    }
+    if (soundBtn) { soundBtn.addEventListener("click", function () { setSound(video.muted); }); }
+
     hero.querySelector(".hero-next").addEventListener("click", function () { go(1); });
     hero.querySelector(".hero-prev").addEventListener("click", function () { go(-1); });
     pauseBtn.addEventListener("click", function () { setPaused(!paused); });
@@ -209,8 +223,9 @@
         if (dots[3]) { dots[3].hidden = false; }
       }, { once: true });
       video.addEventListener("ended", function () { if (slides[current] === videoSlide && !paused) { go(1); } });
-      video.preload = "metadata";
-      video.load();
+      /* Wait until the page and hero images have loaded before asking for the video. */
+      var startVideo = function () { video.preload = "metadata"; video.load(); };
+      if (document.readyState === "complete") { startVideo(); } else { window.addEventListener("load", startVideo, { once: true }); }
     }
 
     render();

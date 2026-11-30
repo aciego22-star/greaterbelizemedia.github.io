@@ -170,7 +170,7 @@ def footer():
     </div>
     <div class="foot-bottom">
       <span data-es="© 2026 Orange Walk Multicare Hospital. Dominio previsto: owmhospital.bz. El contenido está sujeto a confirmación del hospital.">© 2026 Orange Walk Multicare Hospital. Intended domain: owmhospital.bz. Content subject to hospital confirmation.</span>
-      <span data-es="Vista previa conceptual preparada por Austere Automations.">Concept preview prepared by Austere Automations.</span>
+      <a class="foot-credit" href="https://austereautomations.com/work/" target="_blank" rel="noopener" data-es="Concepto de sitio web por Austere Automations">Website concept by Austere Automations</a>
     </div>
   </div>
 </footer>'''
@@ -436,13 +436,13 @@ home = '''
         </div>
       </article>
       <article class="slide s-video" role="group" aria-roledescription="slide" aria-label="Hospital video" data-es-aria="Video del hospital" aria-hidden="true" data-video-slide hidden>
-        <video class="slide-media" muted playsinline preload="none" poster="assets/media/hero/exterior-desktop.webp" tabindex="-1" aria-hidden="true">
+        <video class="slide-media" muted playsinline preload="none" poster="assets/media/hero/video-poster.webp" tabindex="-1" aria-hidden="true" width="1280" height="720">
           <source src="assets/media/hero-video.mp4" type="video/mp4">
         </video>
         <div class="slide-scrim"></div>
         <div class="wrap slide-copy">
           <span class="label" data-es="Nuestras instalaciones">Our facility</span>
-          <h2 data-es="Conozca Orange Walk Multicare Hospital">A closer look at Orange Walk Multicare Hospital</h2>
+          <h2 data-es="Un vistazo a Orange Walk Multicare Hospital">A closer look at Orange Walk Multicare Hospital</h2>
         </div>
       </article>
     </div>
@@ -459,6 +459,7 @@ home = '''
           <button type="button" class="hero-btn hero-prev" aria-label="Previous slide" data-es-aria="Diapositiva anterior">''' + icon('chevron-left', 'i i-sm') + '''</button>
           <button type="button" class="hero-btn hero-pause" aria-label="Pause slideshow" data-es-aria="Pausar presentación">''' + icon('pause', 'i i-sm ic-pause') + icon('play', 'i i-sm ic-play') + '''</button>
           <button type="button" class="hero-btn hero-next" aria-label="Next slide" data-es-aria="Siguiente diapositiva">''' + icon('chevron-right', 'i i-sm') + '''</button>
+          <button type="button" class="hero-btn hero-sound" aria-label="Turn sound on" data-es-aria="Activar sonido" aria-pressed="false">''' + icon('volume-x', 'i i-sm ic-muted') + icon('volume-2', 'i i-sm ic-sound') + '''</button>
         </div>
       </div>
     </div>
