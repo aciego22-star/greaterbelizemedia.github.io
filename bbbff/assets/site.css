@@ -475,3 +475,4 @@ html:not(.js) .carousel-controls { display: none; }
 .share-btn svg { width: 18px; height: 18px; margin-right: 0.4rem; flex: none; }
 .site-credit { margin-top: 0.4rem; }
 .site-credit a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.site-credit { text-align: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); }
