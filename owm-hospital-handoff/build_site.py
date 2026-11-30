@@ -170,7 +170,9 @@ def footer():
     </div>
     <div class="foot-bottom">
       <span data-es="© 2026 Orange Walk Multicare Hospital. Dominio previsto: owmhospital.bz. El contenido está sujeto a confirmación del hospital.">© 2026 Orange Walk Multicare Hospital. Intended domain: owmhospital.bz. Content subject to hospital confirmation.</span>
-      <a class="foot-credit" href="https://austereautomations.com/work/" target="_blank" rel="noopener" data-es="Concepto de sitio web por Austere Automations">Website concept by Austere Automations</a>
+    </div>
+    <div class="foot-credit-row">
+      <a class="foot-credit" href="https://austereautomations.com/work/" target="_blank" rel="noopener" data-es="Sitio web por Austere Automations">Website by Austere Automations</a>
     </div>
   </div>
 </footer>'''
@@ -283,6 +285,8 @@ def overlays():
     </form>
   </div>
 </dialog>
+
+<button type="button" class="to-top" aria-label="Back to top" data-es-aria="Volver arriba">''' + icon('arrow-up') + '''</button>
 
 <nav class="mobile-bar" aria-label="Quick actions" data-es-aria="Acciones rápidas">
   <a class="btn btn-emergency" href="''' + TEL + '''">''' + icon('phone') + tx('Emergency', 'Emergencia') + '''</a>

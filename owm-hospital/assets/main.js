@@ -12,6 +12,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     setupHeader();
+    setupToTop();
     setupNav();
     setupHero();
     setupReveal();
@@ -32,6 +33,20 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ---------- Back to top ---------- */
+  function setupToTop() {
+    var btn = document.querySelector(".to-top");
+    if (!btn) { return; }
+    function onScroll() { btn.classList.toggle("show", window.scrollY > window.innerHeight * 0.8); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced.matches ? "auto" : "smooth" });
+      var brand = document.querySelector(".brand");
+      if (brand) { brand.focus({ preventScroll: true }); }
+    });
   }
 
   /* ---------- Desktop "More" dropdown ---------- */
