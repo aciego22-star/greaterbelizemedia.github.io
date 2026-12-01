@@ -205,7 +205,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-12-01 01:22 UTC: **82/82 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-12-01 02:50 UTC: **85/85 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
@@ -260,6 +260,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Archives: H1, browser title, film section #joseph-obispo with H2, controls, inline playback, poster, no autoplay
 * ✓ Caption published verbatim with emojis and the video credit; attribution links to the federation Facebook page
 * ✓ More Belizean greats: five profiles in order after the film, each with H3, decorative initials and a Sources disclosure
+* ✓ Homepage Archives excerpt links to Joe’s film and all five greats
 * ✓ Slide 05 button lands on Joe’s film below the sticky header, player in view
 * ✓ The supplied film plays, pauses and seeks (125 s, 1280×720)
 * ✓ Direct visit and refresh at /archives/#joseph-obispo works
@@ -279,6 +280,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Slide 01 shows the supplied Edwin Cruz Obando photo with descriptive alt text
 * ✓ Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text
 * ✓ Inner pages serve their own portrait crop on phones
+* ✓ Slides advance every 6 s with the mouse resting on the photo; hovering the button pauses
 * ✓ Five indicators, slide count “5 of 5”, desktop photo on slide 05, Next wraps to slide 01
 * ✓ Clicking the slide 04 photo opens the newest competition album
 
@@ -322,6 +324,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 
 **Touch**
 
+* ✓ Phones get a back-to-top arrow after scrolling that returns to the top in one tap; hidden on desktop
 * ✓ Every control type works with a single tap on a phone and a touch tablet
 
 Not covered by automated tests: real-device swipe feel, screen-reader announcement wording, contrast on the final photographs (recheck each once photos replace the preview art), Facebook/WhatsApp share previews (need the public domain; use Facebook’s Sharing Debugger after launch).

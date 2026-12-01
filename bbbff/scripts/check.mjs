@@ -308,6 +308,20 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   }
   await page.close();
 }
+{ // Auto-rotation is not frozen by a mouse resting on the photo
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/');
+  await page.mouse.move(1000, 300);
+  const a0 = await page.$eval('.slide.is-active', (x) => x.id);
+  await page.waitForTimeout(6800);
+  const a1 = await page.$eval('.slide.is-active', (x) => x.id);
+  const bx = await page.locator('.slide.is-active .slide-text a.btn').boundingBox();
+  await page.mouse.move(bx.x + 20, bx.y + 10);
+  await page.waitForTimeout(6800);
+  const a2 = await page.$eval('.slide.is-active', (x) => x.id);
+  check('Heroes', 'Slides advance every 6 s with the mouse resting on the photo; hovering the button pauses', a0 !== a1 && a2 === a1, `${a0} ${a1} ${a2}`);
+  await page.close();
+}
 { // Slide 05 → Archives film
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(BASE + '/');

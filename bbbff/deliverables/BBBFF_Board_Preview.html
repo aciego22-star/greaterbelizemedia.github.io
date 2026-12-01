@@ -644,10 +644,20 @@ html{color-scheme:light}
     car.querySelector('[data-next]').addEventListener('click', function () { show(index + 1); start(); });
     dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.go); start(); }); });
     pauseBtn.addEventListener('click', function () { setPaused(!userPaused); });
-    car.addEventListener('mouseenter', function () { hoverPause = true; stop(); });
-    car.addEventListener('mouseleave', function () { hoverPause = false; start(); });
-    car.addEventListener('focusin', function () { hoverPause = true; stop(); });
-    car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget)) { hoverPause = false; start(); } });
+    // Pause only while a mouse rests on the words, buttons or controls (not the whole photo), or while a
+    // keyboard user is focused inside. Taps on touch screens never pause it.
+    var hoverZones = Array.prototype.slice.call(car.querySelectorAll('.slide-text, .carousel-controls'));
+    var hovering = false, kbFocus = false;
+    var syncPause = function () { var p = hovering || kbFocus; if (p !== hoverPause) { hoverPause = p; p ? stop() : start(); } };
+    hoverZones.forEach(function (z) {
+      z.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; syncPause(); } });
+      z.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; syncPause(); } });
+    });
+    car.addEventListener('focusin', function (e) {
+      var kb = false; try { kb = e.target.matches(':focus-visible'); } catch (err) { kb = false; }
+      kbFocus = kb; syncPause();
+    });
+    car.addEventListener('focusout', function (e) { if (!car.contains(e.relatedTarget)) { kbFocus = false; syncPause(); } });
     car.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { show(index + 1); e.preventDefault(); }
       if (e.key === 'ArrowLeft') { show(index - 1); e.preventDefault(); }
