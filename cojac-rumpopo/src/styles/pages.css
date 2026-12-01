@@ -2308,7 +2308,7 @@
   white-space: nowrap;
 }
 
-/* ── Homepage hero slideshow (full-bleed, no text on images) ───────────── */
+/* ── Homepage hero slideshow (full-bleed) ──────────────────────────────── */
 .hero-slides {
   position: relative;
   width: 100%;
@@ -2317,6 +2317,45 @@
   min-height: 360px;
   overflow: hidden;
   background: var(--burgundy-900);
+}
+/* Tablets and computers: every slide is shown whole and fits on screen under the
+   header when the page opens, with the slideshow controls in a bar below the image
+   so they never cover it. Where the screen is wider than the image, a soft blurred
+   copy of the same image fills the side margins. Phones are unchanged. */
+.hero-slides__backdrop {
+  display: none;
+}
+@media (min-width: 768px) {
+  /* Image area at its 16:9 shape plus a 52px bar below it for the slideshow
+     controls, never taller than the screen under the header. */
+  .hero-slides {
+    aspect-ratio: auto;
+    height: min(calc(100vw * 9 / 16 + 52px), calc(100svh - var(--header-h) - var(--top-banner-h, 37px)));
+    max-height: none;
+    min-height: 320px;
+  }
+  .hero-slides .hero-slides__track {
+    bottom: 52px;
+    height: auto;
+  }
+  .hero-slides .hero-slides__controls {
+    bottom: 8px;
+  }
+  /* No zoom-in on computers: the whole image shows from the first moment. */
+  .hero-slides .hero-slides__slide.is-active img {
+    animation: none;
+  }
+  .hero-slides .hero-slides__slide img {
+    object-fit: contain;
+  }
+  .hero-slides .hero-slides__slide .hero-slides__backdrop {
+    display: block;
+  }
+  .hero-slides .hero-slides__slide .hero-slides__backdrop img {
+    object-fit: cover;
+    filter: blur(28px) saturate(1.15) brightness(0.9);
+    transform: scale(1.15);
+  }
 }
 .hero-slides__track,
 .hero-slides__slide,

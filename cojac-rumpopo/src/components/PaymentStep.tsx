@@ -17,7 +17,7 @@ interface Props {
   errors: { payment: string; bank: string };
 }
 
-function CopyRow({ label, value }: { label: string; value: string }) {
+function CopyRow({ label, value, copy = value }: { label: string; value: string; copy?: string }) {
   const [done, setDone] = useState(false);
   return (
     <div className="account-row">
@@ -29,7 +29,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
           className="account-row__copy"
           aria-label={`${t('Copy', 'Copiar')} ${label.toLowerCase()}`}
           onClick={async () => {
-            if (await copyText(value)) {
+            if (await copyText(copy)) {
               setDone(true);
               window.setTimeout(() => setDone(false), 2000);
             }
@@ -141,7 +141,7 @@ export function PaymentStep({ details, setDetails, fulfilment, total, attempted,
                           <dt>{t('Pay to', 'Pagar a')}</dt>
                           <dd>{acct.bankName}</dd>
                         </div>
-                        <CopyRow label={t('Account number', 'Número de cuenta')} value={acct.accountNumber} />
+                        <CopyRow label={t('Account number', 'Número de cuenta')} value={acct.accountNumber} copy={acct.accountNumber.replace(/\s+/g, '')} />
                         <CopyRow label={t('Recipient name', 'Nombre del destinatario')} value={acct.accountName} />
                         {acct.accountType && (
                           <div className="account-row">

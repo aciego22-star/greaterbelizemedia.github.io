@@ -15,13 +15,13 @@ Nothing below was invented. Each item is either empty in the config (so it is hi
 | 7 | **Legal age and alcohol obligations** (Belize purchasing age, any rules for selling or delivering alcohol) | `site.ts → alcohol` | No pop-up on arrival (removed 12 Nov 2026). The footer carries the small print “Alcoholic beverages will not be sold to anyone under 18.”, and the order page still asks for an 18+ tick before sending. This is not age verification. |
 | 8 | ~~Final domain~~ — **done: rumpopo.com** (live 12 Nov 2026) | `site.ts → siteUrl` | Canonical, hreflang, sitemap and structured data use `https://rumpopo.com/…/`; the old Netlify address redirects. Next steps for the owners: `docs/POST-LAUNCH-CHECKLIST.md`. |
 
-| 9b | **Hero slides**: the first slide is the family’s “Trimming the Tree?” image, the second the Rumpopo Slush promotion (Puma Freetown, $12); remove it from `hero.ts` when the promotion ends. Also confirm the four slideshow images (cocktail, gift bags, glass bottles, holiday collection) show packaging Cojac’s actually offers, since customers may expect it | `public/hero/`, `hero.ts` | Shown on the homepage. |
+| 9b | **Hero slides**: the slides are the family’s “Trimming the Tree?” image, the CSR Rumpopo Flight (1 Dec 2026), then the Rumpopo Slush promotion (Puma Freetown, $12); remove it from `hero.ts` when the promotion ends. Also confirm the four slideshow images (cocktail, gift bags, glass bottles, holiday collection) show packaging Cojac’s actually offers, since customers may expect it | `public/hero/`, `hero.ts` | Shown on the homepage. |
 
 | 9e | **Coquito and the mystery flavour**: if Coquito is the secret flavour from the Facebook competition, listing it on the menu reveals it. Confirm, and the blog’s competition panel can be switched to “revealed” (`contest.ts → status`) | `catalogue.ts`, `src/content/blog/contest.ts` | Coquito is on the menu; the blog still says the flavour is secret. |
 
 | 9c | **Holiday Blog contest link**: the exact Facebook competition post URL, confirmation the flavour is still secret and guesses still open, and any eligibility/age wording the owners want shown | `src/content/blog/contest.ts` | Panel links to the official Facebook page (“Visit Cojac’s Official Facebook Page”) and asks people to find the post. No enter button until the link is supplied. |
 
-| 9d | ~~Bank account details and pickup payment~~ — **done**: transfers go to Atlantic Bank Limited, account 212001055 (Cojac Smith); pickup is cash or bank transfer (confirmed); shipping is transfer only. Account type not supplied, so none is shown. | `src/content/payments.ts` | Shown at checkout with copy buttons. |
+| 9d | ~~Bank account details and pickup payment~~ — **done**: transfers go to the business account: Atlantic Bank, 211 005 6221, Cojac’s Sumptuous Rumpopo (from 1 Dec 2026); pickup is cash or bank transfer (confirmed); shipping is transfer only. Account type not supplied, so none is shown. | `src/content/payments.ts` | Shown at checkout with copy buttons. |
 
 ## Should have
 

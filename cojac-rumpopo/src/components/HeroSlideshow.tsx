@@ -3,6 +3,34 @@ import { heroIntervalMs, heroSlides } from '../content/hero';
 import { asset } from '../lib/whatsapp';
 import { t } from '../i18n/lang';
 
+function SlidePicture({ s, i, alt, className }: { s: (typeof heroSlides)[number]; i: number; alt: string; className?: string }) {
+  return (
+    <picture className={className} aria-hidden={className ? true : undefined}>
+      <source
+        media="(max-width: 767px)"
+        type="image/webp"
+        srcSet={`${asset(`${s.mobile}-540.webp`)} 540w, ${asset(`${s.mobile}-720.webp`)} 720w, ${asset(`${s.mobile}.webp`)} 941w`}
+        sizes="100vw"
+      />
+      <source media="(max-width: 767px)" srcSet={asset(`${s.mobile}.jpg`)} />
+      <source
+        type="image/webp"
+        srcSet={`${asset(`${s.desktop}-960.webp`)} 960w, ${asset(`${s.desktop}-1280.webp`)} 1280w, ${asset(`${s.desktop}.webp`)} 1672w`}
+        sizes="100vw"
+      />
+      <img
+        src={asset(`${s.desktop}.jpg`)}
+        width={1672}
+        height={941}
+        alt={alt}
+        decoding="async"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        {...(i === 0 && !className ? { fetchpriority: 'high' } : {})}
+      />
+    </picture>
+  );
+}
+
 function Slide({ i, active, show }: { i: number; active: boolean; show: boolean }) {
   const s = heroSlides[i];
   return (
@@ -22,29 +50,12 @@ function Slide({ i, active, show }: { i: number; active: boolean; show: boolean 
       aria-hidden={!active}
     >
       {show && (
-        <picture>
-          <source
-            media="(max-width: 767px)"
-            type="image/webp"
-            srcSet={`${asset(`${s.mobile}-540.webp`)} 540w, ${asset(`${s.mobile}-720.webp`)} 720w, ${asset(`${s.mobile}.webp`)} 941w`}
-            sizes="100vw"
-          />
-          <source media="(max-width: 767px)" srcSet={asset(`${s.mobile}.jpg`)} />
-          <source
-            type="image/webp"
-            srcSet={`${asset(`${s.desktop}-960.webp`)} 960w, ${asset(`${s.desktop}-1280.webp`)} 1280w, ${asset(`${s.desktop}.webp`)} 1672w`}
-            sizes="100vw"
-          />
-          <img
-            src={asset(`${s.desktop}.jpg`)}
-            width={1672}
-            height={941}
-            alt={s.alt}
-            decoding="async"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            {...(i === 0 ? { fetchpriority: 'high' } : {})}
-          />
-        </picture>
+        <>
+          {/* Computers: a soft blurred copy of the same image fills any side margins
+              (same file, so nothing extra downloads). Hidden on phones. */}
+          <SlidePicture s={s} i={i} className="hero-slides__backdrop" alt="" />
+          <SlidePicture s={s} i={i} alt={s.alt} />
+        </>
       )}
     </div>
   );

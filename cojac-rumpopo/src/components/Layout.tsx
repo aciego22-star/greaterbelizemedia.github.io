@@ -155,7 +155,10 @@ function Header() {
     // Keep the banner's height in a CSS variable so it can slide out exactly.
     const banner = topRef.current?.querySelector<HTMLElement>('.season-banner');
     if (!banner || !('ResizeObserver' in window)) return;
-    const ro = new ResizeObserver(() => topRef.current?.style.setProperty('--banner-h', `${banner.offsetHeight}px`));
+    const ro = new ResizeObserver(() => {
+      topRef.current?.style.setProperty('--banner-h', `${banner.offsetHeight}px`);
+      document.documentElement.style.setProperty('--top-banner-h', `${banner.offsetHeight}px`);
+    });
     ro.observe(banner);
     return () => ro.disconnect();
   }, []);

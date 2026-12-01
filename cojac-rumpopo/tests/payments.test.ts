@@ -47,7 +47,7 @@ describe('banks', () => {
     expect(detectPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('desktop');
   });
   it('uses the owner-supplied receiving account', () => {
-    expect(receivingAccount).toEqual({ bankId: 'atlantic', bankName: 'Atlantic Bank Limited', accountName: 'Cojac Smith', accountNumber: '212001055', accountType: '' });
+    expect(receivingAccount).toEqual({ bankId: 'atlantic', bankName: 'Atlantic Bank', accountName: 'Cojac’s Sumptuous Rumpopo', accountNumber: '211 005 6221', accountType: '' });
     expect(banks.some((b) => b.id === receivingAccount!.bankId)).toBe(true);
   });
 });

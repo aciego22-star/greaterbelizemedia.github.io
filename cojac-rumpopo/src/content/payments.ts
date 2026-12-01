@@ -17,8 +17,8 @@
  * Store page, which shows "Open" when the app is installed; on a computer it
  * opens the bank's website.
  *
- * `receivingAccount`: the account ALL transfers are paid into (supplied by the
- * owner, Nov 2026). Customers of other banks send it as a transfer to another
+ * `receivingAccount`: the account ALL transfers are paid into: the business
+ * account, as supplied by the owner (Dec 2026; replaced the earlier personal account). Customers of other banks send it as a transfer to another
  * bank in Belize. Set it to null to hide it; the site then tells customers that
  * Cojac's will send the account details in the WhatsApp chat.
  */
@@ -82,9 +82,10 @@ export const banks: Bank[] = [
 
 export const receivingAccount: ReceivingAccount | null = {
   bankId: 'atlantic',
-  bankName: 'Atlantic Bank Limited',
-  accountName: 'Cojac Smith',
-  accountNumber: '212001055',
+  bankName: 'Atlantic Bank',
+  accountName: 'Cojac’s Sumptuous Rumpopo',
+  // Shown exactly as supplied; the copy button copies the digits only.
+  accountNumber: '211 005 6221',
   accountType: '',
 };
 

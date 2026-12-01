@@ -5,6 +5,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
+PASS  newest story (CSR Rumpopo Flight) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -29,6 +30,18 @@ PASS  internal link to /videos-features
 PASS  internal link to /flavours
 PASS  internal link to /order
 PASS  share links carry the canonical article URL — 2 links
+PASS  Flight story: one H1 with its title
+PASS  Flight story: dated 1 December 2026
+PASS  Flight story: banner image loads
+PASS  Flight story mentions BZD $75
+PASS  Flight story mentions 8 oz
+PASS  Flight story mentions Classic Vanilla
+PASS  Flight story mentions Coquito
+PASS  Flight story mentions at least one day in advance
+PASS  Flight story mentions BZD $7
+PASS  Flight story mentions 621-8372
+PASS  Flight story: WhatsApp order link goes to the business number — https://wa.me/5016218372?text=Hi%20Cojac%E2%80%99s!%20I%20would%20like%20to%20order%20the%20CSR%20Rumpopo%20Flight.
+PASS  Flight story: no long dashes
 PASS  Order Through WhatsApp opens the site order page (cart flow kept)
 PASS  no horizontal overflow
 PASS  no page errors
@@ -39,6 +52,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
+PASS  newest story (CSR Rumpopo Flight) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -63,6 +77,18 @@ PASS  internal link to /videos-features
 PASS  internal link to /flavours
 PASS  internal link to /order
 PASS  share links carry the canonical article URL — 2 links
+PASS  Flight story: one H1 with its title
+PASS  Flight story: dated 1 December 2026
+PASS  Flight story: banner image loads
+PASS  Flight story mentions BZD $75
+PASS  Flight story mentions 8 oz
+PASS  Flight story mentions Classic Vanilla
+PASS  Flight story mentions Coquito
+PASS  Flight story mentions at least one day in advance
+PASS  Flight story mentions BZD $7
+PASS  Flight story mentions 621-8372
+PASS  Flight story: WhatsApp order link goes to the business number — https://wa.me/5016218372?text=Hi%20Cojac%E2%80%99s!%20I%20would%20like%20to%20order%20the%20CSR%20Rumpopo%20Flight.
+PASS  Flight story: no long dashes
 PASS  Order Through WhatsApp opens the site order page (cart flow kept)
 PASS  no horizontal overflow
 PASS  no page errors
@@ -73,6 +99,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
+PASS  newest story (CSR Rumpopo Flight) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -97,6 +124,18 @@ PASS  internal link to /videos-features
 PASS  internal link to /flavours
 PASS  internal link to /order
 PASS  share links carry the canonical article URL — 2 links
+PASS  Flight story: one H1 with its title
+PASS  Flight story: dated 1 December 2026
+PASS  Flight story: banner image loads
+PASS  Flight story mentions BZD $75
+PASS  Flight story mentions 8 oz
+PASS  Flight story mentions Classic Vanilla
+PASS  Flight story mentions Coquito
+PASS  Flight story mentions at least one day in advance
+PASS  Flight story mentions BZD $7
+PASS  Flight story mentions 621-8372
+PASS  Flight story: WhatsApp order link goes to the business number — https://wa.me/5016218372?text=Hi%20Cojac%E2%80%99s!%20I%20would%20like%20to%20order%20the%20CSR%20Rumpopo%20Flight.
+PASS  Flight story: no long dashes
 PASS  Order Through WhatsApp opens the site order page (cart flow kept)
 PASS  no horizontal overflow
 PASS  no page errors
@@ -107,6 +146,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
+PASS  newest story (CSR Rumpopo Flight) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -131,9 +171,21 @@ PASS  internal link to /videos-features
 PASS  internal link to /flavours
 PASS  internal link to /order
 PASS  share links carry the canonical article URL — 2 links
+PASS  Flight story: one H1 with its title
+PASS  Flight story: dated 1 December 2026
+PASS  Flight story: banner image loads
+PASS  Flight story mentions BZD $75
+PASS  Flight story mentions 8 oz
+PASS  Flight story mentions Classic Vanilla
+PASS  Flight story mentions Coquito
+PASS  Flight story mentions at least one day in advance
+PASS  Flight story mentions BZD $7
+PASS  Flight story mentions 621-8372
+PASS  Flight story: WhatsApp order link goes to the business number — https://wa.me/5016218372?text=Hi%20Cojac%E2%80%99s!%20I%20would%20like%20to%20order%20the%20CSR%20Rumpopo%20Flight.
+PASS  Flight story: no long dashes
 PASS  Order Through WhatsApp opens the site order page (cart flow kept)
 PASS  no horizontal overflow
 PASS  no page errors
 PASS  unknown post shows the not-found page
 
-129/129 checks passed
+181/181 checks passed

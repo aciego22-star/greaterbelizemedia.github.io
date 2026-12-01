@@ -21,6 +21,7 @@
  */
 
 import { dateLocale, t } from '../../i18n/lang';
+import { DELIVERY_FEE_BZD, site } from '../site';
 
 export type BlogCategoryId =
   | 'seasonal-news'
@@ -105,6 +106,81 @@ export interface BlogPost {
   published: boolean;
 }
 
+/** WhatsApp chat with the Rumpopo Flight order already typed (no brackets: they would end the Markdown link). */
+const flightOrderLink = (text: string) => `https://wa.me/${site.whatsapp.orderNumber}?text=${encodeURIComponent(text)}`;
+
+const RUMPOPO_FLIGHT_EN = `
+**Welcome, December!** We are starting the month with our newest product: the **CSR Rumpopo Flight**. It brings together an 8 oz can of each of our six flavours, nicely wrapped and ready for gifting.
+
+## Six flavours, one gift
+
+Every Flight carries one can of each Cojac’s flavour:
+
+- Classic Vanilla
+- Pumpkin Spice
+- Peanut Delight
+- Snickerdeluxe
+- White Chocolate Hazelnut
+- Coquito
+
+It is the easiest way to taste the whole Cojac’s lineup in one go, or to share it with someone who has never had a sip. As the tag on every package says:
+
+> Thanks for boarding our Rumpopo Flight! Please fasten your seatbelt and enjoy the ride.
+
+## Made for gifting
+
+The Rumpopo Flight is perfect for your KK (Kris Kringle), a colleague, a friend, or a little treat for yourself. It arrives wrapped with a red ribbon, so there is nothing left to do but hand it over.
+
+## Price and ordering
+
+- **BZD $75 per Flight** (six 8 oz cans).
+- Please order **at least one day in advance**.
+- We are in **Belize City**. Delivery anywhere in Belize City is BZD $${DELIVERY_FEE_BZD}, and we ship countrywide (the shipping charge is confirmed on WhatsApp).
+- Inbox us on Facebook or WhatsApp **621-8372**.
+
+[Order the Rumpopo Flight on WhatsApp](${flightOrderLink('Hi Cojac’s! I would like to order the CSR Rumpopo Flight.')})
+
+Want a full bottle of a favourite instead? You can still [choose your flavours](/flavours) and send your order request in one message.
+
+[[signoff]]
+`;
+
+const RUMPOPO_FLIGHT_ES = `
+**¡Bienvenido, diciembre!** Empezamos el mes con nuestro producto más nuevo: el **CSR Rumpopo Flight**. Reúne una lata de 8 oz de cada uno de nuestros seis sabores, bien envueltas y listas para regalar.
+
+## Seis sabores, un regalo
+
+Cada Flight trae una lata de cada sabor de Cojac’s:
+
+- Classic Vanilla
+- Pumpkin Spice
+- Peanut Delight
+- Snickerdeluxe
+- White Chocolate Hazelnut
+- Coquito
+
+Es la forma más fácil de probar toda la línea de Cojac’s de una sola vez, o de compartirla con alguien que nunca la ha probado. Como dice la etiqueta de cada paquete:
+
+> ¡Gracias por abordar nuestro Rumpopo Flight! Abróchate el cinturón y disfruta el viaje.
+
+## Hecho para regalar
+
+El Rumpopo Flight es perfecto para tu KK (Kris Kringle o amigo secreto), un compañero de trabajo, un amigo o un gustito para ti. Llega envuelto con un listón rojo, así que solo queda entregarlo.
+
+## Precio y pedidos
+
+- **BZD $75 por Flight** (seis latas de 8 oz).
+- Haz tu pedido **con al menos un día de anticipación**.
+- Estamos en la **Ciudad de Belice**. La entrega en cualquier parte de la Ciudad de Belice cuesta BZD $${DELIVERY_FEE_BZD}, y hacemos envíos a todo el país (el costo de envío se confirma por WhatsApp).
+- Escríbenos por Facebook o por WhatsApp al **621-8372**.
+
+[Pide el Rumpopo Flight por WhatsApp](${flightOrderLink('¡Hola, Cojac’s! Quisiera pedir el CSR Rumpopo Flight.')})
+
+¿Prefieres una botella entera de tu favorito? Igual puedes [elegir tus sabores](/flavours) y enviar tu pedido en un solo mensaje.
+
+[[signoff]]
+`;
+
 const SECRET_FLAVOUR_ES = `
 **¡Cojac’s Sumptuous Rumpopo está oficialmente de vuelta para la temporada navideña 2026!** Extrañamos las conversaciones navideñas, la emoción de conseguir tu botella favorita y esa sensación inconfundible de que por fin llegó la temporada festiva. A todos los que nos han apoyado a lo largo de los años, y a quienes descubren Cojac’s por primera vez: bienvenidos. Nos encanta compartir otra temporada con ustedes.
 
@@ -170,6 +246,49 @@ Estén pendientes de nuestro Blog navideño y de nuestra página oficial de Face
 `;
 
 export const posts: BlogPost[] = [
+  {
+    slug: 'csr-rumpopo-flight-gift-pack',
+    title: t('Welcome, December: Meet the CSR Rumpopo Flight', 'Bienvenido, diciembre: conoce el CSR Rumpopo Flight'),
+    seoTitle: t('CSR Rumpopo Flight: Six Flavours in One Gift Pack | Cojac’s', 'CSR Rumpopo Flight: seis sabores en un paquete de regalo | Cojac’s'),
+    metaDescription: t(
+      'New from Cojac’s: the CSR Rumpopo Flight, an 8 oz can of each of our six rumpopo flavours, gift wrapped for BZD $75. Order a day ahead. Delivery in Belize City and countrywide shipping.',
+      'Nuevo de Cojac’s: el CSR Rumpopo Flight, una lata de 8 oz de cada uno de nuestros seis sabores de rumpopo, envuelto para regalo por BZD $75. Pide con un día de anticipación. Entrega en la Ciudad de Belice y envíos a todo el país.',
+    ),
+    excerpt: t(
+      'Our newest product puts all six Cojac’s flavours in one gift: an 8 oz can of each, nicely wrapped and ready for your KK, a colleague or a friend. BZD $75 per Flight.',
+      'Nuestro producto más nuevo reúne los seis sabores de Cojac’s en un solo regalo: una lata de 8 oz de cada uno, bien envuelta y lista para tu KK, un compañero o un amigo. BZD $75 por Flight.',
+    ),
+    dek: t(
+      'Six signature flavours, six 8 oz cans, one beautifully wrapped gift. Please fasten your seatbelt.',
+      'Seis sabores insignia, seis latas de 8 oz, un regalo bien envuelto. Abróchate el cinturón.',
+    ),
+    publishedAt: '2026-12-01',
+    updatedAt: '2026-12-01',
+    categories: ['seasonal-news', 'offers-pop-ups'],
+    tags: t(
+      'Rumpopo Flight|rumpopo gift Belize|Christmas gift Belize|KK gift|rum popo cans',
+      'Rumpopo Flight|regalo de rumpopo Belice|regalo navideño Belice|regalo para KK|latas de rum popo',
+    ).split('|'),
+    author: 'Cojac’s Sumptuous Rumpopo',
+    published: true,
+    image: {
+      desktopJpg: '/blog/Cojacs_Rumpopo_Flight_Blog_DESKTOP_1672x941.jpg',
+      desktopWebp: '/blog/Cojacs_Rumpopo_Flight_Blog_DESKTOP_1672x941.webp',
+      desktopWebpSmall: '/blog/Cojacs_Rumpopo_Flight_Blog_DESKTOP_836x471.webp',
+      desktopWidth: 1672,
+      desktopHeight: 941,
+      mobileJpg: '/blog/Cojacs_Rumpopo_Flight_Blog_MOBILE_941x1672.jpg',
+      mobileWebp: '/blog/Cojacs_Rumpopo_Flight_Blog_MOBILE_941x1672.webp',
+      mobileWebpSmall: '/blog/Cojacs_Rumpopo_Flight_Blog_MOBILE_471x836.webp',
+      mobileWidth: 941,
+      mobileHeight: 1672,
+      alt: t(
+        'The CSR Rumpopo Flight: six 8 oz cans of Cojac’s Sumptuous Rumpopo gift wrapped with a red ribbon. Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickers Deluxe, White Chocolate Hazelnut and Coquito, $75.',
+        'El CSR Rumpopo Flight: seis latas de 8 oz de Cojac’s Sumptuous Rumpopo envueltas para regalo con un listón rojo. Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickers Deluxe, White Chocolate Hazelnut y Coquito, $75.',
+      ),
+    },
+    body: t(RUMPOPO_FLIGHT_EN, RUMPOPO_FLIGHT_ES),
+  },
   {
     slug: 'rumpopo-season-2026-secret-flavour',
     title: t(

@@ -11,6 +11,7 @@ const { chromium, devices } = require('playwright');
 const BASE = process.env.QA_BASE || 'http://localhost:4181';
 const SITE_URL = (readSiteFile(new URL('../src/content/site.ts', import.meta.url), 'utf8').match(/siteUrl:\s*'([^']+)'/)?.[1] ?? '').replace(/\/$/, '');
 const POST = '/holiday-blog/rumpopo-season-2026-secret-flavour';
+const FLIGHT = '/holiday-blog/csr-rumpopo-flight-gift-pack';
 const results = [];
 const check = (name, ok, extra = '') => {
   results.push(ok);
@@ -46,11 +47,12 @@ for (const [label, opts] of [
   check('footer links to the Holiday Blog', (await page.locator('.site-footer nav a[href="/holiday-blog"]').count()) === 1);
   check('index shows the featured story', (await page.locator('.post-card--featured').count()) === 1);
   check('index shows six topic tiles', (await page.locator('.blog-topic').count()) === 6);
-  check('empty topics say "Stories coming soon" (no fake posts)', (await page.getByText('Stories coming soon').count()) === 4);
+  check('empty topics say "Stories coming soon" (no fake posts)', (await page.getByText('Stories coming soon').count()) === 3);
+  check('newest story (CSR Rumpopo Flight) is featured first', (await page.locator('.post-card--featured .post-card__title a').getAttribute('href')) === FLIGHT);
   check('no pagination on the index', (await page.locator('[aria-label*="agination"], .pagination').count()) === 0);
 
   // Open the post from the card
-  await page.locator('.post-card__title a').click();
+  await page.locator(`.post-card__title a[href="${POST}"]`).click();
   await page.waitForURL('**' + POST);
   check('post has exactly one H1', (await page.locator('h1').count()) === 1);
   check('post has section H2s', (await page.locator('.blog-article__body h2').count()) >= 6);
@@ -90,6 +92,20 @@ for (const [label, opts] of [
   // Share links use the real article URL
   const share = await page.locator('.blog-share a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
   check('share links carry the canonical article URL', share.every((h) => decodeURIComponent(h).includes(SITE_URL + POST)), share.length + ' links');
+
+  // The CSR Rumpopo Flight story (1 Dec 2026)
+  await page.goto(BASE + FLIGHT);
+  check('Flight story: one H1 with its title', (await page.locator('h1').allInnerTexts()).join('') === 'Welcome, December: Meet the CSR Rumpopo Flight');
+  check('Flight story: dated 1 December 2026', (await page.locator('.blog-article__header .post-meta').innerText()).includes('1 December 2026'));
+  check('Flight story: banner image loads', await page.locator('.blog-article__figure img').evaluate((img) => img.complete && img.naturalWidth > 0));
+  const flightText = await page.locator('.blog-article__body').innerText();
+  for (const fact of ['BZD $75', '8 oz', 'Classic Vanilla', 'Coquito', 'at least one day in advance', 'BZD $7', '621-8372']) {
+    check(`Flight story mentions ${fact}`, flightText.includes(fact));
+  }
+  const wa = await page.locator('.blog-article__body a.text-link[href^="https://wa.me/"]').getAttribute('href');
+  check('Flight story: WhatsApp order link goes to the business number', !!wa && wa.startsWith('https://wa.me/5016218372?text=') && decodeURIComponent(wa).includes('CSR Rumpopo Flight'), wa || '');
+  check('Flight story: no long dashes', !/[—–]/.test(flightText));
+  await page.goto(BASE + POST);
 
   await page.locator('.blog-order a', { hasText: 'Order Through WhatsApp' }).click();
   await page.waitForURL('**/order');

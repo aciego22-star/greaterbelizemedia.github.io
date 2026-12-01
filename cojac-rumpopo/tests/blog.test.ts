@@ -36,10 +36,13 @@ describe('Holiday Blog content', () => {
     expect(body).not.toMatch(/deadline is|ends on|closes on/i);
   });
   it('computes a sensible reading time', () => {
-    const p = posts[0];
+    const p = posts.find((x) => x.slug === 'rumpopo-season-2026-secret-flavour')!;
     expect(wordCount(p)).toBeGreaterThan(700);
     expect(readingMinutes(p)).toBeGreaterThanOrEqual(3);
     expect(readingMinutes(p)).toBeLessThanOrEqual(7);
+    const flight = posts.find((x) => x.slug === 'csr-rumpopo-flight-gift-pack')!;
+    expect(readingMinutes(flight)).toBeGreaterThanOrEqual(1);
+    expect(flight.body).not.toMatch(/[—–]/);
   });
   it('never ships a placeholder contest link', () => {
     expect(['active', 'closed', 'revealed']).toContain(contest.status);
