@@ -31,6 +31,15 @@
       },
       {
         "source": "latest-competition-album"
+      },
+      {
+        "hero": "home-5",
+        "kicker": "",
+        "title": "Joseph “Joe” Obispo",
+        "text": "Read about the 1989 Mr. Belize and other Belizean bodybuilding greats in our Archives.",
+        "cta": "Click here to watch Joe’s video",
+        "href": "/archives/#joseph-obispo",
+        "layout": "align-right fit-photo"
       }
     ]
   },
@@ -98,5 +107,12 @@
     "kicker": "Federation updates",
     "intro": "Catch up on competition news, hear from Belizean athletes and find the latest notices from the federation.",
     "description": "Catch up on competition news, hear from Belizean athletes and find the latest notices from the federation."
+  },
+  "archives": {
+    "title": "Archives",
+    "seoTitle": "Archives | Belize Body Building & Fitness Federation",
+    "h1": "Archives",
+    "intro": "Watch Joseph Obispo in action and discover the stories behind Belizean bodybuilding, from the Mr. Belize stage to international competition.",
+    "description": "Watch Joseph Obispo in action and discover the stories behind Belizean bodybuilding, from the Mr. Belize stage to international competition."
   }
 }

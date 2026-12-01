@@ -116,5 +116,68 @@
     "url": "",
     "kind": "Federation social post",
     "checked": "Seen in the supplied page screenshot; permalink and publication date not confirmed"
+  },
+  {
+    "id": "n5-2000-mr-belize",
+    "publisher": "News 5 Belize",
+    "title": "Bodybuilders compete for championship",
+    "date": "2000-07-31",
+    "url": "https://archive.channel5belize.com/?p=20597",
+    "kind": "Broadcast report",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "n5-2002-mr-belize",
+    "publisher": "News 5 Belize",
+    "title": "Sutherland flexes his way into Mr. Belize title",
+    "date": "2002-09-09",
+    "url": "https://archive.channel5belize.com/?p=16554",
+    "kind": "Broadcast report",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "sps-2013-vellos",
+    "publisher": "The San Pedro Sun",
+    "title": "Rigo Vellos wins International Bodybuilding Competition",
+    "date": "2013-11-26",
+    "url": "https://www.sanpedrosun.com/sports/2013/11/26/rigo-vellos-wins-international-bodybuilding-competition/",
+    "kind": "Press report",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "n5-2013-vellos-merida",
+    "publisher": "News 5 Belize",
+    "title": "Belizean Body Builder wins international title",
+    "date": "2013-11-25",
+    "url": "https://archive.channel5belize.com/?p=92776",
+    "kind": "Broadcast report",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "sps-2014-castillo",
+    "publisher": "The San Pedro Sun",
+    "title": "Belizean body builders Rigo Vellos and Cricel Castillo win international competitions",
+    "date": "2014-11-22",
+    "url": "https://www.sanpedrosun.com/sports/2014/11/22/belizean-body-builders-rigo-vellos-cricel-castillo-win-international-competitions/",
+    "kind": "Press report",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "at-2014-castillo",
+    "publisher": "Ambergris Today",
+    "title": "Belize Bodybuilder Cricel Castillo Wins Big in Miami",
+    "date": "2014-11-18",
+    "url": "https://ambergristoday.com/news/2014/11/18/belize-bodybuilder-cricel-castillo-wins-big-in-miami/",
+    "kind": "Press report",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "bbn-2021-greenidge-masters",
+    "publisher": "Breaking Belize News",
+    "title": "Clayton Greenidge wins Masters gold medal in IFBB Central America & Caribbean Bodybuilding Championship in El Salvador",
+    "date": "2021-08-14",
+    "url": "https://www.breakingbelizenews.com/2021/08/14/clayton-greenidge-wins-masters-gold-medal-in-ifbb-central-america-caribbean-bodybuilding-championship-in-el-salvador/",
+    "kind": "Press report",
+    "checked": "2026-12-01"
   }
 ]

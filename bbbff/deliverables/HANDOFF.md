@@ -1,6 +1,6 @@
 # BBBFF website: handoff notes
 
-Generated 2026-11-30 from the content records. Regenerate with `node scripts/handoff.mjs`.
+Generated 2026-12-01 from the content records. Regenerate with `node scripts/handoff.mjs`.
 
 ## Deliverables
 
@@ -18,9 +18,11 @@ Identities below come from Austere on 30 November (Edwin Cruz Obando’s photo a
 | `/` | home-2 | Randy Hyde (no. 26) first on the Mr. Belize podium. | `source-assets/originals/randy-hyde-podium-no26-desktop-composite-1920x1080.jpg` |
 | `/` | home-3 | Nikita L. Sutherland (no. 8) with her trophy. | `source-assets/originals/nikita-sutherland-no8-desktop-1920x1080.jpg` |
 | `/` | home-4 | Spartan Classic line-up under the “Rigo Vellos Presents” banner. | `source-assets/originals/spartan-classic-lineup-desktop-composite-1920x1080.jpg` |
+| `/` | home-5 | Joseph “Joe” Obispo. | `source-assets/originals/joseph-obispo-desktop.png` |
 | `/competitions/` | page-competitions | Competitor no. 35 on stage. | `source-assets/originals/athlete-no35-desktop.png` |
 | `/athlete-guide/` | page-athlete-guide | Competitor no. 56 backstage with his trophy. | `source-assets/originals/athlete-no56-backstage-trophy-desktop-1920x1080.jpg` |
 | `/gallery/` | page-gallery | Most-muscular pose. | `source-assets/originals/athlete-purple-drape-desktop.png` |
+| `/archives/` | page-archives | Joseph Obispo, Mr. Belize 1989. | `` |
 | `/gallery/spartan-classic/` | album-spartan | Spartan Classic bodybuilding line-up. | `source-assets/originals/spartan-classic-bodybuilding-lineup.jpg` |
 | `/gallery/stage-photographs/` | album-stage | Competitor no. 30 on stage. | `source-assets/originals/athlete-no30-desktop-1920x1080.jpg` |
 | `/gallery/spartan-classic/` | ps-08 | Award line-up under the “Rigo Vellos Presents” banner. | `source-assets/originals/spartan-classic-lineup-desktop.jpg` |
@@ -46,6 +48,7 @@ Notes on the supplied files:
 * Edwin Cruz Obando (no. 19, identified by Austere): home slide 01 and the album. The desktop frame trims plain curtain from both sides and sits on a tonal backdrop so the headline clears him and the trophy.
 * **Check before public use (home-1):** Desktop and portrait versions differ (abdominal tattoo “MMIII” vs “LXXII”; trophy plaque “1st Place” vs “CHAMPION”), so at least one is digitally altered or generated. Confirm the original with the photographer before public use.
 * **Check before public use (home-4):** Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use.
+* **Check before public use (home-5):** These two images look digitally generated or heavily retouched from the 1989-era footage (same pink trunks and bib 30, but a crisp modern finish and a different setting). The film itself is genuine footage. Confirm the images are an authentic likeness approved for use, or use a still from the film instead.
 
 ## Missing photographs by route
 
@@ -57,6 +60,7 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/` | home-2 | Randy Hyde, strong solo pose from his 2024 or 2025 title run. Ask Randy for his favourite frame, edition and photographer. |
 | `/` | home-3 | Identified image of Nikita L. Sutherland at the 2019 Central American championships (alternative: Juliet Baptist, Mr. Belize 2024). |
 | `/` | home-4 | Replaced on 30 Nov by the Spartan Classic line-up. The brief’s archive request (an older Mr. Belize division lineup, e.g. the 2013 welterweights) is still open for the album and the archive story. |
+| `/` | home-5 | undefined |
 | `/federation/` | page-federation | Candid of the federation team at work or a board-approved group portrait. Confirm who is pictured. |
 | `/competitions/` | page-competitions | Wide view from the auditorium of the stage ready for competition. |
 | `/results/` | page-results | A different award presentation or a close view of a genuine championship trophy. |
@@ -65,6 +69,7 @@ Every slot below currently shows labelled preview artwork ("Preview artwork · p
 | `/whats-new/` | page-whats-new | A federation media appearance or an announcement at the microphone (cleared image), subject framed away from the headline. |
 | `/gallery/` | page-gallery | A different archival lineup or a small group of credited historical prints. |
 | `/contact/` | page-contact | An official or volunteer welcoming competitors at an event desk, or an approved federation banner. |
+| `/archives/` | page-archives | undefined |
 | `/competitions/mr-belize-2026/` | event-2026 | A Mr. Belize 2026 stage frame (different from the home hero). |
 | `/competitions/mr-belize-2025/` | event-2025 | A Mr. Belize 2025 stage frame. |
 | `/competitions/mr-belize-2024/` | event-2024 | A Mr. Belize 2024 stage frame. |
@@ -118,6 +123,13 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 | IFBB: New presidency in the Belize fitness and bodybuilding community | https://ifbb.com/new-presidency-in-the-belize-fitness-and-bodybuilding-community/ | Search summary only; page did not load for automated check |
 | To be supplied: 2021 report on the federation's move to the Marion Jones Sporting Complex | (not supplied) | Link not yet supplied |
 | BBBFF Facebook page: Mr. Belize 2013 welterweight division post | (not supplied) | Seen in the supplied page screenshot; permalink and publication date not confirmed |
+| News 5 Belize: Bodybuilders compete for championship | https://archive.channel5belize.com/?p=20597 | Opened and read 2026-12-01 |
+| News 5 Belize: Sutherland flexes his way into Mr. Belize title | https://archive.channel5belize.com/?p=16554 | Opened and read 2026-12-01 |
+| The San Pedro Sun: Rigo Vellos wins International Bodybuilding Competition | https://www.sanpedrosun.com/sports/2013/11/26/rigo-vellos-wins-international-bodybuilding-competition/ | Opened and read 2026-12-01 |
+| News 5 Belize: Belizean Body Builder wins international title | https://archive.channel5belize.com/?p=92776 | Opened and read 2026-12-01 |
+| The San Pedro Sun: Belizean body builders Rigo Vellos and Cricel Castillo win international competitions | https://www.sanpedrosun.com/sports/2014/11/22/belizean-body-builders-rigo-vellos-cricel-castillo-win-international-competitions/ | Opened and read 2026-12-01 |
+| Ambergris Today: Belize Bodybuilder Cricel Castillo Wins Big in Miami | https://ambergristoday.com/news/2014/11/18/belize-bodybuilder-cricel-castillo-wins-big-in-miami/ | Opened and read 2026-12-01 |
+| Breaking Belize News: Clayton Greenidge wins Masters gold medal in IFBB Central America & Caribbean Bodybuilding Championship in El Salvador | https://www.breakingbelizenews.com/2021/08/14/clayton-greenidge-wins-masters-gold-medal-in-ifbb-central-america-caribbean-bodybuilding-championship-in-el-salvador/ | Opened and read 2026-12-01 |
 | Facebook page | https://www.facebook.com/belizebodybuildingandfitnessfederation | Resolved on 29 Nov 2026 from the share link supplied by Austere (facebook.com/share/1ELuKj4T8Q). Federation to confirm. |
 | Messenger | https://m.me/belizebodybuildingandfitnessfederation | Derived from the Facebook page username. Test from a phone before launch. |
 | Video: Hyde & Middleton Dominate Belize Bodybuilding Stage | https://www.greaterbelize.com/hyde-middleton-dominate-belize-bodybuilding-stage/ | The YouTube link for this report has not been confirmed. The watch link opens the broadcaster’s own page. |
@@ -170,6 +182,17 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 * Publication dates: all three show 30 November 2026 (the build date). Change `publishedOn` if the live site goes up on another day.
 * Naming: the brief asks for “What’s New with BBBF” (three Bs) as the page title, while the federation abbreviation elsewhere is BBBFF. The site follows the brief; confirm which the board prefers.
 
+## Archives (added 1 December)
+
+* `/archives/` features the supplied Joseph Obispo film (2:05, 1280×720, published unaltered, streaming-optimised). Its audio is music only: automatic transcription and voice detection found no speech, so no captions file is needed. The page notes “music soundtrack and no narration”. The footage is left undated.
+* Poster: the film’s own title card (“The Great Joseph Obispo, Mr. Belize 1989”), at 1 second.
+* **Check before public use (home slide 05):** the two Obispo photographs have a crisp, modern finish and a different setting from the period film (same pink trunks and bib 30), which suggests they were generated or heavily retouched from the footage. Confirm they are an approved likeness, or use a still from the film instead.
+* Clayton Greenidge profile: the brief says he won the up-to-80 kg class at the 2021 Central American and Caribbean Championships. Breaking Belize News (14 Aug 2021) confirms masters gold but only says he was *due* to compete at 80 kg, and the IFBB results page blocks automated reading. That sentence was left out; restore it once the official result is confirmed.
+* Rigo Vellos: “started training at sixteen” matches The San Pedro Sun (“working out since the age of 16”); the brief said “lifting”. Both sources say he took the top prize/title in Mérida; “overall Revolution Cup title” follows News 5 (“top prize and title”).
+* Gilroy Nembhard: News 5 says “six athletes”; Ramirez second and Sutherland third are as reported. Cricel Castillo and Randy Hyde details match their sources word for word.
+* Portraits: each profile shows initials until a photo is added in `content/archives.json → greats[].portrait` (image, alt, credit are separate from the biography).
+* Preview sizes: the downloadable preview embeds all video (30 MB, works offline). The artifact keeps the videos as separate files beside the page.
+
 ## Source conflicts noted during the build
 
 * The pre-event interview says “45th” Mr. Belize; the Amandala results report does not mention an edition number.
@@ -182,7 +205,7 @@ Also needed: approved executive photographs for `/federation/`, and a high-resol
 
 ## Test record
 
-Last run 2026-11-30 23:34 UTC: **74/74 checks passed** against the extracted ZIP and the preview file.
+Last run 2026-12-01 01:22 UTC: **82/82 checks passed** against the extracted ZIP and the preview file.
 
 Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560 (every page checked for horizontal scroll at each).
 
@@ -199,10 +222,10 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 
 **Navigation**
 
-* ✓ All nine main pages exist (Photos & Video merges the former Gallery and Videos)
+* ✓ All ten main pages exist (Photos & Video merges Gallery and Videos; Archives added)
 * ✓ Every internal link, image and anchor resolves
 * ✓ Exactly one H1 per page
-* ✓ Footer links all nine destinations on every page
+* ✓ Footer links all ten destinations on every page
 * ✓ Nested URL opens directly and survives refresh
 * ✓ Unknown URL returns the branded 404
 * ✓ Desktop Competitions dropdown opens (Events, Results) and closes with Escape
@@ -226,16 +249,26 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 
 **Photos & Video**
 
-* ✓ Photos & Video is one direct menu link; no page links to the retired /videos/ hub
+* ✓ Media menu holds Photos & Video and Archives on every page; no page links to the retired /videos/ hub
 * ✓ _redirects sends /videos/ to the Video section
 * ✓ Merged page lists the newest competition, albums and a Video section with clips and broadcast pieces
 * ✓ Album videos open in the viewer paused with a poster; arrows move between videos and photos
 * ✓ Old /videos/ address lands on the Video section
 
+**Archives**
+
+* ✓ Archives: H1, browser title, film section #joseph-obispo with H2, controls, inline playback, poster, no autoplay
+* ✓ Caption published verbatim with emojis and the video credit; attribution links to the federation Facebook page
+* ✓ More Belizean greats: five profiles in order after the film, each with H3, decorative initials and a Sources disclosure
+* ✓ Slide 05 button lands on Joe’s film below the sticky header, player in view
+* ✓ The supplied film plays, pauses and seeks (125 s, 1280×720)
+* ✓ Direct visit and refresh at /archives/#joseph-obispo works
+* ✓ Phone: portrait photo on slide 05; film, caption, credit and five profiles in reading order
+
 **Heroes**
 
 * ✓ Slide 04 links (image and button) to the newest competition album
-* ✓ Four home frames in order
+* ✓ Five home frames in order (slide 05: Joseph “Joe” Obispo)
 * ✓ Next button and keyboard arrows change frames
 * ✓ Pause holds the current frame past the 6-second interval
 * ✓ First hero prioritised, others deferred
@@ -246,6 +279,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 * ✓ Slide 01 shows the supplied Edwin Cruz Obando photo with descriptive alt text
 * ✓ Slide 02 shows the supplied Randy Hyde podium photo (portrait crop on phones) with descriptive alt text
 * ✓ Inner pages serve their own portrait crop on phones
+* ✓ Five indicators, slide count “5 of 5”, desktop photo on slide 05, Next wraps to slide 01
 * ✓ Clicking the slide 04 photo opens the newest competition album
 
 **Articles**
@@ -282,7 +316,7 @@ Viewports: 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1
 
 **Responsive**
 
-* ✓ No horizontal scroll on 21 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
+* ✓ No horizontal scroll on 22 pages at 320×640, 360×740, 390×844, 430×932, 768×1024, 1440×900, 1920×1080, 390×560
 * ✓ No JavaScript errors
 * ✓ Header, button and share targets are at least 44×44 px
 

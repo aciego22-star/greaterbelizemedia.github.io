@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const dir = path.resolve(process.argv[2] || 'dist');
 const port = Number(process.argv[3] || 8080);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json', '.pdf': 'application/pdf' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json', '.pdf': 'application/pdf', '.mp4': 'video/mp4' };
 
 // Netlify-style _redirects (exact paths and trailing /* splats).
 const rules = fs.existsSync(path.join(dir, '_redirects'))
@@ -27,6 +27,16 @@ http.createServer((req, res) => {
     res.writeHead(404, { 'Content-Type': TYPES['.html'] });
     return res.end(fs.readFileSync(path.join(dir, '404.html')));
   }
-  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  const type = TYPES[path.extname(file)] || 'application/octet-stream';
+  const size = fs.statSync(file).size;
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  if (range) { // byte ranges, as Netlify serves them, so video can seek
+    const start = range[1] ? Number(range[1]) : size - Number(range[2]);
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+    res.writeHead(206, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+    return fs.createReadStream(file, { start, end }).pipe(res);
+  }
+  res.writeHead(200, { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': size });
   fs.createReadStream(file).pipe(res);
 }).listen(port, () => console.log(`serving ${dir} at http://localhost:${port}`));

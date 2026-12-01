@@ -1,0 +1,142 @@
+{
+  "feature": {
+    "id": "joseph-obispo",
+    "title": "Joseph “Joe” Obispo",
+    "video": "/assets/video/joseph-obispo.mp4",
+    "poster": "/assets/video/joseph-obispo-poster.jpg",
+    "posterWebp": "/assets/video/joseph-obispo-poster.webp",
+    "thumb": "/assets/video/joseph-obispo-thumb.webp",
+    "width": 1280,
+    "height": 720,
+    "duration": "2:05",
+    "original": "source-assets/originals/joseph-obispo-film.mp4",
+    "audioNote": "The film has a music soundtrack and no narration.",
+    "alt": "Film of Joseph Obispo posing outdoors in pink trunks, captioned “The Great Joseph Obispo, Mr. Belize 1989”, ending with a trophy.",
+    "caption": [
+      "From earning the prestigious Mr. Belize title in 1989 to conquering the Central American Bodybuilding Championships, Joseph “Joe” Obispo stands as one of Belize’s ultimate icons of strength, discipline, and sheer longevity. 💪🇧🇿",
+      "For over two decades—from regional stages to the Masters divisions—Joe carried the Belizean flag with pride and set the gold standard for bodybuilding in our country.",
+      "Press play to see a true champion in action! 🎥🔥",
+      "Follow us for more Belizean sports history and highlights!",
+      "📹 Video Credit: pollardmediaproductions.com"
+    ],
+    "attribution": "Official BBBFF Belize Body Building & Fitness Federation, Facebook",
+    "attributionUrl": "https://www.facebook.com/belizebodybuildingandfitnessfederation",
+    "date": ""
+  },
+  "greats": [
+    {
+      "id": "gilroy-nembhard",
+      "name": "Gilroy Nembhard",
+      "initials": "GN",
+      "portrait": {
+        "image": "",
+        "alt": "",
+        "credit": ""
+      },
+      "bio": "Six men contested the 2000 Mr. Belize title at Holy Redeemer Parish Hall. Gilroy Nembhard took the crown ahead of Edwin Ramirez and Roger Sutherland. Two years later, Nembhard and Sutherland met on the same stage again. This time Sutherland took the title, with Nembhard in second.",
+      "sources": [
+        [
+          "n5-2000-mr-belize",
+          "News 5 Belize, 2000 competition report"
+        ],
+        [
+          "n5-2002-mr-belize",
+          "News 5 Belize, 2002 competition report"
+        ]
+      ]
+    },
+    {
+      "id": "rigo-vellos",
+      "name": "Rigo Vellos",
+      "initials": "RV",
+      "portrait": {
+        "image": "",
+        "alt": "",
+        "credit": ""
+      },
+      "bio": "Corozal’s Rigo Vellos started training at sixteen. He won the junior class at Mr. Belize in 2009 and the overall national title in 2012. In November 2013 he travelled to Mérida, Mexico, where he won the 80 kg and over class and then took the overall Revolution Cup title.",
+      "sources": [
+        [
+          "sps-2013-vellos",
+          "The San Pedro Sun, Vellos’s career and Revolution Cup win"
+        ],
+        [
+          "n5-2013-vellos-merida",
+          "News 5 Belize, the final round in Mérida"
+        ]
+      ]
+    },
+    {
+      "id": "cricel-castillo",
+      "name": "Cricel Castillo",
+      "initials": "CC",
+      "portrait": {
+        "image": "",
+        "alt": "",
+        "credit": ""
+      },
+      "bio": "Cricel Castillo earned her first professional card in Miami in November 2014. She won the short class in the Diva Fitness Model division at the World Beauty Fitness and Fashion competition. She also won Best Costume in an outfit made by Belizean designer Gabriel Garcia.",
+      "sources": [
+        [
+          "sps-2014-castillo",
+          "The San Pedro Sun, Miami competition and division"
+        ],
+        [
+          "at-2014-castillo",
+          "Ambergris Today, costume award and designer"
+        ]
+      ]
+    },
+    {
+      "id": "clayton-greenidge",
+      "name": "Clayton Greenidge",
+      "initials": "CG",
+      "portrait": {
+        "image": "",
+        "alt": "",
+        "credit": ""
+      },
+      "bio": "In 2018 Clayton Greenidge won the men’s class up to 80 kg on his way to the overall Mr. Belize title. In 2021 he earned masters gold for Belize at the Central American and Caribbean Championships in El Salvador, and his IFBB Elite Pro Card followed later that year.",
+      "flag": "The brief also says he won the up-to-80 kg class at the 2021 championships. Breaking Belize News (14 Aug 2021) only says he was due to compete in it; the IFBB results page could not be read. Restore that sentence once the official result is confirmed.",
+      "sources": [
+        [
+          "amandala-2018-results",
+          "Amandala, 2018 national results"
+        ],
+        [
+          "bbn-2021-greenidge-masters",
+          "Breaking Belize News, 2021 masters gold in El Salvador"
+        ],
+        [
+          "bbn-2021-greenidge-pro",
+          "Breaking Belize News, Greenidge earns professional status"
+        ]
+      ]
+    },
+    {
+      "id": "randy-hyde",
+      "name": "Randy Hyde",
+      "initials": "RH",
+      "portrait": {
+        "image": "",
+        "alt": "",
+        "credit": ""
+      },
+      "bio": "Randy Hyde took up weight training in 2009 to strengthen his knees for basketball. He went on to win Mr. Belize in 2024 and defended his title in 2025. After his second win, Hyde told News 5 he woke at half past three to be at the gym by half past four.",
+      "sources": [
+        [
+          "gbm-2026-road-to-crown",
+          "Greater Belize Media, Hyde on how he started"
+        ],
+        [
+          "amandala-2024-results",
+          "Amandala, 2024 title"
+        ],
+        [
+          "gbm-2025-hyde-middleton",
+          "Greater Belize Media, 2025 title and interview"
+        ]
+      ]
+    }
+  ]
+}

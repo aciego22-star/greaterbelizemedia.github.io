@@ -74,6 +74,15 @@ L.push('* Interview story: every point was checked against Greater Belize Media�
 L.push('* 2013 welterweights: The Guardian’s report is preserved in BelizeNews.com’s roundup for 1–10 November 2013 (https://www.belizenews.com/131110.html), in the Guardian section dated 8 November. All names in the brief match it. The federation’s Facebook post permalink is still to be confirmed; the photo of that lineup has not been supplied.');
 L.push('* Publication dates: all three show 30 November 2026 (the build date). Change `publishedOn` if the live site goes up on another day.');
 L.push('* Naming: the brief asks for “What’s New with BBBF” (three Bs) as the page title, while the federation abbreviation elsewhere is BBBFF. The site follows the brief; confirm which the board prefers.', '');
+L.push('## Archives (added 1 December)', '');
+L.push('* `/archives/` features the supplied Joseph Obispo film (2:05, 1280×720, published unaltered, streaming-optimised). Its audio is music only: automatic transcription and voice detection found no speech, so no captions file is needed. The page notes “music soundtrack and no narration”. The footage is left undated.');
+L.push('* Poster: the film’s own title card (“The Great Joseph Obispo, Mr. Belize 1989”), at 1 second.');
+L.push('* **Check before public use (home slide 05):** the two Obispo photographs have a crisp, modern finish and a different setting from the period film (same pink trunks and bib 30), which suggests they were generated or heavily retouched from the footage. Confirm they are an approved likeness, or use a still from the film instead.');
+L.push('* Clayton Greenidge profile: the brief says he won the up-to-80 kg class at the 2021 Central American and Caribbean Championships. Breaking Belize News (14 Aug 2021) confirms masters gold but only says he was *due* to compete at 80 kg, and the IFBB results page blocks automated reading. That sentence was left out; restore it once the official result is confirmed.');
+L.push('* Rigo Vellos: “started training at sixteen” matches The San Pedro Sun (“working out since the age of 16”); the brief said “lifting”. Both sources say he took the top prize/title in Mérida; “overall Revolution Cup title” follows News 5 (“top prize and title”).');
+L.push('* Gilroy Nembhard: News 5 says “six athletes”; Ramirez second and Sutherland third are as reported. Cricel Castillo and Randy Hyde details match their sources word for word.');
+L.push('* Portraits: each profile shows initials until a photo is added in `content/archives.json → greats[].portrait` (image, alt, credit are separate from the biography).');
+L.push('* Preview sizes: the downloadable preview embeds all video (30 MB, works offline). The artifact keeps the videos as separate files beside the page.', '');
 L.push('## Source conflicts noted during the build', '');
 L.push('* The pre-event interview says “45th” Mr. Belize; the Amandala results report does not mention an edition number.');
 L.push('* Amandala (2025) names the organiser “Belize Bodybuilding and Body Fitness Federation”; the Facebook page uses “Belize Body Building & Fitness Federation”.');

@@ -11,8 +11,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.resolve(process.argv[2] || path.join(root, 'dist'));
-const out = path.resolve(process.argv[3] || path.join(root, 'deliverables/BBBFF_Board_Preview.html'));
+const dist = path.resolve(process.argv.slice(2).filter((a) => !a.startsWith('--'))[0] || path.join(root, 'dist'));
+const posArgs = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const EXTERNAL = process.argv.includes('--external-media'); // videos stay as files beside the page (artifact build)
+const out = path.resolve(posArgs[1] || path.join(root, 'deliverables/BBBFF_Board_Preview.html'));
 const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const files = walk(dist);
@@ -53,6 +55,7 @@ const used = new Set((Object.values(pages).map((p) => p.body).join('\n')).match(
 const assets = {};
 for (const rel of used) {
   const f = path.join(dist, rel);
+  if (EXTERNAL && rel.endsWith('.mp4')) continue;
   if (fs.existsSync(f)) assets[rel] = { type: MIME[path.extname(f)], b64: fs.readFileSync(f).toString('base64') };
 }
 const safe = (o) => JSON.stringify(o).replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
@@ -77,7 +80,7 @@ const shell = `<!DOCTYPE html>
     try { urls[k] = URL.createObjectURL(new Blob([arr], { type: ASSETS[k].type })); }
     catch (e) { urls[k] = 'data:' + ASSETS[k].type + ';base64,' + ASSETS[k].b64; }
   }
-  const swap = (s) => s.replace(/\\/assets\\/[A-Za-z0-9_\\-\\/.]+/g, (m) => urls[m] || m);
+  const swap = (s) => s.replace(/\\/assets\\/[A-Za-z0-9_\\-\\/.]+/g, (m) => urls[m] || (/\\.mp4$/.test(m) ? m.slice(1) : m));
   let current = null;
   const parse = () => {
     const h = decodeURIComponent(location.hash.slice(1));

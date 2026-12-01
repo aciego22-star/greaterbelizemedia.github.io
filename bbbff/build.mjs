@@ -27,6 +27,7 @@ const articles = read('articles.json');
 const videos = read('videos.json').filter((v) => v.status !== 'draft');
 const media = read('media.json');
 const pages = read('pages.json');
+const archives = read('archives.json');
 
 if (flag('--production')) settings.preview = false;
 // Internal review notes (photo chips, editorial checks, spelling flags) stay out of every build unless switched on.
@@ -211,7 +212,7 @@ const NAV = [
   { label: 'Athlete Guide', href: '/athlete-guide/' },
   { label: 'What’s New', href: '/whats-new/' },
   { label: 'Articles', href: '/articles/' },
-  { label: 'Photos & Video', href: '/gallery/' },
+  { label: 'Media', id: 'media', children: [{ label: 'Photos & Video', href: '/gallery/' }, { label: 'Archives', href: '/archives/' }] },
   { label: 'Contact', href: '/contact/', cta: true }
 ];
 const inSection = (route, href) => href !== '/' && route.startsWith(href);
@@ -233,7 +234,7 @@ ${settings.preview ? '<div class="preview-bar" role="note">Board review preview 
 <nav id="site-nav" class="site-nav" aria-label="Main"><ul class="nav-list">${NAV.map(item).join('')}</ul></nav>
 </div></header>`;
 }
-const ALL_PAGES = [['Home', '/'], ['Federation', '/federation/'], ['Competitions', '/competitions/'], ['Results', '/results/'], ['Athlete Guide', '/athlete-guide/'], ['Articles', '/articles/'], ['What’s New', '/whats-new/'], ['Photos & Video', '/gallery/'], ['Contact', '/contact/']];
+const ALL_PAGES = [['Home', '/'], ['Federation', '/federation/'], ['Competitions', '/competitions/'], ['Results', '/results/'], ['Athlete Guide', '/athlete-guide/'], ['Articles', '/articles/'], ['What’s New', '/whats-new/'], ['Photos & Video', '/gallery/'], ['Archives', '/archives/'], ['Contact', '/contact/']];
 // Brand marks drawn from the official Facebook and Messenger logos (blue “f” disc; Messenger gradient bubble with lightning bolt).
 let brandId = 0;
 function FB_ICON() { return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="#fff"/><path fill="#0866FF" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>`; }
@@ -314,11 +315,11 @@ function home() {
   const slideHtml = slides
     .map((s, i) => {
       const h = heroes[s.hero];
-      return `<div class="slide${i === 0 ? ' is-active' : ''}" id="slide-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(s.title)}"${i === 0 ? '' : ' aria-hidden="true"'}>
+      return `<div class="slide${i === 0 ? ' is-active' : ''}${s.layout ? ' ' + s.layout : ''}" id="slide-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${slides.length}: ${esc(s.title)}"${i === 0 ? '' : ' aria-hidden="true"'}>
 ${picture(h, { eager: i === 0, home: true })}
 <div class="slide-shade" aria-hidden="true"></div>
 <a class="slide-link" href="${s.href}" tabindex="-1" aria-hidden="true"></a>
-<div class="wrap slide-text"><p class="kicker"><span class="slide-num">0${i + 1}</span> ${esc(s.kicker)}</p><h2 class="slide-title">${esc(s.title)}</h2><p class="slide-lede">${esc(s.text)}</p><a class="btn btn-gold" href="${s.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(s.cta)}</a></div>
+<div class="wrap slide-text">${s.kicker ? `<p class="kicker"><span class="slide-num">0${i + 1}</span> ${esc(s.kicker)}</p>` : ''}<h2 class="slide-title">${esc(s.title)}</h2><p class="slide-lede">${esc(s.text)}</p><a class="btn btn-gold" href="${s.href}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(s.cta)}</a></div>
 ${provChip(h)}</div>`;
     })
     .join('');
@@ -573,6 +574,52 @@ ${shareBar(route, u.title)}
   }
 }
 
+function archiveFilmCard() {
+  const f = archives.feature;
+  return `<article class="card">
+<a class="card-media video-thumb" href="/archives/#${f.id}" tabindex="-1" aria-hidden="true"><img src="${esc(f.posterWebp || f.poster)}" alt="" loading="lazy" decoding="async" width="640" height="360"><span class="play-badge"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+<div class="card-body"><p class="label">Archives · ${esc(f.duration)}</p><h3><a href="/archives/#${f.id}">${esc(f.title)}</a></h3><p class="meta">Mr. Belize 1989. Watch the film in the Archives.</p></div></article>`;
+}
+
+function archivesPage() {
+  const p = pages.archives;
+  const f = archives.feature;
+  const fb = f.attributionUrl ? ext(f.attributionUrl, esc(f.attribution)) : esc(f.attribution);
+  const greats = archives.greats.map((g) => {
+    const srcs = g.sources.map(([id, label]) => sources[id] && sources[id].url ? `<li>${ext(sources[id].url, esc(label))}</li>` : '').join('');
+    const portrait = g.portrait && g.portrait.image
+      ? `<img src="${esc(g.portrait.image)}" alt="${esc(g.portrait.alt || g.name)}" loading="lazy" decoding="async" width="240" height="300">${g.portrait.credit ? `<span class="portrait-credit">Photo: ${esc(g.portrait.credit)}</span>` : ''}`
+      : `<span class="portrait-initials" aria-hidden="true">${esc(g.initials)}</span>`;
+    return `<article class="great" id="${g.id}" aria-labelledby="${g.id}-h">
+<div class="great-portrait">${portrait}</div>
+<div class="great-body"><h3 id="${g.id}-h">${esc(g.name)}</h3><p>${esc(g.bio)}</p>${NOTES && g.flag ? `<p class="flag">Check: ${esc(g.flag)}</p>` : ''}
+${srcs ? `<details class="great-sources"><summary>Sources</summary><ul>${srcs}</ul></details>` : ''}</div></article>`;
+  }).join('');
+  const body = `<section class="archive-hero" aria-labelledby="archives-h1"><div class="wrap">
+${crumbs([['Home', '/'], ['Archives', '/archives/']])}
+<h1 id="archives-h1">${esc(p.h1)}</h1>
+<p class="lede">${esc(p.intro)}</p>
+<article class="film" id="${f.id}" aria-labelledby="${f.id}-h">
+<div class="film-player">
+<video controls playsinline preload="none" poster="${esc(f.poster)}" width="${f.width}" height="${f.height}" aria-label="${esc(f.alt)}"><source src="${esc(f.video)}" type="video/mp4"><a href="${esc(f.video)}">Download the film (MP4)</a></video>
+<p class="film-note">${esc(f.duration)} · ${esc(f.audioNote)}</p>
+</div>
+<div class="film-text">
+<h2 id="${f.id}-h">${esc(f.title)}</h2>
+<div class="film-caption">${f.caption.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+<p class="film-attribution">${fb}</p>
+${shareBar('/archives/', f.title)}
+</div>
+</article>
+</div></section>
+<section class="section" aria-labelledby="greats-h"><div class="wrap">
+<h2 id="greats-h">More Belizean greats</h2>
+<div class="greats">${greats}</div>
+</div></section>`;
+  page({ route: '/archives/', title: p.title, seoTitle: p.seoTitle, description: p.description, body, hero: heroes['page-archives'] || heroes['home-5'], ogKicker: 'Archives',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'VideoObject', name: f.title, description: f.caption[0], thumbnailUrl: [abs(f.poster)], contentUrl: abs(f.video), duration: 'PT2M5S', ...(f.date ? { uploadDate: f.date } : {}) } });
+}
+
 function galleryPages() {
   const p = pages.gallery;
   const vids = videos.slice().sort((a, b) => b.date.localeCompare(a.date));
@@ -588,7 +635,7 @@ function galleryPages() {
 </div></section>
 <section class="section alt" aria-labelledby="albums-h"><div class="wrap"><h2 id="albums-h">Albums</h2><div class="grid cards-3">${sortedAlbums.map(albumCard).join('')}</div></div></section>
 <section class="section" id="video" aria-labelledby="video-h" tabindex="-1"><div class="wrap"><h2 id="video-h">Video</h2>
-<div class="grid cards-3">${clips.map(clipCard).join('')}${vids.map(videoCard).join('')}</div>
+<div class="grid cards-3">${archiveFilmCard()}${clips.map(clipCard).join('')}${vids.map(videoCard).join('')}</div>
 <p class="muted small">Competition clips play on this site. Broadcast reports and interviews are coverage from their publishers, not federation statements.</p>
 <div class="empty-state contributor"><p><strong>Help build the archive.</strong> If you have photographs, video, prints or programmes from past championships, send them with the year, division and photographer if known.</p><p><a class="btn btn-ghost" href="${esc(mailto('Archive submission: photos or video'))}">Contribute photos or video</a></p></div></div></section>`;
   page({ route: '/gallery/', title: p.title, description: p.description, body, hero: heroes[p.hero] });
@@ -730,6 +777,7 @@ athleteGuide();
 articlesPage();
 whatsNewPages();
 galleryPages();
+archivesPage();
 contactPage();
 notFound();
 extras();

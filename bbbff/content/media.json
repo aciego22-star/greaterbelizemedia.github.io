@@ -115,6 +115,32 @@
       "integrityFlag": "Lettering differs between the two supplied versions (the presentation cheque reads “2026” in the portrait and “2028” in the landscape, and some cheque text is garbled), which suggests digital editing. Confirm the original frame, event date and photographer before public use."
     },
     {
+      "status": "supplied",
+      "desktop": "/assets/photos/home-5-d.jpg",
+      "mobile": "/assets/photos/home-5-m.jpg",
+      "webp": {
+        "desktop": "/assets/photos/home-5-d.webp",
+        "mobile": "/assets/photos/home-5-m.webp"
+      },
+      "share": "/assets/photos/home-5-share.jpg",
+      "thumb": "/assets/photos/home-5-thumb.webp",
+      "focal": "50% 20%",
+      "focalMobile": "50% 0%",
+      "original": "source-assets/originals/joseph-obispo-desktop.png",
+      "alt": "Joseph “Joe” Obispo, competitor no. 30 in pink trunks, smiles beside a lily pond with trees behind him.",
+      "credit": "",
+      "usage": "Supplied by Austere Automations for the board preview; photographer credit and usage approval pending.",
+      "avif": {
+        "desktop": "/assets/photos/home-5-d.avif",
+        "mobile": "/assets/photos/home-5-m.avif"
+      },
+      "id": "home-5",
+      "route": "/",
+      "caption": "Joseph “Joe” Obispo.",
+      "layout": "fit-photo",
+      "integrityFlag": "These two images look digitally generated or heavily retouched from the 1989-era footage (same pink trunks and bib 30, but a crisp modern finish and a different setting). The film itself is genuine footage. Confirm the images are an authentic likeness approved for use, or use a still from the film instead."
+    },
+    {
       "id": "page-federation",
       "route": "/federation/",
       "motif": "laurel",
@@ -249,6 +275,20 @@
       "status": "provisional",
       "credit": "",
       "request": "An official or volunteer welcoming competitors at an event desk, or an approved federation banner."
+    },
+    {
+      "id": "page-archives",
+      "route": "/archives/",
+      "status": "supplied",
+      "desktop": "/assets/video/joseph-obispo-poster.jpg",
+      "mobile": "/assets/video/joseph-obispo-poster.jpg",
+      "share": "/assets/video/joseph-obispo-poster.jpg",
+      "thumb": "/assets/video/joseph-obispo-poster.webp",
+      "focal": "50% 50%",
+      "alt": "Still from the Joseph Obispo film",
+      "caption": "Joseph Obispo, Mr. Belize 1989.",
+      "credit": "",
+      "note": "Share image only: the Archives page opens with the film itself."
     },
     {
       "id": "event-2026",

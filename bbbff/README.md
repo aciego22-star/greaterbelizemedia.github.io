@@ -52,6 +52,7 @@ bbbff/
 | `content/whats-new.json` | What’s New entries: headline, excerpt, full copy, category, `draft`/`published`, publication and revision dates, event/broadcast date, source credit, next step, hero, related event/media/publication | `/whats-new/`, `/whats-new/<slug>/`, Home teasers, edition pages |
 | `content/videos.json` | Videos: publisher, watch URL, optional YouTube ID | `/gallery/#video`, `/videos/<slug>/` |
 | `content/media.json` | Every hero slot (route, focal point, alt, credit, status, photo request) and albums with photos | All heroes, `/gallery/` |
+| `content/archives.json` | Archives feature film (video, poster, caption, attribution) and the “More Belizean greats” profiles (bio, portrait image/alt/credit, sources) | `/archives/`, home slide 05, Video section |
 | `content/pages.json` | Titles, intros and descriptions per main page, and the four home slides | Main pages |
 
 Relations are stored once on the child record (an update's `event`, an album's `event`, a video's `event`). Edition pages collect them automatically. Every route gets its own title, description, Open Graph tags and share image.

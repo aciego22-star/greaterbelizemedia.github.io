@@ -62,8 +62,8 @@ for (const f of htmlFiles) {
   for (const m of html.matchAll(/mailto:([^?"]+)/g)) if (m[1] !== settings.email) emailBad.push(`${r}: ${m[1]}`);
   if (/bbbff\.belize@|bbff\.belize@gmail\.co[^m]/.test(html)) emailBad.push(`${r}: misspelt address in text`);
 }
-const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/whats-new/', '/gallery/', '/contact/'];
-check('Navigation', 'All nine main pages exist (Photos & Video merges the former Gallery and Videos)', top.every((t) => routes.includes(t)), top.filter((t) => !routes.includes(t)).join(', '));
+const top = ['/', '/federation/', '/competitions/', '/results/', '/athlete-guide/', '/articles/', '/whats-new/', '/gallery/', '/archives/', '/contact/'];
+check('Navigation', 'All ten main pages exist (Photos & Video merges Gallery and Videos; Archives added)', top.every((t) => routes.includes(t)), top.filter((t) => !routes.includes(t)).join(', '));
 check('Navigation', 'Every internal link, image and anchor resolves', badLinks.length === 0, badLinks.slice(0, 8).join('; '));
 check('Navigation', 'Exactly one H1 per page', h1Bad.length === 0, h1Bad.join(', '));
 check('Contact and sharing', 'Unique page titles', [...titles.values()].every((v) => v.length === 1), [...titles.entries()].filter(([, v]) => v.length > 1).map(([t]) => t).join('; '));
@@ -74,9 +74,14 @@ check('Contact and sharing', 'Facebook and Messenger buttons carry the brand mar
 const internalWords = /to be confirmed|to be supplied|photo pending|credit to confirm|Editorial checks|Preview artwork|placeholder/i;
 check('Contact and sharing', 'No internal review wording on any page (only the header banner)', !htmlFiles.some((f) => { const h = fs.readFileSync(f, 'utf8'); return internalWords.test(h.slice(h.indexOf('<body'))); }));
 const footerOk = htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8').split('<footer')[1] || ''; return top.every((t) => h.includes(`href="${t}"`)); });
-check('Navigation', 'Footer links all nine destinations on every page', footerOk);
+check('Navigation', 'Footer links all ten destinations on every page', footerOk);
 check('Contact and sharing', 'Footer credit “Website by Austere Automations” links to austereautomations.com/work/ on every page', htmlFiles.every((f) => /Website by <a href="https:\/\/austereautomations\.com\/work\/"[^>]*>Austere Automations/.test(fs.readFileSync(f, 'utf8'))));
-check('Photos & Video', 'Photos & Video is one direct menu link; no page links to the retired /videos/ hub', htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8'); return /<li><a class="nav-link"[^>]*href="\/gallery\/"/.test(h.split('</header>')[0]) && !/href="\/videos\/"/.test(h); }));
+check('Photos & Video', 'Media menu holds Photos & Video and Archives on every page; no page links to the retired /videos/ hub', htmlFiles.every((f) => { const h = fs.readFileSync(f, 'utf8'); const m = (h.split('id="sub-media"')[1] || '').split('</ul>')[0]; return m.includes('href="/gallery/"') && m.includes('href="/archives/"') && !/href="\/videos\/"/.test(h); }));
+const arch = fs.readFileSync(path.join(site, 'archives/index.html'), 'utf8');
+check('Archives', 'Archives: H1, browser title, film section #joseph-obispo with H2, controls, inline playback, poster, no autoplay', arch.includes('<h1 id="archives-h1">Archives</h1>') && arch.includes('<title>Archives | Belize Body Building &amp; Fitness Federation</title>') && arch.includes('id="joseph-obispo"') && arch.includes('Joseph “Joe” Obispo</h2>') && /<video controls playsinline preload="none" poster="\/assets\/video\/joseph-obispo-poster\.jpg"/.test(arch) && !/autoplay/.test(arch.split('<video')[1].split('>')[0]));
+check('Archives', 'Caption published verbatim with emojis and the video credit; attribution links to the federation Facebook page', ['💪🇧🇿', 'Press play to see a true champion in action! 🎥🔥', '📹 Video Credit: pollardmediaproductions.com', 'For over two decades—from regional stages to the Masters divisions'].every((t) => arch.includes(t)) && /class="film-attribution"><a[^>]*href="https:\/\/www\.facebook\.com\/belizebodybuildingandfitnessfederation"/.test(arch));
+const greatsOrder = ['Gilroy Nembhard', 'Rigo Vellos', 'Cricel Castillo', 'Clayton Greenidge', 'Randy Hyde'].map((n) => arch.indexOf(`>${n}</h3>`));
+check('Archives', 'More Belizean greats: five profiles in order after the film, each with H3, decorative initials and a Sources disclosure', arch.indexOf('More Belizean greats</h2>') > arch.indexOf('film-attribution') && greatsOrder.every((v, i) => v > 0 && (i === 0 || v > greatsOrder[i - 1])) && (arch.match(/class="portrait-initials" aria-hidden="true"/g) || []).length === 5 && (arch.match(/<details class="great-sources">/g) || []).length === 5);
 check('Photos & Video', '_redirects sends /videos/ to the Video section', /\/videos\/\s+\/gallery\/#video\s+301/.test(fs.readFileSync(path.join(site, '_redirects'), 'utf8')));
 const galHtml = fs.readFileSync(path.join(site, 'gallery/index.html'), 'utf8');
 check('Photos & Video', 'Merged page lists the newest competition, albums and a Video section with clips and broadcast pieces', galHtml.includes('<h1>Photos &amp; Video</h1>') && galHtml.includes('href="/gallery/spartan-classic/"') && galHtml.includes('id="video"') && galHtml.includes('href="/gallery/spartan-classic/#sc-v1"') && galHtml.includes('href="/videos/hyde-middleton-dominate-belize-bodybuilding-stage/"'));
@@ -210,7 +215,7 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(BASE + '/');
   const titles4 = await page.$$eval('.slide-title', (n) => n.map((x) => x.textContent));
-  check('Heroes', 'Four home frames in order', titles4.length === 4 && titles4[0].includes('Edwin') && titles4[1].includes('Randy') && titles4[2].includes('women') && titles4[3].includes('stage'), titles4.join(' | '));
+  check('Heroes', 'Five home frames in order (slide 05: Joseph “Joe” Obispo)', titles4.length === 5 && titles4[0].includes('Edwin') && titles4[1].includes('Randy') && titles4[2].includes('women') && titles4[3].includes('stage') && titles4[4].includes('Obispo'), titles4.join(' | '));
   await page.click('[data-next]');
   const second = await page.$eval('.slide.is-active .slide-title', (n) => n.textContent);
   await page.keyboard.press('ArrowRight');
@@ -300,6 +305,38 @@ check('Responsive', 'No JavaScript errors', jsErrors.length === 0, jsErrors.slic
     await single.close();
   }
   await page.close();
+}
+{ // Slide 05 → Archives film
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/');
+  const dots = await page.$$eval('.cc-dot', (d) => d.length);
+  const label = await page.getAttribute('#slide-5', 'aria-label');
+  await page.click('[data-pause]');
+  await page.click('.cc-dot[data-go="4"]');
+  await page.waitForTimeout(800);
+  const img = await page.$eval('#slide-5 img', (i) => i.currentSrc);
+  await page.click('[data-next]'); await page.waitForTimeout(800);
+  const wrapped = await page.$eval('.slide.is-active', (s) => s.id);
+  await page.click('.cc-dot[data-go="4"]'); await page.waitForTimeout(800);
+  await page.click('#slide-5 .slide-text a.btn');
+  await page.waitForURL('**/archives/#joseph-obispo');
+  const top = await page.$eval('#joseph-obispo', (e) => Math.round(e.getBoundingClientRect().top));
+  const playerVisible = await page.$eval('#joseph-obispo video', (v) => { const r = v.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight - 100; });
+  check('Heroes', 'Five indicators, slide count “5 of 5”, desktop photo on slide 05, Next wraps to slide 01', dots === 5 && /^5 of 5/.test(label) && /home-5-d\.(avif|webp|jpg)$/.test(img) && wrapped === 'slide-1', `${dots} ${label} ${img} ${wrapped}`);
+  check('Archives', 'Slide 05 button lands on Joe’s film below the sticky header, player in view', top >= 60 && playerVisible, String(top));
+  const m = await page.evaluate(async () => { const v = document.querySelector('#joseph-obispo video'); v.muted = true; v.preload = 'auto'; v.load(); await new Promise((r) => { v.onloadedmetadata = r; setTimeout(r, 8000); }); const dur = v.duration; await v.play().catch(() => {}); await new Promise((r) => setTimeout(r, 1200)); const playing = !v.paused && v.currentTime > 0.3; v.pause(); v.currentTime = 60; await new Promise((r) => { v.onseeked = r; setTimeout(r, 4000); }); return [Math.round(dur), playing, Math.round(v.currentTime), v.paused, v.videoWidth, v.videoHeight]; });
+  check('Archives', 'The supplied film plays, pauses and seeks (125 s, 1280×720)', m[0] === 125 && m[1] && m[2] === 60 && m[3] && m[4] === 1280 && m[5] === 720, JSON.stringify(m));
+  await page.goto(BASE + '/archives/#joseph-obispo'); await page.reload();
+  check('Archives', 'Direct visit and refresh at /archives/#joseph-obispo works', (await page.title()).startsWith('Archives') && (await page.$eval('#joseph-obispo', (e) => Math.round(e.getBoundingClientRect().top))) < 200);
+  await page.close();
+  const mp = await browser.newPage({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  await mp.goto(BASE + '/');
+  await mp.click('[data-pause]'); await mp.click('.cc-dot[data-go="4"]'); await mp.waitForTimeout(800);
+  const msrc = await mp.$eval('#slide-5 img', (i) => i.currentSrc);
+  await mp.goto(BASE + '/archives/');
+  const seq = await mp.evaluate(() => ['#joseph-obispo video', '#joseph-obispo-h', '.film-caption', '.film-attribution', '#greats-h', '#gilroy-nembhard', '#randy-hyde'].map((s) => Math.round(document.querySelector(s).getBoundingClientRect().top)));
+  check('Archives', 'Phone: portrait photo on slide 05; film, caption, credit and five profiles in reading order', /home-5-m\.(avif|webp|jpg)$/.test(msrc) && seq.every((v, i) => i === 0 || v > seq[i - 1]), `${msrc} ${seq}`);
+  await mp.close();
 }
 { // Slide 04 image click and album video
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

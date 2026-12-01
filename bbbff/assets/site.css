@@ -476,3 +476,47 @@ html:not(.js) .carousel-controls { display: none; }
 .site-credit { margin-top: 0.4rem; }
 .site-credit a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .site-credit { text-align: center; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.08); }
+
+/* Home slide 05 (Joe Obispo): words in the open space of each composition */
+@media (min-width: 1024px) {
+  .slide.align-right .slide-text { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+  .slide.align-right .slide-text > * { max-width: min(23rem, 21vw); }
+  .slide.align-right .slide-title { font-size: clamp(2.3rem, 3.5vw, 3.7rem); }
+  .slide.align-right .slide-shade { background: linear-gradient(270deg, rgba(6,14,32,0.82) 0%, rgba(6,14,32,0.55) 19%, rgba(6,14,32,0) 31%), radial-gradient(ellipse 28% 22% at 12% 100%, rgba(6,14,32,0.75) 0%, rgba(6,14,32,0) 100%), linear-gradient(180deg, rgba(6,14,32,0.45) 0%, rgba(6,14,32,0) 14%); }
+}
+@media (min-width: 701px) and (max-width: 1023px) {
+  .slide.fit-photo { background: radial-gradient(ellipse at 50% 18%, #1d3b7c 0%, #0b1a3a 72%); }
+  .slide.fit-photo picture img { height: calc((100% - 290px) * 1.25); object-fit: contain; object-position: 50% 0; }
+  .slide.fit-photo .slide-shade { background: linear-gradient(0deg, rgba(6,14,32,0.96) 0%, rgba(6,14,32,0.75) 30%, rgba(6,14,32,0) 50%); }
+}
+@media (max-width: 700px) {
+  .slide.fit-photo .slide-shade { background: linear-gradient(0deg, rgba(6,14,32,0.95) 0%, rgba(6,14,32,0.82) 30%, rgba(6,14,32,0.35) 45%, rgba(6,14,32,0) 58%); }
+}
+
+/* Archives */
+.archive-hero { background: var(--navy); color: #fff; padding: 1.6rem 0 3rem; }
+.archive-hero h1 { color: #fff; margin-bottom: 0.2em; }
+.archive-hero .lede { color: #e6e9f2; max-width: 46rem; font-size: 1.15rem; }
+.archive-hero .crumbs a, .archive-hero .crumbs span { color: #dfe4f0; }
+.film { display: grid; gap: 1.4rem; margin-top: 1.6rem; scroll-margin-top: calc(var(--header-h) + 16px); }
+@media (min-width: 960px) { .film { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; } }
+.film-player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: var(--radius); }
+.film-note { font-size: 0.9rem; color: #c3cbe0; margin: 0.55rem 0 0; }
+.film-text h2 { color: #fff; margin-bottom: 0.6rem; }
+.film-caption p { color: #eef1f8; margin-bottom: 0.8em; }
+.film-attribution { font-size: 0.95rem; color: #c3cbe0; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 0.75rem; margin-top: 1rem; }
+.film-attribution a { color: #fff; font-weight: 700; }
+.archive-hero .share-label { color: #c3cbe0; }
+.greats { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+@media (min-width: 900px) { .greats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.great { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 1.1rem; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; scroll-margin-top: calc(var(--header-h) + 16px); }
+.great h3 { margin-bottom: 0.35rem; }
+.great p { margin-bottom: 0.6rem; }
+.great-portrait { position: relative; width: 92px; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: linear-gradient(160deg, var(--navy-3), var(--navy)); display: grid; place-items: center; }
+.great-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.portrait-initials { font-family: var(--head); font-weight: 800; font-size: 2rem; letter-spacing: 0.04em; color: var(--gold); }
+.portrait-credit { position: absolute; left: 0; right: 0; bottom: 0; font-size: 0.65rem; color: #fff; background: rgba(6,14,32,0.7); padding: 0.1rem 0.3rem; }
+.great-sources summary { cursor: pointer; font-weight: 700; color: var(--navy-3); min-height: 44px; display: flex; align-items: center; }
+.great-sources ul { margin: 0 0 0.25rem; padding-left: 1.1rem; font-size: 0.95rem; }
+.great-sources li { margin-bottom: 0.35rem; }
+@media (max-width: 420px) { .great { grid-template-columns: 72px minmax(0, 1fr); gap: 0.85rem; } .great-portrait { width: 72px; } }
