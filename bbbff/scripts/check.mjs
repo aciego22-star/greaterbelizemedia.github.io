@@ -85,6 +85,8 @@ check('Archives', 'More Belizean greats: five profiles in order after the film, 
 check('Photos & Video', '_redirects sends /videos/ to the Video section', /\/videos\/\s+\/gallery\/#video\s+301/.test(fs.readFileSync(path.join(site, '_redirects'), 'utf8')));
 const galHtml = fs.readFileSync(path.join(site, 'gallery/index.html'), 'utf8');
 check('Photos & Video', 'Merged page lists the newest competition, albums and a Video section with clips and broadcast pieces', galHtml.includes('<h1>Photos &amp; Video</h1>') && galHtml.includes('href="/gallery/spartan-classic/"') && galHtml.includes('id="video"') && galHtml.includes('href="/gallery/spartan-classic/#sc-v1"') && galHtml.includes('href="/videos/hyde-middleton-dominate-belize-bodybuilding-stage/"'));
+const homeHtmlA = fs.readFileSync(path.join(site, 'index.html'), 'utf8');
+check('Archives', 'Homepage Archives excerpt links to Joe’s film and all five greats', /class="section home-archives"/.test(homeHtmlA) && (homeHtmlA.split('home-archives"')[1] || '').includes('href="/archives/#joseph-obispo"') && ['gilroy-nembhard', 'rigo-vellos', 'cricel-castillo', 'clayton-greenidge', 'randy-hyde'].every((id) => homeHtmlA.includes(`href="/archives/#${id}"`)));
 const homeS4 = fs.readFileSync(path.join(site, 'index.html'), 'utf8').split('id="slide-4"')[1].split('class="carousel-controls')[0];
 check('Heroes', 'Slide 04 links (image and button) to the newest competition album', (homeS4.match(/href="\/gallery\/spartan-classic\/"/g) || []).length >= 2);
 const headerArticles = htmlFiles.every((f) => (fs.readFileSync(f, 'utf8').split('</header>')[0] || '').includes('href="/articles/"'));
@@ -437,6 +439,24 @@ await browser.close();
     expect(`${devName}: Facebook button opens the federation page`, !!popup && /facebook\.com/.test(popup.url()));
     if (popup) await popup.close();
     await go('/'); await tap(pg, 'footer a[href="/contact/"]'); expect(`${devName}: footer link`, pg.url().endsWith('/contact/'));
+    await ctx.close();
+  }
+  { // back to top on phones
+    const ctx = await tb.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const pg = await ctx.newPage();
+    let ok2 = true;
+    for (const r of ['/', '/archives/', '/results/']) {
+      await pg.goto(BASE + r, { waitUntil: 'load' });
+      const before = await pg.isHidden('[data-to-top]');
+      await pg.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await pg.waitForTimeout(300);
+      const shown = await pg.isVisible('[data-to-top]');
+      const box = await pg.locator('[data-to-top]').boundingBox();
+      await pg.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); await pg.waitForTimeout(1200);
+      if (!(before && shown && (await pg.evaluate(() => scrollY)) === 0)) ok2 = false;
+    }
+    const dp = await (await tb.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    await dp.goto(BASE + '/'); await dp.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await dp.waitForTimeout(300);
+    check('Touch', 'Phones get a back-to-top arrow after scrolling that returns to the top in one tap; hidden on desktop', ok2 && !(await dp.isVisible('[data-to-top]')));
     await ctx.close();
   }
   await tb.close();

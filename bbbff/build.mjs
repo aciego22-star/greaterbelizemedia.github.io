@@ -296,6 +296,7 @@ ${header(route)}
 ${body}
 </main>
 ${footer()}
+<button type="button" class="to-top" data-to-top aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </body>
 </html>
 `;
@@ -363,6 +364,17 @@ ${upcoming.length ? `<section class="section alt" aria-labelledby="next-h"><div 
 
 <section class="section alt" aria-labelledby="media-h"><div class="wrap"><div class="section-head"><h2 id="media-h">Photos and video</h2><p><a class="text-link" href="/gallery/">All photos and video</a></p></div>
 <div class="grid cards-2">${album ? albumCard(album) : ''}${video ? videoCard(video) : ''}</div></div></section>
+
+${(() => {
+  const f = archives.feature;
+  return `<section class="section home-archives" aria-labelledby="ha-h"><div class="wrap home-archives-grid">
+<a class="home-archives-media" href="/archives/#${f.id}" tabindex="-1" aria-hidden="true"><img src="${esc(f.posterWebp || f.poster)}" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="play-badge"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="thumb-chip thumb-dur">${esc(f.duration)}</span></a>
+<div><p class="kicker">From the Archives</p><h2 id="ha-h">${esc(f.title)}, Mr. Belize 1989</h2>
+<p>${esc(f.caption[0].replace(/\s*\p{Extended_Pictographic}.*$/u, ''))}</p>
+<p class="actions"><a class="btn btn-gold" href="/archives/#${f.id}">Watch Joe’s film</a><a class="btn btn-light" href="/archives/#greats-h">Explore the Archives</a></p>
+<p class="home-archives-more">More Belizean greats: ${archives.greats.map((g) => `<a href="/archives/#${g.id}">${esc(g.name)}</a>`).join(', ')}.</p>
+</div></div></section>`;
+})()}
 
 <section class="section" aria-labelledby="intro-h"><div class="wrap narrow intro-block">
 <h2 id="intro-h">Belizean bodybuilding, in one place</h2>

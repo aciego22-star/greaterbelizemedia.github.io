@@ -230,6 +230,20 @@
     });
   });
 
+  /* ---------- Back to top (phones) ---------- */
+  var topBtn = document.querySelector('[data-to-top]');
+  if (topBtn) {
+    var phoneMq = window.matchMedia('(max-width: 700px)');
+    var syncTop = function () { var show = phoneMq.matches && window.scrollY > 600; topBtn.hidden = !show; };
+    window.addEventListener('scroll', syncTop, ac ? { signal: ac.signal, passive: true } : { passive: true });
+    (phoneMq.addEventListener ? phoneMq.addEventListener('change', syncTop, on) : phoneMq.addListener(syncTop));
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true });
+    });
+    syncTop();
+  }
+
   /* ---------- Results deep link: focus the section for keyboard and screen reader users ---------- */
   if ((window.__anchor ? '#' + window.__anchor : location.hash) === '#results') {
     var r = document.getElementById('results');
