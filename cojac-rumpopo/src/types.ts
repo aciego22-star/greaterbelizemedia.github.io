@@ -55,7 +55,7 @@ export interface Product {
    * <base>_Mobile_1080x1350 / _540x675. Leave empty to show the illustrated bottle.
    */
   images: ProductImage[];
-  seasonalCollection: 'classic' | 'customer-favourite' | 'seasonal' | 'new-release';
+  seasonalCollection: 'classic' | 'customer-favourite' | 'seasonal' | 'new-release' | 'gift';
   /** Set false to hide the flavour from the site entirely. */
   active: boolean;
   /** Featured on the homepage. */

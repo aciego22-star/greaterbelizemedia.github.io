@@ -6,7 +6,7 @@ import { buildFlags, site } from '../content/site';
 import type { FaqItem, GalleryItem, MediaItem } from '../types';
 import { media } from '../content/media';
 import { galleryFiles } from '../content/gallery';
-import { getCatalogue, lowestPrice } from '../content/catalogue';
+import { getFlavours, lowestPrice } from '../content/catalogue';
 import { formatLongDate } from '../lib/season';
 import { asset } from '../lib/whatsapp';
 import { CreamIcon, DropsIcon, ExternalIcon, FacebookIcon, FullBottleIcon, PinIcon, PlayIcon, WhiskIcon, WhatsAppIcon, YouTubeIcon, ChevronIcon } from './Icons';
@@ -292,7 +292,7 @@ export function AtAGlance() {
     [t('Who', 'Quién'), t(`${site.brandName}, a Belizean family business`, `${site.brandName}, un negocio familiar beliceño`)],
     [t('Where', 'Dónde'), `${site.contact.addressLine}, ${t('Belize', 'Belice')}`],
     [t('Experience', 'Experiencia'), t(`Sharing rumpopo for ${site.experienceStatement}`, `Compartiendo rumpopo desde hace ${site.experienceStatement}`)],
-    [t('Flavours', 'Sabores'), getCatalogue().map((p) => p.name.replace(/ Rumpopo$/, '')).join(', ')],
+    [t('Flavours', 'Sabores'), getFlavours().map((p) => p.name.replace(/ Rumpopo$/, '')).join(', ')],
     [
       t('Sizes & prices', 'Tamaños y precios'),
       t(`Half liter (500 mL) or liter (1 L), from BZD $${lowestPrice() ?? ''}`, `Medio litro (500 mL) o litro (1 L), desde BZD $${lowestPrice() ?? ''}`),

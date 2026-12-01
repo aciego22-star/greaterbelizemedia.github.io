@@ -6,10 +6,13 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { BlogBody, BlogPicture, Breadcrumb, CategoryChips, PostMeta, ShareLinks } from '../components/blog';
 import { ArrowIcon } from '../components/Icons';
 import NotFound from './NotFound';
+import { findProduct } from '../content/catalogue';
+import { FlavourCard } from '../components/FlavourCard';
 import { t } from '../i18n/lang';
 
 function Article({ slug }: { slug: string }) {
   const post = findPost(slug)!;
+  const product = post.productId ? findProduct(post.productId) : undefined;
   usePageMeta({ title: post.seoTitle, description: post.metaDescription, path: postPath(post.slug) });
   return (
     <article className="blog-article" aria-labelledby="post-title">
@@ -31,6 +34,16 @@ function Article({ slug }: { slug: string }) {
 
       <div className="blog-article__body">
         <BlogBody post={post} />
+        {product && (
+          <section className="blog-buy" aria-labelledby="blog-buy-title">
+            <h2 id="blog-buy-title" className="blog-buy__title">
+              {t(`Add the ${product.name} to your basket`, `Añade el ${product.name} a tu canasta`)}
+            </h2>
+            <div className="blog-buy__card">
+              <FlavourCard product={product} />
+            </div>
+          </section>
+        )}
         <p className="blog-article__responsible">{site.alcohol.responsibleMessage}</p>
         <ShareLinks post={post} />
         <nav className="blog-article__more" aria-label={t('Keep exploring', 'Sigue explorando')}>

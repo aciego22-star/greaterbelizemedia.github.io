@@ -176,6 +176,35 @@ export const products: Product[] = [
     editorialNotes: 'Confirm ingredients/allergens for the vegan recipe before publishing them.',
     palette: { cream: '#E3C79C', deep: '#B8955E', accent: '#1F4A3A' },
   },
+  {
+    // Gift pack launched 1 Dec 2026: one 8 oz can of each of the six flavours. Listed last.
+    ...common,
+    id: 'csr-rumpopo-flight',
+    slug: 'csr-rumpopo-flight',
+    name: 'CSR Rumpopo Flight',
+    subtitle: t('Gift pack: six flavours', 'Paquete de regalo: seis sabores'),
+    description: t(
+      'An 8 oz can of each of our six flavours (Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickerdeluxe, White Chocolate Hazelnut and Coquito), nicely wrapped and ready for gifting. Perfect for your KK, a colleague, a friend, or a little treat for yourself.',
+      'Una lata de 8 oz de cada uno de nuestros seis sabores (Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickerdeluxe, White Chocolate Hazelnut y Coquito), bien envueltas y listas para regalar. Perfecto para tu KK, un compañero, un amigo o un gustito para ti.',
+    ),
+    images: [
+      {
+        base: 'Cojacs_CSR_Rumpopo_Flight',
+        src: '/products/Cojacs_CSR_Rumpopo_Flight_Desktop_1600x1200.jpg',
+        mobileSrc: '/products/Cojacs_CSR_Rumpopo_Flight_Mobile_1080x1350.jpg',
+        alt: t(
+          'The CSR Rumpopo Flight: six 8 oz cans of Cojac’s rumpopo gift wrapped with a red ribbon and a “Thanks for boarding our Rumpopo Flight” tag',
+          'El CSR Rumpopo Flight: seis latas de 8 oz de rumpopo Cojac’s envueltas para regalo con un listón rojo y una etiqueta “Thanks for boarding our Rumpopo Flight”',
+        ),
+      },
+    ],
+    seasonalCollection: 'gift',
+    highlighted: false,
+    variants: [{ variantId: 'flight', bottleSize: t('6 × 8 oz cans', '6 latas de 8 oz'), priceBZD: 75, availability: 'on-menu' }],
+    dietaryLabel: null,
+    leadTime: t('Please order at least one day in advance.', 'Haz tu pedido con al menos un día de anticipación.'),
+    palette: { cream: '#F3E6C8', deep: '#D9BF8C', accent: '#7A1F2B' },
+  },
 ];
 
 /**
@@ -198,6 +227,15 @@ export const collections: { id: string; includes: Product['seasonalCollection'][
     title: t('Seasonal Creations', 'Creaciones de temporada'),
     intro: t('There’s always something different to discover.', 'Siempre hay algo diferente por descubrir.'),
   },
+  {
+    id: 'gifts',
+    includes: ['gift'],
+    title: t('Gift Packs', 'Paquetes de regalo'),
+    intro: t(
+      'All six flavours in one wrapped gift. Please order at least one day in advance.',
+      'Los seis sabores en un solo regalo envuelto. Haz tu pedido con al menos un día de anticipación.',
+    ),
+  },
 ];
 
 /** The two sizes every flavour comes in (for FAQs and summaries). */
@@ -218,12 +256,17 @@ export function getCatalogue(): Product[] {
   return list.map((p) => (p.variants.length ? p : { ...p, variants: illustrativeVariants }));
 }
 
+/** The rumpopo flavours only (gift packs such as the Rumpopo Flight left out). */
+export function getFlavours(): Product[] {
+  return getCatalogue().filter((p) => p.seasonalCollection !== 'gift');
+}
+
 export function findProduct(id: string): Product | undefined {
   return getCatalogue().find((p) => p.id === id);
 }
 
 /** Lowest approved price on the menu, e.g. for "from BZD $17". */
 export function lowestPrice(): number | null {
-  const prices = getCatalogue().flatMap((p) => p.variants.map((v) => v.priceBZD).filter((n): n is number => n !== null));
+  const prices = getFlavours().flatMap((p) => p.variants.map((v) => v.priceBZD).filter((n): n is number => n !== null));
   return prices.length ? Math.min(...prices) : null;
 }

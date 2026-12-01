@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import routes from '../content/routes';
 import { homeCopy, seasonMoments } from '../content/copy';
-import { getCatalogue } from '../content/catalogue';
+import { getFlavours } from '../content/catalogue';
 import { site } from '../content/site';
 import { usePageMeta } from '../lib/usePageMeta';
 import { BottleArt, Ornament, Sprig } from '../components/Art';
@@ -13,7 +13,7 @@ import { t } from '../i18n/lang';
 export default function Story() {
   usePageMeta('story');
   const [p1, p2, p3] = homeCopy.storyParagraphs;
-  const cat = getCatalogue();
+  const cat = getFlavours();
   return (
     <>
       <PageHero

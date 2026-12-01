@@ -104,6 +104,8 @@ export interface BlogPost {
   body: string;
   /** Set false to keep a draft off the site. */
   published: boolean;
+  /** Optional catalogue product sold from this story: shows its add-to-basket card under the text. */
+  productId?: string;
 }
 
 /** WhatsApp chat with the Rumpopo Flight order already typed (no brackets: they would end the Markdown link). */
@@ -248,6 +250,7 @@ Estén pendientes de nuestro Blog navideño y de nuestra página oficial de Face
 export const posts: BlogPost[] = [
   {
     slug: 'csr-rumpopo-flight-gift-pack',
+    productId: 'csr-rumpopo-flight',
     title: t('Welcome, December: Meet the CSR Rumpopo Flight', 'Bienvenido, diciembre: conoce el CSR Rumpopo Flight'),
     seoTitle: t('CSR Rumpopo Flight: Six Flavours in One Gift Pack | Cojac’s', 'CSR Rumpopo Flight: seis sabores en un paquete de regalo | Cojac’s'),
     metaDescription: t(

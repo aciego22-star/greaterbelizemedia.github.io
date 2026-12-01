@@ -24,6 +24,10 @@ export interface HeroSlide {
    * 'center top' keeps words near the top whole. Default 'center'.
    */
   mobilePosition?: string;
+  /** Optional page the slide opens when tapped (a site path such as '/holiday-blog/…'). */
+  href?: string;
+  /** What the link says to screen readers, e.g. 'Read about the CSR Rumpopo Flight'. */
+  linkLabel?: string;
   /** CSS backgrounds behind a 'contain' slide, matched to the artwork's edges. */
   backdrop?: { desktop: string; mobile: string };
 }
@@ -32,7 +36,24 @@ export const heroIntervalMs = 6000;
 
 export const heroSlides: HeroSlide[] = [
   {
-    // Supplied by the family (Nov 2026): shown first, then the Slush promotion.
+    // New gift pack supplied by the family (1 Dec 2026): shown first; tapping it opens its story.
+    id: 'rumpopo-flight',
+    desktop: '/hero/Cojacs_Hero_Rumpopo_Flight_Desktop_16x9',
+    mobile: '/hero/Cojacs_Hero_Rumpopo_Flight_Mobile_9x16',
+    alt: t(
+      'Available now: the CSR Rumpopo Flight, six signature flavours in a gift package. Six 8 oz cans of Cojac’s Sumptuous Rumpopo wrapped with a red ribbon: Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickers Deluxe, White Chocolate Hazelnut and Coquito. $75. WhatsApp 621-8372, Belize City. We deliver ($7) and ship countrywide.',
+      'Ya disponible: el CSR Rumpopo Flight, seis sabores insignia en un paquete de regalo. Seis latas de 8 oz de Cojac’s Sumptuous Rumpopo envueltas con un listón rojo: Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickers Deluxe, White Chocolate Hazelnut y Coquito. $75. WhatsApp 621-8372, Ciudad de Belice. Entregamos ($7) y enviamos a todo el país.',
+    ),
+    href: '/holiday-blog/csr-rumpopo-flight-gift-pack',
+    linkLabel: t('Read about the CSR Rumpopo Flight and add it to your basket', 'Lee sobre el CSR Rumpopo Flight y añádelo a tu canasta'),
+    fit: 'contain',
+    backdrop: {
+      desktop: '#bb081c',
+      mobile: 'linear-gradient(180deg, #a3040f calc((100% - 56px) * 0.72), #013818 0)',
+    },
+  },
+  {
+    // Supplied by the family (Nov 2026): shown second, after the Rumpopo Flight.
     id: 'trimming-the-tree',
     desktop: '/hero/Cojacs_Hero_Trimming_The_Tree_Desktop_16x9',
     mobile: '/hero/Cojacs_Hero_Trimming_The_Tree_Mobile_9x16',
@@ -42,21 +63,6 @@ export const heroSlides: HeroSlide[] = [
     ),
     // The words sit near the top: on phones, trim from the bottom only.
     mobilePosition: 'center top',
-  },
-  {
-    // New gift pack supplied by the family (1 Dec 2026): shown before the Slush promotion.
-    id: 'rumpopo-flight',
-    desktop: '/hero/Cojacs_Hero_Rumpopo_Flight_Desktop_16x9',
-    mobile: '/hero/Cojacs_Hero_Rumpopo_Flight_Mobile_9x16',
-    alt: t(
-      'Available now: the CSR Rumpopo Flight, six signature flavours in a gift package. Six 8 oz cans of Cojac’s Sumptuous Rumpopo wrapped with a red ribbon: Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickers Deluxe, White Chocolate Hazelnut and Coquito. $75. WhatsApp 621-8372, Belize City. We deliver ($7) and ship countrywide.',
-      'Ya disponible: el CSR Rumpopo Flight, seis sabores insignia en un paquete de regalo. Seis latas de 8 oz de Cojac’s Sumptuous Rumpopo envueltas con un listón rojo: Classic Vanilla, Pumpkin Spice, Peanut Delight, Snickers Deluxe, White Chocolate Hazelnut y Coquito. $75. WhatsApp 621-8372, Ciudad de Belice. Entregamos ($7) y enviamos a todo el país.',
-    ),
-    fit: 'contain',
-    backdrop: {
-      desktop: '#bb081c',
-      mobile: 'linear-gradient(180deg, #a3040f calc((100% - 56px) * 0.72), #013818 0)',
-    },
   },
   {
     // Promotion supplied by the family (Nov 2026).

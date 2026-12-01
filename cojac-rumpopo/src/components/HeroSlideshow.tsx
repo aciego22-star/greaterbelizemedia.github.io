@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import { heroIntervalMs, heroSlides } from '../content/hero';
 import { asset } from '../lib/whatsapp';
 import { t } from '../i18n/lang';
@@ -54,7 +55,13 @@ function Slide({ i, active, show }: { i: number; active: boolean; show: boolean 
           {/* Computers: a soft blurred copy of the same image fills any side margins
               (same file, so nothing extra downloads). Hidden on phones. */}
           <SlidePicture s={s} i={i} className="hero-slides__backdrop" alt="" />
-          <SlidePicture s={s} i={i} alt={s.alt} />
+          {s.href ? (
+            <Link to={s.href} className="hero-slides__link" aria-label={s.linkLabel} tabIndex={active ? 0 : -1}>
+              <SlidePicture s={s} i={i} alt={s.alt} />
+            </Link>
+          ) : (
+            <SlidePicture s={s} i={i} alt={s.alt} />
+          )}
         </>
       )}
     </div>
@@ -62,50 +69,97 @@ function Slide({ i, active, show }: { i: number; active: boolean; show: boolean 
 }
 
 /**
- * Full-bleed homepage slideshow. Rotates every 6 seconds and loops. It pauses
- * on hover or keyboard focus and when the tab is hidden, and has a pause button.
- * It starts paused for visitors who ask for reduced motion.
+ * Full-bleed homepage slideshow. Rotates every 6 seconds and loops. It pauses with
+ * its pause button, while a keyboard user is inside it, and when the tab is hidden,
+ * and starts paused for visitors who ask for reduced motion. (It keeps rotating
+ * under the mouse pointer, so a resting pointer never stops it.)
+ *
+ * Loading: only the first slide is in the pre-rendered HTML. The second loads once
+ * the page has finished loading; after that each next slide loads as soon as the
+ * current one appears. The slideshow never moves to a slide whose image has not
+ * arrived yet, so there is never a blank frame.
  */
 export function HeroSlideshow() {
   const n = heroSlides.length;
   const [current, setCurrent] = useState(0);
-  // Only the first slide is in the pre-rendered HTML; the rest load just before they appear.
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0]));
   const [paused, setPaused] = useState(false);
-  const [hovering, setHovering] = useState(false);
+  const [keyboardInside, setKeyboardInside] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [pageLoaded, setPageLoaded] = useState(false);
   const root = useRef<HTMLElement>(null);
+
+  const ensureLoaded = useCallback(
+    (i: number) =>
+      setLoaded((prev) => {
+        if (prev.has(i)) return prev;
+        const next = new Set(prev);
+        next.add(i);
+        return next;
+      }),
+    [],
+  );
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
     const onVis = () => setHidden(document.hidden);
     document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
+    const onLoad = () => setPageLoaded(true);
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('load', onLoad);
+    };
   }, []);
 
+  // Fetch the next slide's image early (after the page has loaded, so the first
+  // image the visitor sees is never slowed down).
   useEffect(() => {
-    // Fetch the next photo a little before it is due, not straight away, so the
-    // first photo (the one people see) gets the connection to itself.
-    const timer = window.setTimeout(
-      () =>
-        setLoaded((prev) => {
-          const next = new Set(prev);
-          next.add(current);
-          next.add((current + 1) % n);
-          return next.size === prev.size ? prev : next;
-        }),
-      Math.max(0, heroIntervalMs - 2500),
-    );
-    return () => window.clearTimeout(timer);
-  }, [current, n]);
+    if (pageLoaded && n > 1) ensureLoaded((current + 1) % n);
+  }, [current, pageLoaded, n, ensureLoaded]);
 
-  const go = useCallback((i: number) => setCurrent(((i % n) + n) % n), [n]);
+  const go = useCallback(
+    (i: number) => {
+      const target = ((i % n) + n) % n;
+      ensureLoaded(target);
+      setCurrent(target);
+    },
+    [n, ensureLoaded],
+  );
 
   useEffect(() => {
-    if (paused || hovering || hidden || n < 2) return;
-    const timer = window.setTimeout(() => go(current + 1), heroIntervalMs);
-    return () => window.clearTimeout(timer);
-  }, [current, paused, hovering, hidden, go, n]);
+    if (paused || keyboardInside || hidden || n < 2) return;
+    let cancelled = false;
+    let stopWaiting = () => {};
+    const timer = window.setTimeout(() => {
+      const nextIndex = (current + 1) % n;
+      const img = root.current
+        ?.querySelectorAll<HTMLElement>('.hero-slides__slide')
+        [nextIndex]?.querySelector<HTMLImageElement>('picture:not(.hero-slides__backdrop) img');
+      if (!img || (img.complete && img.naturalWidth > 0)) {
+        go(nextIndex);
+        return;
+      }
+      // Not arrived yet: move on as soon as it has (or after 10 s at the latest).
+      const proceed = () => {
+        if (!cancelled) go(nextIndex);
+      };
+      img.addEventListener('load', proceed, { once: true });
+      img.addEventListener('error', proceed, { once: true });
+      const fallback = window.setTimeout(proceed, 10000);
+      stopWaiting = () => {
+        img.removeEventListener('load', proceed);
+        img.removeEventListener('error', proceed);
+        window.clearTimeout(fallback);
+      };
+    }, heroIntervalMs);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      stopWaiting();
+    };
+  }, [current, paused, keyboardInside, hidden, go, n]);
 
   if (!n) return null;
   return (
@@ -114,11 +168,12 @@ export function HeroSlideshow() {
       className="hero-slides"
       aria-roledescription={t('carousel', 'carrusel')}
       aria-label={t('Cojac’s holiday photos', 'Fotos navideñas de Cojac’s')}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setHovering(true)}
+      onFocus={(e) => {
+        // Pause for keyboard users only; a mouse click on a dot should not stop it.
+        if ((e.target as HTMLElement).matches(':focus-visible')) setKeyboardInside(true);
+      }}
       onBlur={(e) => {
-        if (!root.current?.contains(e.relatedTarget as Node)) setHovering(false);
+        if (!root.current?.contains(e.relatedTarget as Node)) setKeyboardInside(false);
       }}
     >
       <div className="hero-slides__track" aria-live={paused ? 'polite' : 'off'}>

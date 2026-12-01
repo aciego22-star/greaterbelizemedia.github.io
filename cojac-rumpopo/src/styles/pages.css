@@ -2379,6 +2379,20 @@
   object-position: center;
   transform: scale(1.001);
 }
+/* A slide that opens a page when tapped (e.g. the Rumpopo Flight story). */
+.hero-slides__link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: pointer;
+}
+.hero-slides__link:focus-visible {
+  outline: 3px solid var(--gold-300);
+  outline-offset: -6px;
+}
+.hero-slides__slide:not(.is-active) .hero-slides__link {
+  pointer-events: none;
+}
 /* Artwork with words and prices (e.g. a promotion): always shown whole, with the
    spare space filled in colours matched to its edges. */
 .hero-slides__slide--contain {
@@ -3403,4 +3417,24 @@
 .account-row dt {
   flex: 0 1 auto;
   min-width: 0;
+}
+
+/* Add-to-basket card under a story that sells a product (e.g. the Rumpopo Flight). */
+.blog-buy {
+  margin: 48px auto 8px;
+  max-width: 440px;
+  text-align: center;
+}
+.blog-buy__title {
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  margin: 0 0 18px;
+}
+.blog-buy__card {
+  text-align: left;
+}
+/* A section with a single card (e.g. Gift Packs) keeps the card at a normal width. */
+.flavour-grid--single .flavour-grid__item {
+  max-width: 440px;
+  width: 100%;
+  margin-inline: auto;
 }

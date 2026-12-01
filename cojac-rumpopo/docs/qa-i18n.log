@@ -70,17 +70,31 @@ PASS  desktop: flavour photo cards still shown
 
 == Menu ==
 PASS  en: seven flavours on the menu :: Classic Vanilla Rumpopo, Peanut Delight Rumpopo, Pumpkin Spice Rumpopo, White Chocolate w/ Hazelnut Rumpopo, Coquito Rumpopo, Snickerdeluxe Rumpopo, Vegan Rumpopo
+PASS  en: Gift Packs is the last section, with the CSR Rumpopo Flight
 PASS  en: Dark Chocolate Peppermint removed
 PASS  en: Coquito at BZD $25.00 / $45.00 :: BZD $25.00 / BZD $45.00
 PASS  en: Coquito photo loads
 PASS  en: no age pop-up
 PASS  en: under-18 small print in the footer :: Alcoholic beverages will not be sold to anyone under 18.
 PASS  es: seven flavours on the menu :: Classic Vanilla Rumpopo, Peanut Delight Rumpopo, Pumpkin Spice Rumpopo, White Chocolate w/ Hazelnut Rumpopo, Coquito Rumpopo, Snickerdeluxe Rumpopo, Vegan Rumpopo
+PASS  es: Gift Packs is the last section, with the CSR Rumpopo Flight
 PASS  es: Dark Chocolate Peppermint removed
 PASS  es: Coquito at BZD $25.00 / $45.00 :: BZD $25.00 / BZD $45.00
 PASS  es: Coquito photo loads
 PASS  es: no age pop-up
 PASS  es: under-18 small print in the footer :: No se venden bebidas alcohólicas a menores de 18 años.
+
+== Hero slideshow and Rumpopo Flight ==
+PASS  slide order: Rumpopo Flight, Trimming the Tree, Slush :: Cojacs_Hero_Rumpopo_Flight_Desktop_16x9.webp | Cojacs_Hero_Trimming_The_Tree_Desktop_16x9.webp | Cojacs_Hero_00_Rumpopo_Slush_Desktop_16x9.webp
+PASS  slideshow keeps rotating with the mouse resting on it
+PASS  every slide is fully loaded when it appears
+PASS  computers: the whole image is shown (not trimmed)
+PASS  clicking the Flight slide opens its story :: http://localhost:4173/holiday-blog/csr-rumpopo-flight-gift-pack
+PASS  story has an add-to-basket card for the Flight
+PASS  Add to Order on the story puts the Flight in the basket
+PASS  the Flight appears on the order page at BZD $75.00
+PASS  Spanish story: basket card in Spanish
+PASS  Spanish story: one tap adds the Flight to the basket
 
 == Footer credit ==
 PASS  en: credit reads “Website developed by Austere Automations”
@@ -93,4 +107,4 @@ PASS  es: colour changes every 8 s through red, yellow and blue, then repeats ::
 == One tap: hover styles ==
 PASS  every hover style is limited to mouse/trackpad devices
 
-78/78 checks passed
+90/90 checks passed

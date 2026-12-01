@@ -7,10 +7,10 @@
 import type { FaqItem } from '../types';
 import { DELIVERY_FEE_BZD, site } from './site';
 import { formatLongDate } from '../lib/season';
-import { getCatalogue, lowestPrice, sizeNames } from './catalogue';
+import { getFlavours, lowestPrice, sizeNames } from './catalogue';
 import { t } from '../i18n/lang';
 
-const menu = getCatalogue();
+const menu = getFlavours();
 const shortName = (name: string) => name.replace(/ Rumpopo$/, '');
 const and = t(' and ', ' y ');
 const listText = (xs: string[]) => xs.join(', ').replace(/, ([^,]*)$/, `${and}$1`);

@@ -77,7 +77,7 @@ export default function Flavours() {
                   </h2>
                   <p>{c.intro}</p>
                 </Reveal>
-                <div className="flavour-grid" style={{ '--cols': Math.min(items.length, 4) } as CSSProperties}>
+                <div className={`flavour-grid ${items.length === 1 ? 'flavour-grid--single' : ''}`} style={{ '--cols': Math.min(items.length, 4) } as CSSProperties}>
                   {items.map((p, i) => (
                     <Reveal key={p.id} delay={i * 90} id={p.slug} className="flavour-grid__item">
                       <FlavourCard product={p} />

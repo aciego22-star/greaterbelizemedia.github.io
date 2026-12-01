@@ -205,8 +205,10 @@ for (const [lang, path] of [['en', '/flavours'], ['es', '/es/flavours']]) {
   const ctx = await context({ viewport: { width: 1366, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(BASE + path);
-  const names = await page.locator('article.flavour-card h3').allInnerTexts();
+  const names = await page.locator('.collection:not([aria-labelledby="col-gifts"]) article.flavour-card h3').allInnerTexts();
   check(`${lang}: seven flavours on the menu`, names.length === 7, names.join(', '));
+  const gifts = await page.locator('.collection[aria-labelledby="col-gifts"] article.flavour-card h3').allInnerTexts();
+  check(`${lang}: Gift Packs is the last section, with the CSR Rumpopo Flight`, gifts.join() === 'CSR Rumpopo Flight' && (await page.locator('.collection').last().getAttribute('aria-labelledby')) === 'col-gifts');
   check(`${lang}: Dark Chocolate Peppermint removed`, !(await page.content()).includes('Peppermint'));
   const coquito = page.locator('article.flavour-card', { has: page.getByRole('heading', { name: 'Coquito Rumpopo' }) });
   const prices = (await coquito.locator('.size-option__price').allInnerTexts()).join(' / ');
@@ -215,6 +217,55 @@ for (const [lang, path] of [['en', '/flavours'], ['es', '/es/flavours']]) {
   check(`${lang}: no age pop-up`, (await page.getByRole('dialog').count()) === 0);
   const small = (await page.locator('.site-footer__age').innerText()).trim();
   check(`${lang}: under-18 small print in the footer`, small === (lang === 'es' ? 'No se venden bebidas alcohólicas a menores de 18 años.' : 'Alcoholic beverages will not be sold to anyone under 18.'), small);
+  await ctx.close();
+}
+
+// ── 3e. Hero slideshow and the Rumpopo Flight (1 Dec 2026) ─────────────
+console.log('\n== Hero slideshow and Rumpopo Flight ==');
+{
+  const ctx = await context({ viewport: { width: 1366, height: 768 } });
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.mouse.move(683, 400); // a resting pointer must not stop the slideshow
+  const state = () =>
+    page.evaluate(() => {
+      const slides = [...document.querySelectorAll('.hero-slides__slide')];
+      const i = slides.findIndex((x) => x.classList.contains('is-active'));
+      const img = slides[i].querySelector('picture:not(.hero-slides__backdrop) img');
+      return { i, loaded: !!img && img.complete && img.naturalWidth > 0, src: img ? img.currentSrc : '' };
+    });
+  const seen = [];
+  for (let k = 0; k < 3; k++) {
+    seen.push(await state());
+    await page.waitForTimeout(6300);
+  }
+  check('slide order: Rumpopo Flight, Trimming the Tree, Slush', /Rumpopo_Flight/.test(seen[0].src) && /Trimming_The_Tree/.test(seen[1].src) && /Rumpopo_Slush/.test(seen[2].src), seen.map((x) => x.src.split('/').pop()).join(' | '));
+  check('slideshow keeps rotating with the mouse resting on it', seen[0].i === 0 && seen[1].i === 1 && seen[2].i === 2);
+  check('every slide is fully loaded when it appears', seen.every((x) => x.loaded));
+  check('computers: the whole image is shown (not trimmed)', await page.evaluate(() => getComputedStyle(document.querySelector('.hero-slides__slide.is-active picture:not(.hero-slides__backdrop) img')).objectFit === 'contain'));
+  await page.evaluate(() => document.querySelectorAll('.hero-slides__dot')[0].click());
+  await page.waitForTimeout(1600);
+  await page.mouse.click(683, 400);
+  await page.waitForURL('**/holiday-blog/csr-rumpopo-flight-gift-pack**', { timeout: 5000 }).catch(() => {});
+  check('clicking the Flight slide opens its story', /\/holiday-blog\/csr-rumpopo-flight-gift-pack\/?$/.test(page.url()), page.url());
+  const buy = page.locator('.blog-buy');
+  check('story has an add-to-basket card for the Flight', (await buy.locator('h3').innerText()) === 'CSR Rumpopo Flight' && (await buy.locator('.size-option__price').innerText()) === 'BZD $75.00');
+  await buy.locator('.flavour-card__add').click();
+  await page.waitForTimeout(2000);
+  check('Add to Order on the story puts the Flight in the basket', (await page.locator('.site-header .cart-btn__count').innerText()) === '1');
+  await page.goto(BASE + '/order', { waitUntil: 'networkidle' });
+  check('the Flight appears on the order page at BZD $75.00', (await page.locator('.summary-lines').innerText()).includes('CSR Rumpopo Flight') && (await page.locator('.summary-totals').innerText()).includes('BZD $75.00'));
+  await ctx.close();
+}
+{
+  const ctx = await context({ ...devices['iPhone 13'], locale: 'es-MX' });
+  const page = await ctx.newPage();
+  await page.goto(BASE + '/es/holiday-blog/csr-rumpopo-flight-gift-pack');
+  const buy = page.locator('.blog-buy');
+  check('Spanish story: basket card in Spanish', (await buy.locator('.blog-buy__title').innerText()).startsWith('Añade el CSR Rumpopo Flight') && (await buy.locator('.flavour-card__add').innerText()).includes('Añadir al pedido'));
+  await buy.locator('.flavour-card__add').tap();
+  await page.waitForTimeout(2000);
+  check('Spanish story: one tap adds the Flight to the basket', (await page.locator('.site-header .cart-btn__count').innerText()) === '1');
   await ctx.close();
 }
 
