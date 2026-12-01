@@ -387,6 +387,51 @@ def news_card(n, compact=False, featured=False):
     body += ('<span class="link-arrow">' + tx(n['link'][1], n['link'][2]) + icon('arrow-right', 'i i-sm') + '</span></div>')
     return '<a class="' + cls + '" id="news-' + n['id'] + '" href="' + n['link'][0] + '">' + body + '</a>'
 
+# Flyer posts supplied by the hospital. English is verbatim from each post.json; Spanish is our translation.
+import json as _json
+POSTS = _json.load(open('/home/user/greaterbelizemedia.github.io/owm-hospital-handoff/whats_new_posts.json', encoding='utf-8'))
+MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+PHONE_TEXT = '675 2328'
+
+def post_date(p):
+    y, m, d = (int(x) for x in p['date'].split('-'))
+    return ('<time class="news-date" datetime="' + p['date'] + '" data-es="' + str(d) + ' de ' + MONTHS_ES[m - 1] + ' de ' + str(y) + '">' +
+            MONTHS_EN[m - 1] + ' ' + str(d) + ', ' + str(y) + '</time>')
+
+def linked_paragraph(en, es):
+    # The language switcher swaps text inside elements that carry data-es, so the phone link sits between spans.
+    en_parts, es_parts = en.split(PHONE_TEXT), es.split(PHONE_TEXT)
+    out = ''
+    for i, (a, b) in enumerate(zip(en_parts, es_parts)):
+        if a or b:
+            out += '<span data-es="' + E(b) + '">' + E(a) + '</span>'
+        if i < len(en_parts) - 1:
+            out += '<a class="tnum" href="tel:+5016752328">' + PHONE_TEXT + '</a>'
+    return '<p>' + out + '</p>'
+
+def flyer_size(p):
+    from struct import unpack
+    data = open(ROOT + p['image'], 'rb').read(64)
+    # WebP VP8 / VP8L / VP8X headers carry the canvas size
+    if data[12:16] == b'VP8X':
+        return 1 + int.from_bytes(data[24:27], 'little'), 1 + int.from_bytes(data[27:30], 'little')
+    if data[12:16] == b'VP8 ':
+        w, h = unpack('<HH', data[26:30]); return w & 0x3FFF, h & 0x3FFF
+    if data[12:16] == b'VP8L':
+        b = data[21:25]; bits = int.from_bytes(b, 'little')
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    raise ValueError('unknown webp ' + p['image'])
+
+def flyer_card(p):
+    w, h = flyer_size(p)
+    tw, th = 600, round(h * 600 / w)
+    return ('<a class="news-card reveal" id="news-' + p['slug'] + '" href="' + p['slug'] + '.html">'
+            '<div class="news-media is-flyer"><img src="' + p['thumb'] + '" alt="" width="' + str(tw) + '" height="' + str(th) + '" loading="lazy"></div>'
+            '<div class="news-body"><div class="news-meta">' + tx(p['tag'][0], p['tag'][1], 'span', 'tag') + post_date(p) + '</div>' +
+            tx(p['title'], p['title_es'], 'h3') + tx(p['paragraph'], p['paragraph_es'], 'p', 'news-excerpt') +
+            '<span class="link-arrow">' + tx('Read update', 'Leer novedad') + icon('arrow-right', 'i i-sm') + '</span></div></a>')
+
 # ------------------------------------------------------------------ home
 home = '''
   <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Orange Walk Multicare Hospital highlights" data-es-aria="Aspectos destacados de Orange Walk Multicare Hospital">
@@ -588,7 +633,7 @@ home = '''
         </div>
         <a class="link-arrow" href="whats-new.html">''' + tx('All updates', 'Todas las novedades') + icon('arrow-right', 'i i-sm') + '''</a>
       </div>
-      <div class="news-grid">''' + ''.join(news_card(n, compact=True) for n in NEWS) + '''</div>
+      <div class="news-grid">''' + ''.join(flyer_card(p) for p in POSTS[:3]) + '''</div>
     </div>
   </section>
 
@@ -626,6 +671,9 @@ whats_new = """
   </section>
   <section class="section">
     <div class="wrap">
+      <h2 class="news-section-title" data-es="Novedades recientes">Latest updates</h2>
+      <div class="news-grid">""" + ''.join(flyer_card(p) for p in POSTS) + """</div>
+      <h2 class="news-section-title" data-es="Anuncios anteriores">Earlier announcements</h2>
       <div class="news-list">""" + news_card(NEWS[0], featured=True) + ''.join(news_card(n) for n in NEWS[1:]) + """</div>
     </div>
   </section>
@@ -650,6 +698,40 @@ page('whats-new.html', 'whats-new.html',
      'The latest updates from Orange Walk Multicare Hospital: CT imaging for emergencies, NHI referrals and the medical team.',
      'Las novedades de Orange Walk Multicare Hospital: tomografía para emergencias, referencias del NHI y el equipo médico.',
      whats_new)
+
+# ------------------------------------------------------------------ flyer entry pages
+for idx, p in enumerate(POSTS):
+    w, h = flyer_size(p)
+    prev_p = POSTS[idx - 1] if idx > 0 else None
+    next_p = POSTS[idx + 1] if idx < len(POSTS) - 1 else None
+    def nav_link(q, cls, en, es, ic):
+        if not q:
+            return '<span class="post-nav-gap"></span>'
+        inner = tx(en, es, 'small') + tx(q['title'], q['title_es'], 'span', 'post-nav-title')
+        arrow = icon(ic, 'i i-sm')
+        return ('<a class="post-nav-link ' + cls + '" href="' + q['slug'] + '.html">' +
+                (arrow + '<span class="post-nav-text">' + inner + '</span>' if cls == 'prev' else '<span class="post-nav-text">' + inner + '</span>' + arrow) + '</a>')
+    body = (
+        '\n  <section class="page-hero post-hero">\n    <div class="wrap">\n'
+        '      <a class="post-back" href="whats-new.html">' + icon('arrow-left', 'i i-sm') + tx("What's New", 'Novedades') + '</a>\n'
+        '      <h1 data-es="' + E(p['title_es']) + '">' + E(p['title']) + '</h1>\n'
+        '      <div class="news-meta post-meta">' + tx(p['tag'][0], p['tag'][1], 'span', 'tag') + post_date(p) + '</div>\n'
+        '    </div>\n  </section>\n'
+        '  <article class="section post">\n    <div class="wrap post-wrap">\n'
+        '      <figure class="post-flyer">\n'
+        '        <img src="' + p['image'] + '" alt="' + E(p['alt']) + '" data-es-alt="' + E(p['alt_es']) + '" width="' + str(w) + '" height="' + str(h) + '">\n'
+        '      </figure>\n'
+        '      <div class="post-body">' + linked_paragraph(p['paragraph'], p['paragraph_es']) + '</div>\n'
+        '      <div class="hero-actions post-actions">\n'
+        '        <a class="btn btn-primary tnum" href="tel:+5016752328">' + icon('phone') + tx('Call 675 2328', 'Llamar al 675 2328') + '</a>\n'
+        '        <a class="btn btn-ghost" href="appointment.html" data-book>' + icon('calendar-check') + tx('Book a visit', 'Agendar visita') + '</a>\n'
+        '      </div>\n'
+        '      <nav class="post-nav" aria-label="More updates" data-es-aria="Más novedades">' +
+        nav_link(prev_p, 'prev', 'Previous', 'Anterior', 'arrow-left') + nav_link(next_p, 'next', 'Next', 'Siguiente', 'arrow-right') +
+        '</nav>\n    </div>\n  </article>\n')
+    page(p['slug'] + '.html', 'whats-new.html',
+         p['title'] + " | What's New | Orange Walk Multicare Hospital", p['title_es'] + ' | Novedades | Orange Walk Multicare Hospital',
+         p['paragraph'][:155].rsplit(' ', 1)[0] + '...', p['paragraph_es'][:155].rsplit(' ', 1)[0] + '...', body)
 
 # ------------------------------------------------------------------ specialists page
 filters = [('all', 'All physicians', 'Todos')] + [(k, CENTERS[k][0], CENTERS[k][1]) for k in ['surgery', 'imaging', 'maternity', 'internal']]
