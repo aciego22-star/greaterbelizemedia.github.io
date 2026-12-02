@@ -68,6 +68,31 @@ const PORT = 8571;
    else. A crawler probes /favicon.ico and /robots.txt by path, not by
    following a link, so a file one directory down may as well not exist. */
 const strip = require("./strip-comments");
+
+/* The rows of an FAQ table.
+
+   A table normally carries its own rows. The bank account table does
+   not: it is built from ICB.DATA.payments.banks so that the FAQ and
+   the Payments page cannot disagree about an account number, which is
+   what ICB found on 4 Nov 2026 and Underwriting settled on 2 Dec.
+   js/render.js builds it the same way for the browser.
+
+   This lives here, once, because the build reads FAQ answers in two
+   places, the structured data and llms.txt, and the second one was
+   missed when the first was fixed. */
+function faqTableRows(qa, DATA) {
+  if (!qa.table) return [];
+  if (!qa.table.fromBanks) return qa.table.rows || [];
+  const banks = (DATA.payments && DATA.payments.banks) || [];
+  /* Loudly, rather than shipping an answer with an empty table in it,
+     which is what happened the first time this ran. */
+  if (!banks.length) {
+    throw new Error("build-static: an FAQ table asks for ICB's bank accounts " +
+      "but DATA.payments.banks is empty. Is js/data/payments.js in loadData()?");
+  }
+  return banks.map(b =>
+    [b.name.replace(/ Ltd\.$/, ""), b.accountName.toUpperCase(), b.account]);
+}
 const stripped = [];
 
 const SHIP = ["index.html", "css", "js", "assets",
@@ -123,7 +148,14 @@ const chromium = pw.chromium;
 function loadData() {
   const ctx = vm.createContext({});
   ctx.window = ctx;
-  for (const f of ["site.js", "products.js", "locations.js", "gallery.js", "faq.js", "news.js"]) {
+  /* payments.js joined this list on 2 Dec 2026, when the FAQ's bank
+     table started reading ICB's accounts from it. Without it the
+     table was built from nothing and came out empty, in the
+     structured data and in llms.txt, with no error: the page itself
+     was right because the browser has every data file. If a data file
+     is ever read from here, it has to be in this list. */
+  for (const f of ["site.js", "products.js", "locations.js", "gallery.js", "faq.js",
+                   "news.js", "payments.js"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "js/data", f), "utf8"), ctx);
   }
   return ctx.ICB.DATA;
@@ -257,9 +289,7 @@ function graph(DATA, { route, lang, title, description, crumbs }) {
         bits.push(plain(g.title));
         (g.list || []).forEach(x => bits.push(plain(x)));
       });
-      if (qa.table) {
-        qa.table.rows.forEach(r => bits.push(r.map(c => plain(c)).join(": ")));
-      }
+      faqTableRows(qa, DATA).forEach(r => bits.push(r.map(c => plain(c)).join(": ")));
       if (qa.after) bits.push(plain(qa.after));
       return bits.filter(Boolean).join(" ");
     };
@@ -791,9 +821,7 @@ function serve(dir) {
           llms.push("", flat(g.title) + ":");
           (g.list || []).forEach(x => llms.push("- " + flat(x)));
         });
-        if (qa.table) {
-          qa.table.rows.forEach(r => llms.push("- " + r.map(c => flat(c)).join(": ")));
-        }
+        faqTableRows(qa, DATA).forEach(r => llms.push("- " + r.map(c => flat(c)).join(": ")));
         if (qa.after) llms.push(flat(qa.after));
         llms.push("");
       }

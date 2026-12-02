@@ -448,13 +448,23 @@ ICB.DATA = ICB.DATA || {};
                  "¿Dónde encuentro las instrucciones correctas de transferencia bancaria?"),
             a: T("ICB holds accounts at the three banks below. The payments page carries the same numbers with a copy button beside each one.",
                  "ICB tiene cuentas en los tres bancos que aparecen abajo. La página de pagos muestra los mismos números con un botón para copiar junto a cada uno."),
+            /* Built from ICB.DATA.payments.banks at render time
+               rather than typed out here.
+
+               ICB's review of 4 Nov 2026 found this table and the
+               Payments page disagreeing about Heritage: the table said
+               the account name was "ICB" and the number "Acct #1560",
+               the Payments page said the full company name and "1560".
+               Underwriting confirmed on 2 Dec that the Payments page
+               is the right one.
+
+               Correcting three cells would have fixed that instance
+               and left the next one free to happen, so the two pages
+               now read the same record. There is nowhere left for them
+               to drift apart. See fromBanks in js/render.js. */
             table: {
               cols: [T("Bank", "Banco"), T("Account Name", "Nombre de la cuenta"), T("Account #", "Número de cuenta")],
-              rows: [
-                [T("Atlantic Bank", "Atlantic Bank"), T("INSURANCE CORPORATION OF BELIZE", "INSURANCE CORPORATION OF BELIZE"), T("100021393", "100021393")],
-                [T("Heritage Bank", "Heritage Bank"), T("ICB", "ICB"), T("Acct #1560", "Acct #1560")],
-                [T("Belize Bank", "Belize Bank"), T("INSURANCE CORPORATION OF BELIZE", "INSURANCE CORPORATION OF BELIZE"), T("129923010120026", "129923010120026")]
-              ]
+              fromBanks: true
             },
             link: { label: T("Go to the payments page", "Ir a la página de pagos"), href: "#/payments" },
             on: ["payments"]

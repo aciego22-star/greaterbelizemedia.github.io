@@ -250,8 +250,21 @@ ICB.DATA.products = [
           name: "Third-Party Act",
           tag: { en: "Basic third-party protection", es: "Protección básica ante terceros" },
           blurb: { en: "Can cover repairs where the insured damages another person's vehicle, home or belongings.", es: "Puede cubrir reparaciones cuando el asegurado daña el vehículo, la vivienda o las pertenencias de otra persona." },
-          limits: [{ label: { en: "Property damage", es: "Daños a la propiedad" }, value: { en: "Up to BZD $20,000 per claim", es: "Hasta BZD $20,000 por reclamo" } },
-                   { label: "Bodily Injury", value: { en: "As described by ICB", es: "Según lo describe ICB" } }]
+          /* Confirmed by ICB Underwriting through Rofel Nunez,
+             2 Dec 2026, which closes the "As described by ICB"
+             placeholder that stood in for the Bodily Injury figure.
+             Their words: "Property damage: up to BZD $20,000 per
+             incident (please change 'per claim' to 'per incident').
+             Bodily Injury: up to BZD $50,000 per person per incident,
+             and up to BZD $200,000 per incident."
+
+             The same three figures already appear on the Short-Term
+             Insurance page for drivers crossing at the border, taken
+             from ICB's own published limits months earlier. Two
+             independent sources now agree on them. */
+          limits: [{ label: { en: "Property damage", es: "Daños a la propiedad" }, value: { en: "Up to BZD $20,000 per incident", es: "Hasta BZD $20,000 por incidente" } },
+                   { label: { en: "Bodily injury, per person", es: "Lesiones corporales, por persona" }, value: { en: "Up to BZD $50,000 per incident", es: "Hasta BZD $50,000 por incidente" } },
+                   { label: { en: "Bodily injury, per incident", es: "Lesiones corporales, por incidente" }, value: { en: "Up to BZD $200,000", es: "Hasta BZD $200,000" } }]
         },
         {
           name: "Third-Party Act Plus",
@@ -262,10 +275,24 @@ ICB.DATA.products = [
         {
           name: "Third-Party Liability, Levels 1 to 4",
           tag: { en: "Four protection levels", es: "Cuatro niveles de protección" },
-          blurb: { en: "Third-party property damage and Bodily Injury, with the benefits ICB lists below. Choose the protection level that suits you.", es: "Daños a la propiedad de terceros y Bodily Injury, con los beneficios que ICB indica abajo. Elija el nivel de protección que le convenga." },
+          blurb: { en: "Third-party property damage and bodily injury, at the protection level you choose.", es: "Daños a la propiedad de terceros y lesiones corporales, en el nivel de protección que usted elija." },
+          /* Also confirmed by Underwriting on 2 Dec 2026, and it moved
+             two things that this page had sitting together as though
+             they were one: "The Level 1 to 4 amounts are aggregate
+             amounts for bodily injury, per policy year. Medical
+             expenses (BZD $2,500), ambulance fee (BZD $250) and death
+             benefit (BZD $10,000) are Basic Personal Accident."
+
+             So the four levels and the three benefits are labelled
+             separately now. They had been shown as one undifferentiated
+             set of numbers under this cover, which read as though the
+             $2,500 were a sublimit of the $300,000. */
+          levelsFirst: true,
+          limitsLabel: "Basic Personal Accident",
+          levelsLabel: { en: "Bodily injury, aggregate per policy year", es: "Lesiones corporales, monto agregado por año de póliza" },
           limits: [{ label: { en: "Medical expenses", es: "Gastos médicos" }, value: { en: "Up to BZD $2,500", es: "Hasta BZD $2,500" } },
                    { label: { en: "Ambulance fee", es: "Servicio de ambulancia" }, value: { en: "Up to BZD $250", es: "Hasta BZD $250" } },
-                   { label: "Death Benefit", value: "BZD $10,000" }],
+                   { label: { en: "Death benefit", es: "Beneficio por fallecimiento" }, value: "BZD $10,000" }],
           levels: [
             { name: { en: "Level 1", es: "Nivel 1" }, value: "BZD $300,000" },
             { name: { en: "Level 2", es: "Nivel 2" }, value: "BZD $400,000" },

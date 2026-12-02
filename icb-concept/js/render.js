@@ -110,12 +110,6 @@ window.ICB = window.ICB || {};
      opened: a claimant on a phone who taps a form wants it saved, not a
      new tab they lose when they switch apps. data-asset-href so the
      single-file preview downloads the bundled copy. */
-  /* Falls back to the English file rather than to nothing, so a
-     pathway added without a Spanish form still hands over a form. */
-  function formFileFor(c) {
-    return (ICB.i18n.get() === "es" && c.formFileEs) ? c.formFileEs : c.formFile;
-  }
-
   function claimCard(c) {
     return '' +
       '<article class="pathway rv" id="claim-' + esc(c.anchor) + '" data-anchor="' + esc(c.anchor) + '">' +
@@ -135,16 +129,14 @@ window.ICB = window.ICB || {};
            the real forms. One version of each form, the one the
            branches use, is worth more than a convenience that did not
            convey. */
-        /* The form in the language being read. Both are published;
-           which one the button hands over follows the page, because a
-           bilingual site that gives a Spanish reader an English form
-           is the thing ICB asked us to fix on 4 Nov 2026. The button's
-           label keeps ICB's English form name in both languages, and
-           so does the Spanish PDF's own header, so a branch sees the
-           same name across the counter either way. */
+        /* One file, in both languages. ICB decided on 2 Dec 2026 that
+           claim forms are English only, after asking for Spanish ones
+           on 4 Nov and getting them. The Spanish page still labels the
+           button in Spanish, which is the part of that request that
+           stands. See js/data/claims.js before restoring anything. */
         '<div class="pathway-actions">' +
-          '<a class="btn btn-primary btn-sm" data-asset-href="' + esc(formFileFor(c)) + '"' +
-            ' href="' + esc(formFileFor(c)) + '" download>' +
+          '<a class="btn btn-primary btn-sm" data-asset-href="' + esc(c.formFile) + '"' +
+            ' href="' + esc(c.formFile) + '" download>' +
             ICB.art.glyph("download") + "<span>" +
             esc(ICB.s("claimsFormBtn", { form: c.formLabel })) + "</span></a>" +
         "</div>" +
@@ -631,10 +623,24 @@ window.ICB = window.ICB || {};
       }).join("");
     }
     if (qa.table) {
+      /* fromBanks: the rows are ICB's bank accounts, read from the
+         payments data so this table and the Payments page cannot say
+         different things. The account name is upper-cased because
+         that is how a bank prints it on a transfer screen, and the
+         three rows used to disagree with each other about even that.
+         js/data/payments.js loads after this file's data, so the rows
+         are built here, at render time, not where the question is
+         written. */
+      var rows = qa.table.rows;
+      if (qa.table.fromBanks) {
+        rows = ((ICB.DATA.payments && ICB.DATA.payments.banks) || []).map(function (b) {
+          return [b.name.replace(/ Ltd\.$/, ""), b.accountName.toUpperCase(), b.account];
+        });
+      }
       out += '<div class="faq-table-wrap"><table class="faq-table"><thead><tr>' +
         qa.table.cols.map(function (c) { return "<th>" + esc(ICB.t(c)) + "</th>"; }).join("") +
         "</tr></thead><tbody>" +
-        qa.table.rows.map(function (row) {
+        rows.map(function (row) {
           return "<tr>" + row.map(function (cell) {
             /* A cell can hold several lines, which is how ICB lists the
                documents a product needs. They read as a list, not as a

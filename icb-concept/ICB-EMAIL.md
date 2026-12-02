@@ -1,126 +1,127 @@
-# Draft email to ICB, 23 November 2026
+# Draft email to ICB, 2 December 2026
 
-Everything in here is a question only ICB can answer. The rest of the
-page by page review is done and is on the review site; what each item
-became is set out in ICB-FEEDBACK.md, which can go across with this.
+Replaces the 23 November draft. Everything Rofel confirmed is now done
+and on the review site; the four questions at the end are the ones
+still open.
 
 Edit freely before sending. The numbering is there so people can reply
-by number and so the email can be forwarded to one department without
-the others.
+by number.
 
 ---
 
-**Subject:** ICB website: eight things we need from your side
+**Subject:** ICB website: your changes are in, and four questions
 
 Good morning Mr Sal, Rofel,
 
-We have worked through the page by page review. Most of it is done and
-live on the review site, including the things that needed the most
-care: the online claim form is gone and the nine downloadable forms
-stay, the Property page now describes all four categories instead of
-only Homeowners, bonds are on the Business page, and the nine claim
-forms now exist in Spanish as well as English.
+Thank you for turning that around so quickly, and for going back to
+Underwriting for the motor figures. Everything you confirmed is done
+and on the review site.
 
-Eight things are left, and every one of them needs something only ICB
-has. They are grouped by who can answer so this can be split up.
+**1. Spanish claim forms.** The nine Spanish PDFs have been removed.
+The claims page hands over ICB's own English forms in both languages,
+as it did before. The Spanish page still labels the button in Spanish,
+"Descargar Insured Motor Accident Form", with ICB's form name in
+English because that is the name printed on the paper. If ICB ever
+revisits this, the nine translations are kept and can be put back
+without being rewritten.
 
-**Claims**
+**2. Motor limits.** Third-Party Act now shows all three figures from
+Underwriting:
 
-1. Will the claims team accept a claim form that has been completed in
-   Spanish? The nine Spanish forms are built and on the site now. Every
-   question is a translation of a question ICB already asks, and the
-   declaration a claimant signs is printed in both languages, with
-   ICB's own English wording under the Spanish, so a claimant signs
-   under words they can read and the words ICB wrote are still on the
-   page. We would like your confirmation before these are treated as
-   the official Spanish forms.
+- Property damage, up to BZD $20,000 per incident
+- Bodily injury, up to BZD $50,000 per person per incident
+- Bodily injury, up to BZD $200,000 per incident
 
-**Motor**
+"Per claim" is now "per incident", as asked. Worth knowing that the
+same three figures already appear on the Short-Term Insurance page for
+drivers crossing at the border, taken from ICB's published limits
+earlier in the year, so the two pages now agree.
 
-2. What is the Bodily Injury limit on Third-Party Act? The Motor page
-   shows the $20,000 property damage figure beside it, and the Bodily
-   Injury line currently has to say "As described by ICB" because we do
-   not have the number. It goes in the same day you send it.
+Underwriting's note on Levels 1 to 4 also corrected something this
+page had wrong. The four level amounts and the three benefits were
+printed together as a single set of numbers, which could read as
+though medical expenses of $2,500 were a sublimit of the $300,000.
+They are two labelled blocks now: **Bodily injury, aggregate per
+policy year** for Levels 1 to 4, and **Basic Personal Accident** for
+the medical expenses, ambulance fee and death benefit.
 
-**Property and Business**
+**3. Heritage Bank.** Confirmed as correct, so the FAQ has been
+brought into line with the Payments page: the full company name and
+1560. Both pages now read the same record, so they cannot drift apart
+again.
 
-3. Could someone read the four new Property category paragraphs and
-   the new bonds block? The facts in them come from ICB's own products
-   page and ICB's own FAQ, and nothing has been added beyond that, but
-   they are paragraphs about ICB's products and they should be read by
-   the people who sell them. Five minutes each.
+**4. The kiosk and the CC Portal.** Understood. The kiosk page is
+exactly as it was and will stay that way until you come back to us.
 
-**Accounts**
+---
 
-4. What is the full Heritage Bank account number and the exact account
-   name? The FAQ shows "ICB" and "Acct #1560" while the Payments page
-   shows the full company name and "1560", and the other two banks show
-   "INSURANCE CORPORATION OF BELIZE". We have deliberately not guessed:
-   an account number is the one thing on the site where a wrong
-   character sends somebody's money to a stranger. Whatever you confirm
-   will show on both pages from one place, so they cannot drift apart
-   again.
+Four things we would like your steer on.
 
-**Branch operations**
+**1. The photography.**
 
-5. What is the WhatsApp number for Seine Bight Agency and for San
-   Estevan Agency? Those are the only two offices of the 22 with no
-   WhatsApp number published, which is why their customers have no way
-   to send a payment confirmation. You have told us both should be on
-   that list, and the two numbers are all that is missing. If the
-   agency lines at Caye Caulker, Benque Town Board, San Juan, Moro,
-   Velasquez and Bella Vista also take payment confirmations, say so
-   and they go on as well.
+Fifteen of the twenty image positions on the site carry real ICB
+material: the branch photographs, frames from the Life Happens Fast
+film, and photography from the Protect Your Investment artwork. The
+remaining five are the large banners at the top of the home page, the
+gallery and one or two interior pages, and those are designed artwork
+rather than photographs.
 
-6. Could someone send a photograph of the San Estevan office? The
-   gallery currently has the village welcome sign there, with no ICB
-   building and no ICB sign in it, which is why it is captioned as the
-   village rather than presented as a branch.
+They look good as they are, and the site will launch perfectly well
+with them. But a photograph of ICB's own people and offices in those
+positions would do more than artwork can. If there is a library we
+have not seen, or if ICB would like to commission a short shoot before
+launch, now is the moment. Tell us which positions matter most and we
+will send exact dimensions and a short brief for each.
 
-**Signs and addresses**
+**2. The San Estevan photograph.**
 
-7. Two of the branch photographs disagree with the directory and we
-   have left both as the directory has them rather than choose:
+Still the one gap in the gallery. What is there now is the village
+welcome sign, with no ICB building and no ICB sign in it, which is why
+it is captioned as the village rather than presented as a branch. A
+phone photograph of the office front taken by whoever is next in San
+Estevan would be enough.
 
-   - Orange Walk: the sign on the building reads 38 and ICB's current
-     website says #38, while the directory says #48.
-   - Moro: the sign reads MORIO AGENCY, with different contact details
-     from the directory.
+**3. Mexican Insurance: branch or ANA Seguros?**
 
-   While somebody is looking at that, a dropped map pin for Moro
-   Agency and one for Velasquez Agency would settle the last of it.
-   Both are in Santa Cruz Village, and a map search by name and street
-   can only find what Google already knows about, so two unlisted
-   agencies in one village can both land on the village itself.
+The Mexican Insurance page currently sends a visitor to ANA Seguros,
+who write the cover. The buy, coverage, claims and FAQ buttons all
+lead into ANA's own tools.
 
-**Two decisions, and one of ours**
+Is that what ICB wants, or would you rather the page encouraged a
+customer to walk into their nearest ICB branch first and have a
+representative arrange it? It changes what the page's buttons say and
+it is genuinely ICB's call, not ours.
 
-8. Three headings in the review document came through with no text
-   under them, so there was nothing for us to act on. Rofel, could you
-   fill these in:
+One thing that bears on the decision, which we raised in November and
+which is still open with ANA: ANA's quote tool decides where to send a
+customer's card details based on the web address of the page it is
+running in. On ANA's own domain it posts to their live server. From
+anywhere else, including ICB's current website today, it posts to a
+host whose name suggests a development server. That is ANA's code, not
+ours, and ICB's existing site behaves the same way, so nothing has
+changed for the worse. But if the answer to this question is "send
+them to the branch", or "send them to ANA's own website", the question
+largely goes away. If the answer is "keep it on our page", it is worth
+ANA confirming which host should receive those details.
 
-   - "Kiosk Portal is now"
-   - "Agency customers can't send their confirmation", which had only
-     the note "Only Seine Bight and San Estevan"
-   - "(include CC Portal)" beside the Resources page item
+**4. The credit card payment link on the Payments page.**
 
-   On the kiosk: we understand there may be a question about whether
-   the Benque border kiosk should stay on the website at all. If ICB
-   would rather it came off, say the word and it comes off. It is
-   currently a page of its own, reachable from the footer, from the
-   Motor Insurance page and from the home page.
+We understand the CC Portal is the payment link a customer service
+representative sends to a client who wants to pay by credit card,
+rather than a portal anyone logs in to. If that is right, our
+suggestion is to put it on the Payments page alongside the three bank
+account numbers.
 
-   On the CC Portal: our understanding is that this is the payment link
-   your customer service representatives send to a client who wants to
-   pay by credit card, rather than a portal customers log in to. If
-   that is right, the natural place for it is the Payments page, beside
-   the three bank account numbers, so a customer who would rather pay
-   by card can see that option in the same breath as the transfer
-   details. That needs Mr Sal's decision and then the link itself.
+The reasoning is simple: ICB already offers card payment and your
+representatives already send this link out. A customer who would
+rather pay by card currently has to know to ask. Showing it beside the
+other ways to pay just tells them what is already true, and it saves a
+phone call. If there is a reason the link should stay in a
+representative's hands, that is a good enough answer and we will leave
+the page as it is.
 
-Nothing on the site is waiting on anything else. Send any of these
-back one at a time and we will put them in as they arrive rather than
-waiting for the full set.
+Nothing on the site is held up by any of these four. Send them back
+one at a time and we will put them in as they arrive.
 
 Best regards,
 

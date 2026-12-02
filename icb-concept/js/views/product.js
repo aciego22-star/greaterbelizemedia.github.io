@@ -70,17 +70,33 @@ ICB.views = ICB.views || {};
     out += "</div>";
     if (item.blurb) out += '<p class="cov-blurb">' + R.esc(item.blurb) + "</p>";
 
-    if (item.limits && item.limits.length) {
-      out += '<dl class="cov-limits">' + item.limits.map(function (l) {
-        return "<div><dt>" + R.esc(l.label) + "</dt><dd>" + R.esc(l.value) + "</dd></div>";
-      }).join("") + "</dl>";
+    /* limitsLabel and levelsLabel head their block where a card
+       carries two sets of figures that are not the same kind of thing.
+       Third-Party Liability has four protection levels, which are
+       aggregate bodily injury for a policy year, and three Basic
+       Personal Accident benefits. Printed together with no labels, as
+       they were until 2 Dec 2026, the $2,500 medical expenses read as
+       a sublimit of the $300,000. */
+    function limitsBlock() {
+      if (!item.limits || !item.limits.length) return "";
+      return (item.limitsLabel ? '<p class="cov-setlabel">' + R.esc(item.limitsLabel) + "</p>" : "") +
+        '<dl class="cov-limits">' + item.limits.map(function (l) {
+          return "<div><dt>" + R.esc(l.label) + "</dt><dd>" + R.esc(l.value) + "</dd></div>";
+        }).join("") + "</dl>";
     }
-
-    if (item.levels && item.levels.length) {
-      out += '<ul class="cov-levels">' + item.levels.map(function (l) {
-        return "<li><span>" + R.esc(l.name) + "</span><strong>" + R.esc(l.value) + "</strong></li>";
-      }).join("") + "</ul>";
+    function levelsBlock() {
+      if (!item.levels || !item.levels.length) return "";
+      return (item.levelsLabel ? '<p class="cov-setlabel">' + R.esc(item.levelsLabel) + "</p>" : "") +
+        '<ul class="cov-levels">' + item.levels.map(function (l) {
+          return "<li><span>" + R.esc(l.name) + "</span><strong>" + R.esc(l.value) + "</strong></li>";
+        }).join("") + "</ul>";
     }
+    /* levelsFirst where the levels ARE the product and the limits are
+       benefits that come with it, which is Third-Party Liability:
+       leading with medical expenses of $2,500 buries the $300,000 to
+       $1,000,000 the cover is actually about. */
+    out += item.levelsFirst ? levelsBlock() + limitsBlock()
+                            : limitsBlock() + levelsBlock();
 
     if (item.flag) {
       out += '<p class="cov-flag">' + ICB.art.glyph("check") + "<span>" + R.esc(item.flag) + "</span></p>";

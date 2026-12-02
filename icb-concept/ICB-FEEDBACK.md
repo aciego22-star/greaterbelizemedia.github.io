@@ -12,12 +12,13 @@ with your document. Each one opens with where it stands:
 - **For ICB.** Needs a fact or a decision only ICB has. Nothing was
   invented to fill the gap.
 
-Thirty-seven items. Twenty-seven are done, two are partly done, and
-eight are waiting on an answer from ICB. The eight are gathered at the
-end of this file as well, so nobody has to go hunting for them.
+Thirty-seven items. Thirty are done, one is partly done, and six are
+waiting on an answer from ICB. The six are gathered at the end of this
+file as well, so nobody has to go hunting for them.
 
-Updated 23 November 2026, after Mr Sal's answer on where claim forms
-should go and a decision to build the Spanish claim forms.
+Updated 2 December 2026, after Underwriting confirmed the motor
+limits and the Heritage Bank account, and after ICB decided the claim
+forms are English only.
 
 ---
 
@@ -153,15 +154,30 @@ nothing.
 
 ## Motor Insurance page: Bodily Injury says "As described by ICB"
 
-**For ICB.**
+**Done.** Underwriting confirmed the figures on 2 December and the
+placeholder is gone.
 
-Left exactly as it is, deliberately. Your document offers "the real
-figure, or remove the line", and removing it would quietly drop a cover
-a motorist needs to know about. "As described by ICB" is poor, but it
-is honest about not having the number.
+Third-Party Act now shows all three limits:
 
-The Bodily Injury limit on Third-Party Act from the Motor department,
-and it goes in beside the $20,000 property damage figure in a minute.
+| | |
+|---|---|
+| Property damage | Up to BZD $20,000 per incident |
+| Bodily injury, per person | Up to BZD $50,000 per incident |
+| Bodily injury, per incident | Up to BZD $200,000 |
+
+"Per claim" is now "per incident" on the property damage line, as you
+asked. A quiet confirmation of those numbers: the same three already
+appear on the Short-Term Insurance page for drivers crossing at the
+border, taken from ICB's own published limits months ago. Two
+independent sources agree.
+
+Underwriting's note on Levels 1 to 4 moved something else that was
+wrong on this page. The four level amounts and the three benefits had
+been printed together as one set of numbers, which read as though
+medical expenses of $2,500 were a sublimit of the $300,000. They are
+now two labelled blocks: **Bodily injury, aggregate per policy year**
+for Levels 1 to 4, and **Basic Personal Accident** for the medical
+expenses, ambulance fee and death benefit.
 
 ## Motor Insurance page: Two different sets of cover names
 
@@ -238,36 +254,23 @@ all read it from one place.
 
 ## Claims page: There's no Spanish version of the claim forms
 
-**Done.** All nine exist in Spanish now.
+**Closed by ICB.** The nine Spanish forms were built on 23 November
+and removed on 2 December at ICB's instruction: "Claim forms are
+English only. Please remove the nine Spanish PDFs from the site."
 
-The Spanish page hands over a Spanish form and the English page an
-English one, the same way every other page on the site follows the
-language being read. The English PDFs are ICB's own files and have not
-been touched.
+They are gone from the site, and nothing links to one. ICB's own nine
+English PDFs are what both language versions of the claims page hand
+over, as they did before.
 
-Four things worth knowing about how they were made, because this is
-the one document on the site that somebody signs:
+Two things worth recording:
 
-- Every question is a translation of a question ICB actually asks.
-  Nothing was added, dropped or improved.
-- **The declarations are bilingual.** The Spanish is first and ICB's
-  own English sits underneath it in smaller type, so a claimant signs
-  under words they can read and the words ICB wrote are still on the
-  page that was signed. The same goes for the authorisation to release
-  medical and Social Security records on the motor forms, and for the
-  liability wording on the marine and public liability forms.
-- Where ICB's paper has a slip, the Spanish asks the question
-  correctly and the English PDF keeps the slip. Three of them: "TO THE
-  IS FORM" on the windscreen form, "Where did the accident occurred"
-  on public liability, and "at the state of the damage" on property.
-- ICB's form names stay in English, in the header, with the Spanish
-  name under them. A branch should recognise the document across a
-  counter whichever version is handed over.
-
-**For ICB, and it is a short one:** the claims team should confirm they
-will accept a form completed in Spanish. Rule two above is what makes
-that an easy yes rather than a legal question, since the declaration
-the claimant signs is still ICB's own in English.
+- **The button labels stay Spanish.** That was the other half of this
+  item in your review, and it still stands. The Spanish page says
+  "Descargar Insured Motor Accident Form", with ICB's form name in
+  English because that is the name printed on the paper.
+- **Nothing was thrown away.** The nine translations and the script
+  that produced them are kept in the project's history. If ICB ever
+  reverses this, restoring them is a command, not a rewrite.
 
 ## Claims page: Claim PDFs show "Microsoft Word" in the browser tab
 
@@ -473,13 +476,12 @@ reference, so ICB can match the payment to the policy.
 
 ## Payments page: The Heritage Bank account number is only 4 digits
 
-**For ICB.**
+**Done, and nothing needed changing.** Underwriting confirmed on
+2 December: "The account number 1560 is correct, and the details on
+the Payments page are right."
 
-Not touched, and should not be. A bank account number is the one thing
-on this site where a guess sends somebody's money to a stranger.
-
-Accounts needs to confirm the full Heritage number and the account
-name. The same answer fixes the FAQ item below.
+Four digits is simply what that account number is. Leaving it
+untouched while asking was the right call.
 
 ## Payments page: It makes bank transfer sound like the only way to pay
 
@@ -509,10 +511,13 @@ as the travel insurance item above.
 
 ## FAQ page: The Heritage Bank details don't match the Payments page
 
-**For ICB.**
+**Done.** The Payments page was the correct one, so the FAQ now shows
+the full company name and 1560, matching it.
 
-Same answer as the Heritage item above. Both pages will show whatever
-Accounts confirms, from one place, so they cannot drift apart again.
+Rather than correct three cells, the FAQ's bank table is now built
+from the same record the Payments page uses. The two cannot say
+different things again, because there is only one place for either of
+them to read from.
 
 ## FAQ page: "What documents do I need to apply?" uses different product names
 
@@ -587,58 +592,60 @@ was gone, but they were still in the file every page downloads. Removed.
 
 # What is still waiting on ICB
 
-Grouped by who can answer, so this can be forwarded as it is. Eight
-items, down from eleven, and three of those eight are a sentence of
-confirmation rather than work.
-
-**Claims department**
-
-1. Confirm the claims team will accept a claim form completed in
-   Spanish. The nine Spanish forms are built and on the site. The
-   declaration a claimant signs is bilingual, with ICB's own English
-   under the Spanish, which is what should make this a short yes.
-
-**Motor department**
-
-2. The Bodily Injury limit on Third-Party Act. It goes in beside the
-   $20,000 property damage figure the same day.
+Grouped by who can answer, so this can be forwarded as it is. Six
+items, down from eight.
 
 **Property and Business**
 
-3. A read of the four new Property category paragraphs and the new
+1. A read of the four new Property category paragraphs and the new
    bonds block. The facts in them are ICB's own, taken from ICB's
    products page and ICB's FAQ. The way they are put is ours, and they
    are about ICB's products, so they are worth five minutes.
 
-**Accounts**
-
-4. The full Heritage Bank account number and the account name. The FAQ
-   and the Payments page will show whatever Accounts confirms, from one
-   place, so they cannot drift apart again.
-
 **Branch operations**
 
-5. The WhatsApp number for Seine Bight Agency and for San Estevan
-   Agency, so both can go on the payment-confirmation list.
-6. A photograph of the San Estevan office. The frame there now is the
+2. The WhatsApp number for Seine Bight Agency and for San Estevan
+   Agency, so both can go on the payment-confirmation list. They are
+   the only two offices of 22 with no WhatsApp number published, which
+   is why their customers have no way to send a confirmation.
+3. A photograph of the San Estevan office. The frame there now is the
    village welcome sign, with no ICB building in it, and it is
    captioned as the village for that reason.
 
 **Whoever is nearest the signs**
 
-7. Orange Walk: is it #38, as the sign and ICB's own live site say, or
+4. Orange Walk: is it #38, as the sign and ICB's own live site say, or
    #48, as the directory says? And Moro: the sign reads MORIO AGENCY
    with different contact details from the directory. Which is right?
    An exact map pin for Moro and for Velasquez would settle the last
-   of it, since both are in Santa Cruz Village and a search by name can
-   only find what Google already knows about.
+   of it, since both are in Santa Cruz Village and a search by name
+   can only find what Google already knows about.
 
-**Rofel**
+**With ICB internally**
 
-8. Three of your headings have no text under them, so there is nothing
-   to act on: "Kiosk Portal is now"; "Agency customers can't send their
-   confirmation", which had only the update; and "(include CC Portal)"
-   beside the Resources item.
+5. The Benque border kiosk page. ICB is discussing whether it belongs
+   on the website. Left exactly as it is meanwhile, at ICB's
+   instruction.
+6. The CC Portal. Our understanding is that it is the credit card
+   payment link a customer service representative sends to a client,
+   rather than a portal anyone logs in to. If that is right, the
+   Payments page beside the three account numbers is where it belongs.
+   ICB is discussing it.
+
+---
+
+# Raised since the review
+
+Not from the page by page document, but open with ICB all the same:
+
+- **The photography.** The hero images, the banners and the
+  photographs through the site are ours or stand-ins. Which ones ICB
+  wants replaced with their own is a conversation worth having before
+  launch rather than after.
+- **Where a Mexican Insurance enquiry should go.** The page currently
+  hands a visitor to ANA Seguros, who write the cover. Whether ICB
+  would rather that visitor walked into the nearest ICB branch first
+  is ICB's call and changes what the page's buttons say.
 
 ---
 
@@ -647,9 +654,11 @@ confirmation rather than work.
 - **The motor cover names.** How the flyer's options (Third-Party Act,
   Act Plus, Levels 1 to 4, Comprehensive) map to the website's
   (Liability Only, Collision and Upsets, Comprehensive) is being taken
-  up directly rather than through this document. Until it is settled
-  the page shows both lists without claiming a relationship, and the
-  two motor rows in the FAQ documents table keep ICB's own names.
+  up directly rather than through this document. Underwriting's note
+  of 2 December gave the limits for the flyer's three, which is a step
+  towards it, but not the mapping itself. Until it is settled the page
+  shows both lists without claiming a relationship, and the two motor
+  rows in the FAQ documents table keep ICB's own names.
 
 - **Bee.** The travel insurance page it hands out does not exist, and
   it still treats the Payment Portal as a separate channel. Neither is
@@ -658,3 +667,6 @@ confirmation rather than work.
 
 - **Where a completed claim form goes.** Answered: Mr Sal would rather
   a claimant came into a branch. No claims email will be published.
+
+- **Spanish claim forms.** Built, then withdrawn by ICB on 2 December.
+  English only.
