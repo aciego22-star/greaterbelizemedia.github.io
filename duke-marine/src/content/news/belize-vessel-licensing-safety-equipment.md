@@ -5,10 +5,11 @@ excerpt: 'A licence is not just paperwork. The Belize Port Authority wants to se
 category: 'Guides'
 author: 'Duke Marine'
 seed: 'news-belize-vessel-licensing-safety'
-image: '/media/safety-kit.jpg'
+image: '/media/safety-kit-desktop.jpg'
+imageMobile: '/media/safety-kit.jpg'
 imageAlt: 'Marine safety equipment stocked at Duke Marine: a galvanized anchor, life ring buoy, signal horn, life vest, fire extinguisher, navigation light and anchor rope'
 heroImage: '/media/life/sandbar-sail.jpg'
-cardImage: '/media/safety-kit.jpg'
+cardImage: '/media/safety-kit-desktop.jpg'
 cardImageAlt: 'Marine safety equipment stocked at Duke Marine: a galvanized anchor, life ring buoy, signal horn, life vest, fire extinguisher, navigation light and anchor rope'
 series: 'Duke Marine On the Water Guide'
 seriesPart: 4

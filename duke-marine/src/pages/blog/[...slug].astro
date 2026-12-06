@@ -33,6 +33,19 @@ const cover = post.data.image ?? '/media/life/wahoo-catch.jpg';
 const coverAlt = post.data.imageAlt ?? 'A wahoo landed on a fishing trip off Belize';
 const coverPosition = post.data.imagePosition ?? 'center';
 const coverSize = await intrinsicSize(cover);
+// Optional upright cut of the cover for phones. Both sizes are measured so
+// each candidate reserves its own box and neither orientation shifts the page.
+const coverMobile = post.data.imageMobile;
+const coverMobileSize = coverMobile ? await intrinsicSize(coverMobile) : null;
+
+// Thumbnails for the "more from the blog" strip, measured for the same reason
+// as the cover: without real dimensions the strip collapses and then jumps as
+// each picture arrives.
+const moreSizes = new Map<string, { width: number; height: number } | null>();
+for (const p of more) {
+  const src = p.data.cardImage ?? p.data.image;
+  if (src && !moreSizes.has(src)) moreSizes.set(src, await intrinsicSize(src));
+}
 
 // SEO overrides fall back to the article title and excerpt.
 const seoTitle = post.data.seoTitle ?? post.data.title;
@@ -92,14 +105,26 @@ const prevInSeries = seriesPosts.find((p) => (p.data.seriesPart ?? 0) === (part 
 
     {!post.data.hideCover && (
       <div class="article__cover container">
-        <img
-          src={cover}
-          alt={coverAlt}
-          class="article__cover-img"
-          width={coverSize?.width}
-          height={coverSize?.height}
-          loading="lazy"
-        />
+        <picture>
+          {coverMobile && (
+            <source
+              media="(max-width: 640px)"
+              srcset={coverMobile}
+              width={coverMobileSize?.width}
+              height={coverMobileSize?.height}
+            />
+          )}
+          <img
+            src={cover}
+            alt={coverAlt}
+            class="article__cover-img"
+            width={coverSize?.width}
+            height={coverSize?.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
     )}
 
@@ -147,6 +172,8 @@ const prevInSeries = seriesPosts.find((p) => (p.data.seriesPart ?? 0) === (part 
                       src={p.data.cardImage ?? p.data.image}
                       alt={(p.data.cardImage ? p.data.cardImageAlt : undefined) ?? p.data.imageAlt ?? ""}
                       class="mpost__img"
+                      width={moreSizes.get(p.data.cardImage ?? p.data.image ?? '')?.width}
+                      height={moreSizes.get(p.data.cardImage ?? p.data.image ?? '')?.height}
                       style={p.data.imagePosition ? `object-position:${p.data.imagePosition}` : undefined}
                       loading="lazy"
                     />
