@@ -4,23 +4,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Media from '../../components/Media.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import sharp from 'sharp';
-import { fileURLToPath } from 'node:url';
-
-/**
- * Intrinsic size of a picture in public/, read at build time. The cover is
- * shown whole rather than cropped, so the page needs the real proportions in
- * order to reserve the right space before the image arrives.
- */
-async function intrinsicSize(publicPath: string) {
-  try {
-    const file = fileURLToPath(new URL(`../../../public${publicPath}`, import.meta.url));
-    const { width, height } = await sharp(file).metadata();
-    return width && height ? { width, height } : null;
-  } catch {
-    return null;
-  }
-}
+// Intrinsic size of the cover, read at build time. The cover is shown whole
+// rather than cropped, so the page needs the real proportions in order to
+// reserve the right space before the image arrives.
+import { intrinsicSize } from '../../lib/image-size';
 
 export async function getStaticPaths() {
   const posts = await getCollection('news');

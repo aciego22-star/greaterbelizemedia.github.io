@@ -5,20 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import Media from '../../components/Media.astro';
 import Icon from '../../components/Icon.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import sharp from 'sharp';
-import { fileURLToPath } from 'node:url';
-
-/** Intrinsic size of a picture in public/, read at build time, so a card can
- *  reserve the right space for a photograph it is going to show whole. */
-async function intrinsicSize(publicPath: string) {
-  try {
-    const file = fileURLToPath(new URL(`../../../public${publicPath}`, import.meta.url));
-    const { width, height } = await sharp(file).metadata();
-    return width && height ? { width, height } : null;
-  } catch {
-    return null;
-  }
-}
+import { intrinsicSize } from '../../lib/image-size';
 
 // Pinned articles hold the top of the list, then everything else newest
 // first. Without this a notice that still matters is pushed down by the
