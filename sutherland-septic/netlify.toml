@@ -71,3 +71,7 @@
   from = "/blog/commercial-septic-care"
   to = "/blog-commercial-septic-care.html"
   status = 200
+[[redirects]]
+  from = "/blog/holiday-septic-care"
+  to = "/blog-holiday-septic-care.html"
+  status = 200
