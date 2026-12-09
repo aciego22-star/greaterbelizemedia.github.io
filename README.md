@@ -212,6 +212,34 @@ uses. No email address is ever guessed or constructed, and nothing is sent.
 | MCS-150 filed within 24 months | `--months 24` | biases toward carriers still operating |
 | drivers per truck | `--max-drivers-per-unit 3` | drops non-trucking businesses (a water utility with 2 trucks and 10 drivers) while keeping real team-driver carriers |
 | hard driver cap | `--max-drivers` (off) | strictest owner-operator reading |
+| registration year | `--added-from` / `--added-to` (off) | targets newly started carriers |
+| phone published | `--require-phone` (off) | guarantees a way to make contact |
+
+### Registration date is not the filing date
+
+`--added-from` / `--added-to` filter on **`add_date`**, when the carrier first
+entered the federal register — the closest thing the data has to when the
+business started. That is a different field from `mcs150_date`, and confusing
+the two inverts the result:
+
+| Carrier | `add_date` | `mcs150_date` |
+|---|---|---|
+| `JOSE O HIDALGO` | 2002 | 2025 |
+| `LUV1 TRANSPORT LLC` | 2026 | never filed |
+
+Filtering on the filing date would keep the 24-year-old business and throw away
+the brand-new one. So when targeting new carriers, pass `--months 0` to switch
+the filing-date filter off — a carrier registered this year may not have filed
+at all yet:
+
+```bash
+python3 fmcsa.py CA --city "LOS ANGELES" \
+  --added-from 2025 --added-to 2026 --months 0 \
+  --require-phone --single-file
+```
+
+`--single-file` writes one combined list instead of splitting it; the
+`Email Type` column still shows which carriers own a domain.
 
 ### Two data quirks worth knowing
 
@@ -221,8 +249,14 @@ uses. No email address is ever guessed or constructed, and nothing is sent.
   date comparison in the query would silently return nonsense. Recency is
   filtered in Python instead.
 
-The portal throttles anonymous callers (HTTP 429). The tool backs off and
-retries; a free Socrata app token in `SOCRATA_APP_TOKEN` lifts the limit.
+The portal throttles anonymous callers (HTTP 429) quite aggressively. The
+tool backs off and retries, and a year range is pushed into the query so a
+narrow slice downloads only the carriers it needs. Carriers are fetched
+first and the status lookup then asks about only those DOT numbers, in
+batches, rather than paging a whole city's census. If the status dataset
+cannot be reached the run keeps its prospects and says so, rather than
+discarding them all. A free Socrata app token in `SOCRATA_APP_TOKEN` lifts
+the rate limit and is worth setting for repeated runs.
 
 ### Checking the tool still works
 
@@ -230,7 +264,7 @@ retries; a free Socrata app token in `SOCRATA_APP_TOKEN` lifts the limit.
 python3 fmcsa.py --self-test
 ```
 
-runs 66 offline checks of the email classification, website derivation,
+runs 91 offline checks of the email classification, website derivation,
 date parsing, fleet-size filters, status handling and de-duplication.
 
 ---
