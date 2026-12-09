@@ -10,6 +10,21 @@ static host can serve it.
 
 writes `dist/site`. That is the website. Drag that folder onto Netlify.
 
+### After every deploy, check the assistant
+
+    node check/assistant.js
+
+Thirty seconds, and it is the one thing that cannot be checked before
+deploying, because Talk to Bee works through a forwarding rule in
+`_redirects` and only the host acts on that file.
+
+On 9 December 2026 the supplier moved their stylesheets and scripts to
+a new path prefix. The frame is served from ICB's own address, so
+those paths pointed at ICB's site, 62 of them 404'd, and the chat
+rendered as an unstyled page. ICB noticed before we did. This check
+asks the only question worth asking, does the chat work, and if it
+fails it names the path prefix that needs forwarding.
+
 ### Claim forms
 
 The nine PDFs in `assets/forms` are ICB's own files and are dropped in

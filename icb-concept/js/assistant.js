@@ -165,8 +165,45 @@ window.ICB = window.ICB || {};
       setTimeout(function () { resolve(false); }, GIVE_UP);
     });
     var probe = fetch(SRC, { cache: "no-store" })
-      .then(function (res) { return !!res && res.ok; }, function () { return false; });
+      .then(function (res) {
+        if (!res || !res.ok) return false;
+        return res.text().then(assetsResolve, function () { return true; });
+      }, function () { return false; });
     return Promise.race([probe, giveUp]);
+  }
+
+  /* A healthy 200 on the frame's HTML is not the same as a working
+     assistant, which is what 9 Dec 2026 taught us.
+
+     The supplier moved their stylesheets and scripts to root-absolute
+     paths that day. The frame is served from this site's own address,
+     so "root" means this site, and all 62 of them 404'd. The HTML
+     still came back 200, reachable() was satisfied, the panel framed
+     it, and Rofel at ICB opened a chat that was a giant bee and the
+     words "ICB Assist" on an unstyled page. The forwarding rule for
+     the new prefix is in _redirects now and the chat is back.
+
+     This is the general form of that failure. It reads the HTML the
+     supplier just served, takes the first script it asks for, and
+     checks that this site will actually serve it. If the supplier
+     moves their paths again, the panel says the assistant cannot be
+     reached and offers ICB's contact page, which is the honest
+     answer, instead of framing the wreckage.
+
+     Deliberately hard to trigger by accident. Only an explicit "this
+     is not here" counts: a network error, a timeout, an odd status, a
+     page with no root-absolute script, all pass. The cost of a false
+     positive is an assistant switched off for no reason, so anything
+     short of a clear 404 gets the benefit of the doubt. A Range
+     header asks for one byte, so this reads a status rather than
+     downloading a script. */
+  function assetsResolve(html) {
+    var m = /<script[^>]+src="(\/[^"]+)"/i.exec(String(html || ""));
+    if (!m || m[1].indexOf("/assistant/") === 0) return true;
+    return fetch(m[1], { cache: "no-store", headers: { Range: "bytes=0-0" } })
+      .then(function (res) {
+        return !(res.status === 404 || res.status === 403 || res.status === 410);
+      }, function () { return true; });
   }
 
   function createFrame() {
