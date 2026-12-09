@@ -1,8 +1,9 @@
 # Prospecting tools
 
-Two command-line tools that use the Google Places API (New) to build sales
-prospect lists. Both read the API key from the `GOOGLE_PLACES_API_KEY`
-environment variable — the key is never stored in any file here.
+Command-line tools that build sales prospect lists. Modes 1–3 use the Google
+Places API (New) and read the API key from the `GOOGLE_PLACES_API_KEY`
+environment variable — the key is never stored in any file here. Mode 4 uses
+free federal data and needs no key at all.
 
 ## Setup (once)
 
@@ -14,7 +15,7 @@ export GOOGLE_PLACES_API_KEY="your-key-here"
 On Windows, use `setx GOOGLE_PLACES_API_KEY "your-key-here"` once, then open a
 new Command Prompt.
 
-Keep `places_search.py` in the same folder as the two tools — both import it.
+Keep `places_search.py` in the same folder as the other tools — they all import it.
 
 ---
 
@@ -158,8 +159,103 @@ handling and page-comparison logic.
 
 ---
 
+## Mode 4 — `fmcsa.py`: owner-operated trucking companies
+
+Finds small trucking carriers from the public FMCSA motor carrier census.
+Uses **no Google API quota** — the federal data is free.
+
+```bash
+python3 fmcsa.py CA                          # whole state, default slice
+python3 fmcsa.py CA --city BAKERSFIELD       # one city
+python3 fmcsa.py CA --max-units 1            # strictly one-truck carriers
+python3 fmcsa.py CA --max-drivers 2          # strictest owner-operator reading
+python3 fmcsa.py --self-test                 # offline check of the logic
+```
+
+### Why not Places for this
+
+Google Places has no concept of ownership structure or fleet size, and a
+one-truck carrier usually has no storefront, no Google Business Profile and a
+residential address. Searching Places for "trucking company" returns brokers,
+big fleets, repair shops and CDL schools — not owner-operators.
+
+The FMCSA census carries the field Places lacks: **power units (trucks) and
+driver count**. One truck and one driver is the working definition of an
+owner-operator.
+
+### How a prospect is qualified
+
+Neither census dataset has a website field, so the **email domain** stands in
+for one — no crawling and no API calls:
+
+| Email | Reading | Target |
+|---|---|---|
+| gmail / yahoo / hotmail / none | no business domain, so no website | **new build** |
+| the carrier's own domain | owns a domain, so probably has a site | **rebuild** |
+
+The rebuild file carries a `Website` column derived from that domain, so it
+feeds straight into mode 3:
+
+```bash
+python3 site_age.py --input prospects_trucking_CA_LOS_ANGELES_has_domain.csv
+```
+
+A website is only ever derived from a domain the carrier demonstrably already
+uses. No email address is ever guessed or constructed, and nothing is sent.
+
+### Filters applied
+
+| Filter | Default | Why |
+|---|---|---|
+| `status_code='A'` | on | the census marks roughly a third of records inactive |
+| 1–3 power units | on | the owner-operator fleet size |
+| MCS-150 filed within 24 months | `--months 24` | biases toward carriers still operating |
+| drivers per truck | `--max-drivers-per-unit 3` | drops non-trucking businesses (a water utility with 2 trucks and 10 drivers) while keeping real team-driver carriers |
+| hard driver cap | `--max-drivers` (off) | strictest owner-operator reading |
+
+### Two data quirks worth knowing
+
+* Numeric fields are stored as **text**, so the queries cast them
+  (`nbr_power_unit::number`) or the portal rejects the comparison.
+* `mcs150_date` is **text in `DD-MON-YY` form** (`12-FEB-26`), not a date, so a
+  date comparison in the query would silently return nonsense. Recency is
+  filtered in Python instead.
+
+The portal throttles anonymous callers (HTTP 429). The tool backs off and
+retries; a free Socrata app token in `SOCRATA_APP_TOKEN` lifts the limit.
+
+### Checking the tool still works
+
+```bash
+python3 fmcsa.py --self-test
+```
+
+runs 66 offline checks of the email classification, website derivation,
+date parsing, fleet-size filters, status handling and de-duplication.
+
+---
+
 ## Cost
 
-Both tools request only four fields (name, address, phone, website), which keeps
-every search in the cheapest Places API billing tier. A search costs a fraction
-of a cent; a run of about 60 results costs a few cents.
+Modes 1–3 request only four fields (name, address, phone, website). Two of
+those — `nationalPhoneNumber` and `websiteUri` — are **Enterprise trigger
+fields**, and a field mask is billed at the highest tier it touches, so these
+searches bill as **Places API Text Search Enterprise**:
+
+| SKU | Free per month | Per 1,000 after that |
+|---|---|---|
+| Text Search Essentials (IDs only) | unlimited | free |
+| Text Search Pro | 5,000 | $32.00 |
+| **Text Search Enterprise** ← our field mask | **1,000** | **$35.00** |
+
+Free allowances are per SKU, per month; the old $200 monthly credit was
+replaced by them. So the headroom is **1,000 requests a month, then about
+$0.035 each**. One city/vertical search uses about 3 requests (Google caps Text
+Search near 60 results however many pages are requested), which is roughly
+**330 free searches a month**.
+
+Dropping `nationalPhoneNumber` and `websiteUri` from the field mask would move
+these searches to a cheaper tier — but mode 1 needs `websiteUri` to tell who
+has no website, so the Enterprise tier is the cost of the question.
+
+**Mode 4 costs nothing.** FMCSA data is free and has no per-request charge.
