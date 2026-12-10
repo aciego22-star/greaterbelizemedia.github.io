@@ -163,7 +163,11 @@ ICB.DATA.locations = [
     town: "San Estevan Village",
     address: "San Estevan Village",
     phones: [{ display: "+501 322-0659", tel: "+5013220659" }],
-    whatsapps: [],
+    /* Supplied by ICB 7 Dec 2026, with Seine Bight's. These were the
+       only two offices of 22 with no WhatsApp published, which is why
+       their customers had no way to send a payment confirmation. ICB
+       confirmed both lines take receipts. */
+    whatsapps: [{ display: "+501 610-0410", wa: "5016100410", receipt: true }],
     email: "icb_sanestevan@icbinsurance.com",
     mapQuery: "Insurance Corporation of Belize, San Estevan Village, Orange Walk District, Belize",
     map: { x: 128.0, y: 139.3 },
@@ -360,7 +364,8 @@ ICB.DATA.locations = [
     town: "Seine Bight Village",
     address: "Main Street, Seine Bight Village",
     phones: [{ display: "+501 523-3555", tel: "+5015233555" }],
-    whatsapps: [],
+    /* Supplied by ICB 7 Dec 2026. See the note on San Estevan. */
+    whatsapps: [{ display: "+501 679-4999", wa: "5016794999", receipt: true }],
     email: "icb_seinebight@icbinsurance.com",
     mapQuery: "Insurance Corporation of Belize, Main Street, Seine Bight Village, Stann Creek District, Belize",
     map: { x: 149.0, y: 374.4 },

@@ -241,8 +241,8 @@ ICB.DATA = ICB.DATA || {};
         { k: { en: "Hurricane warning", es: "Hurricane warning" }, v: { en: "Hurricane conditions are expected in the named area within 24 hours. Finish every preparation and leave a dangerous or low lying place as soon as you can.", es: "Se esperan condiciones de huracán en la zona indicada dentro de 24 horas. Termine todos los preparativos y salga cuanto antes de un lugar peligroso o bajo." } }
       ] },
       { type: "note", text: {
-        en: "If a storm has damaged your property, start your claim with the Property Claim Form, or the Property Catastrophe Claim Form where ICB has told you to use it. Both can be filled in on this site.",
-        es: "Si una tormenta dañó su propiedad, inicie su reclamo con el Property Claim Form, o el Property Catastrophe Claim Form donde ICB le haya indicado usarlo. Ambos se pueden llenar en este sitio."
+        en: "If a storm has damaged your property, start your claim with the Property Claim Form, or the Property Catastrophe Claim Form where ICB has told you to use it. Both can be downloaded from the Claims page.",
+        es: "Si una tormenta dañó su propiedad, inicie su reclamo con el Property Claim Form, o el Property Catastrophe Claim Form donde ICB le haya indicado usarlo. Ambos se pueden descargar desde la página de Reclamos."
       } }
     ]
   };
@@ -285,8 +285,8 @@ ICB.DATA = ICB.DATA || {};
         { en: "A building should be fitted with fire extinguishers, sprinkler systems and smoke detectors.", es: "Un edificio debe contar con extintores, sistemas de rociadores y detectores de humo." }
       ] },
       { type: "note", text: {
-        en: "If fire has damaged your property, start your claim with the Property Claim Form, which can be filled in on this site.",
-        es: "Si un incendio dañó su propiedad, inicie su reclamo con el Property Claim Form, que se puede llenar en este sitio."
+        en: "If fire has damaged your property, start your claim with the Property Claim Form, which you can download from the Claims page.",
+        es: "Si un incendio dañó su propiedad, inicie su reclamo con el Property Claim Form, que puede descargar desde la página de Reclamos."
       } }
     ]
   };

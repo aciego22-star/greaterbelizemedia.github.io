@@ -768,10 +768,19 @@ button {
 .hero-slider.is-film-holding .hero-progress button .bar::after { animation-play-state: paused; }
 
 /* Restrained overlays: gradients only, never boxes over the media. */
+/* The scrim holds the copy column off the photograph.
+
+   The middle stop was added on 10 Dec 2026. ICB read slide 1 on a
+   desktop and could "barely read 'care about, and the road ahead'":
+   the lead wraps to about 57% of the slide, the old gradient was down
+   to roughly 0.14 opacity by then, and the headquarters roof behind it
+   is almost white. It holds 0.34 across that span now and still clears
+   by 76%, so the right quarter of every photograph is untouched. */
 .hero-scrim {
   position: absolute; inset: 0;
   background:
-    linear-gradient(78deg, rgba(6, 6, 7, 0.84) 0%, rgba(6, 6, 7, 0.6) 34%, rgba(6, 6, 7, 0) 64%),
+    linear-gradient(78deg, rgba(6, 6, 7, 0.88) 0%, rgba(6, 6, 7, 0.72) 36%,
+                    rgba(6, 6, 7, 0.34) 58%, rgba(6, 6, 7, 0) 76%),
     linear-gradient(0deg, rgba(6, 6, 7, 0.62) 0%, rgba(6, 6, 7, 0) 40%);
 }
 .hero-slide h2, .hero-slide .hero-lead { text-shadow: 0 1px 14px rgba(6, 6, 7, 0.45); }
@@ -4908,6 +4917,29 @@ body.sheet-open .bee { display: none; }
     object-fit: contain;
     object-position: center center;
     padding: 0;
+  }
+  /* No scrim over the poster.
+
+     ICB, 7 Dec 2026: on a computer the artwork "gets pushed to the
+     right and faded out, so you lose the Liabilities panel and the
+     'By Land, Sea or Air' line. On a phone it looks great."
+
+     The scrim on this slide is a CHILD of the media column, not a
+     layer over the whole slide, so it has only ever covered the
+     poster. Measured: the slide is 1440 wide and the scrim's box runs
+     947 to 1440, exactly the column. Its bottom-up gradient lays up
+     to 0.9 of near-white across the bottom third of that box, which
+     is precisely where the poster keeps its strapline and the ICB
+     logo.
+
+     It is doing no work either. This slide is --light: dark copy on a
+     pale ground, legible with nothing behind it, and the copy sits on
+     the other side of the slide from this element in any case.
+
+     Below 769px the two stack and the mobile scrim rules apply
+     instead, which is why the phone has looked right throughout. */
+  .hero-slide--light .hero-media--contain .hero-scrim {
+    display: none;
   }
 }
 

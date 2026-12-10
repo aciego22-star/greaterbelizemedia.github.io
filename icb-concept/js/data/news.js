@@ -60,6 +60,19 @@ ICB.DATA.news = {
          other four on 7 Nov; the site carries all nine, so the article
          says nine. */
       id: "icb-belize-new-website-launch",
+      /* LAUNCH DAY: THIS DATE IS A PLACEHOLDER. ICB asked on 7 Dec 2026
+         for the real launch date "once we have it", and nobody has set
+         one yet. Change all four values below together, in the same
+         edit, or the printed date and the date search engines read will
+         disagree:
+
+             published   the sort key
+             text.en     what the page prints
+             text.es     the same in Spanish
+             iso         what the structured data publishes
+
+         DEPLOY.md lists this as the first of the launch-day switches,
+         beside the one that lets Google index the site. */
       launchDay: true,
       published: "2026-11-23",
       dated: {
@@ -69,8 +82,8 @@ ICB.DATA.news = {
       },
       category: { en: "Company News", es: "Noticias corporativas" },
       title: {
-        en: "ICB launches a new website with Bee, online claim forms and branch WhatsApp",
-        es: "ICB estrena su sitio web con Bee, formularios de reclamo en línea y WhatsApp por sucursal"
+        en: "ICB launches a new website with Bee, downloadable claim forms and branch WhatsApp",
+        es: "ICB estrena su sitio web con Bee, formularios de reclamo descargables y WhatsApp por sucursal"
       },
       seoTitle: {
         en: "New ICB Belize website, Bee, claims and branch WhatsApp",
@@ -459,7 +472,7 @@ ICB.DATA.news = {
            that goes first: this article is the story, and the page is
            where somebody actually buying it should end up. */
         { type: "actions", items: [
-          { label: { en: "Short-Term Insurance", es: "Short-Term Insurance" }, href: "#/insurance/motor/visitors" },
+          { label: { en: "Tourist Short-Term Motor Insurance", es: "Tourist Short-Term Motor Insurance" }, href: "#/insurance/motor/visitors" },
           { label: { en: "Call +501 823-2319", es: "Llamar al +501 823-2319" }, href: "tel:+5018232319" },
           { label: { en: "WhatsApp +501 613-0548", es: "WhatsApp +501 613-0548" }, wa: "5016130548" },
           { label: { en: "ICB's short-term motor insurance guide", es: "Guía de ICB sobre el seguro de corta duración" },

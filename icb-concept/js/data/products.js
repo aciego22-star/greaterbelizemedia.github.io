@@ -33,11 +33,11 @@
      the image files were not supplied. Their CONTENT is reproduced below.
      If ICB wants the artwork itself on the page, drop the files in
      assets/img/campaign/ and add them to js/data/images.js.
-   - Confirm how the Motor flyer's options (Third-Party Act, Third-Party
-     Act Plus, Liability Levels 1-4, Comprehensive) relate to the website's
-     Liability Only / Collision and Upsets / Comprehensive classification.
-     Until ICB confirms, the two are presented separately and no
-     relationship between them is implied.
+   - SETTLED 7 Dec 2026. The Motor flyer's options and the website's
+     old classification were two lists nobody had mapped. ICB's answer:
+     Liability Only is Third-Party Act under another name, and
+     Collision and Upsets is not a cover they offer. One list now, in
+     ICB's words, in the motor entry's covers.
    ========================================================================== */
 window.ICB = window.ICB || {};
 ICB.DATA = ICB.DATA || {};
@@ -129,8 +129,8 @@ ICB.DATA.products = [
         {
           name: "Home Owners",
           blurb: {
-            en: "The home you own and live in, and what you keep inside it. This is the category ICB describes in the most detail, and the three levels of cover it publishes are set out in the next section, from fire, lightning and explosion at the narrowest to householder's all-risk at the broadest. The middle level is the one written with Belize weather in mind, because it names major catastrophic events. Contents such as furniture, appliances and electronics can be covered alongside the building, depending on the policy selected.",
-            es: "La vivienda que usted posee y habita, y lo que guarda dentro. Es la categoría que ICB describe con más detalle, y los tres niveles de cobertura que publica aparecen en la siguiente sección, desde Fire, Lightning & Explosion en el más acotado hasta Householder's All-Risk en el más amplio. El nivel intermedio es el pensado para el clima de Belice, porque nombra los eventos catastróficos mayores. El contenido, como muebles, electrodomésticos y equipos electrónicos, puede cubrirse junto con el inmueble, según la póliza que se elija."
+            en: "The home you own and live in, and what you keep inside it. This is the category ICB describes in the most detail, and the three levels of cover we offer are set out in the next section, from fire, lightning and explosion at the narrowest to householder's all-risk at the broadest. The middle level is the one written with Belize weather in mind, because it names major catastrophic events. Contents such as furniture, appliances and electronics can be covered alongside the building, depending on the policy selected.",
+            es: "La vivienda que usted posee y habita, y lo que guarda dentro. Es la categoría que ICB describe con más detalle, y los tres niveles de cobertura que ofrecemos aparecen en la siguiente sección, desde Fire, Lightning & Explosion en el más acotado hasta Householder's All-Risk en el más amplio. El nivel intermedio es el pensado para el clima de Belice, porque nombra los eventos catastróficos mayores. El contenido, como muebles, electrodomésticos y equipos electrónicos, puede cubrirse junto con el inmueble, según la póliza que se elija."
           }
         },
         {
@@ -209,7 +209,10 @@ ICB.DATA.products = [
     route: "#/insurance/motor",
     name: "Motor Insurance",
     kicker: { en: "For every vehicle on Belizean roads", es: "Para cada vehículo en las carreteras de Belice" },
-    short: { en: "Liability Only, Collision and Upsets, and Comprehensive cover for personal and commercial vehicles.", es: "Vehículos personales y comerciales, con tres coberturas: Liability Only, Collision and Upsets, Comprehensive." },
+    /* ICB, 7 Dec 2026: "The Motor card still mentions Collision and
+       Upsets. We don't offer that cover, so please take it out." The
+       English wording below is theirs. */
+    short: { en: "Third-party, Act Plus, Levels 1 to 4 and Comprehensive cover for personal and commercial vehicles.", es: "Vehículos personales y comerciales, con cuatro coberturas: Third-Party Act, Act Plus, Levels 1 to 4, Comprehensive." },
     standfirst: { en: "Protection for the road ahead.", es: "Protección para el camino por delante." },
     quote: true,
 
@@ -222,7 +225,7 @@ ICB.DATA.products = [
       heading: { en: "Visiting Belize with a vehicle?", es: "¿Visita Belice con un vehículo?" },
       body: { en: "ICB sells short-term third-party cover by the day, the week or the month, online and at their kiosk at the Benque Viejo border crossing with Guatemala.",
               es: "ICB vende cobertura ante terceros de corta duración por día, por semana o por mes, en línea y en su quiosco en el paso fronterizo de Benque Viejo con Guatemala." },
-      label: { en: "Short-Term Insurance", es: "Short-Term Insurance" },
+      label: { en: "Tourist Short-Term Motor Insurance", es: "Tourist Short-Term Motor Insurance" },
       href: "#/insurance/motor/visitors"
     },
 
@@ -238,10 +241,10 @@ ICB.DATA.products = [
        reproduced exactly. They are presented as the ceiling a policy may
        respond up to, never as an amount that will be paid.
 
-       These options are deliberately NOT mapped onto the website's
-       Liability Only / Collision and Upsets / Comprehensive list below:
-       how the two relate is not published, and guessing would be an
-       invention about what someone is buying. */
+       These are the same four covers the list below names, which has
+       been true since 7 Dec 2026 and was not before: the page used to
+       carry a second, unmapped classification. See the note on covers
+       below. The limits here come from ICB Underwriting, 2 Dec. */
     coverageOptions: {
       title: { en: "Motor coverage options highlighted by ICB.", es: "Opciones de cobertura de Motor que destaca ICB." },
       sub: { en: "Figures below are ICB's protection levels. A limit is the most a policy may respond with, not an amount paid on every claim.", es: "Las cifras siguientes son los niveles de protección de ICB. Un límite es lo máximo que puede responder una póliza, no un monto que se pague en cada reclamo." },
@@ -310,7 +313,18 @@ ICB.DATA.products = [
     },
 
     /* ICB's published website classification, kept exactly as it is. */
-    covers: ["Liability Only", "Collision and Upsets", "Comprehensive"],
+    /* THE TWO SETS OF MOTOR NAMES ARE NOW ONE SET.
+
+       This page used to carry two lists that nobody at ICB had ever
+       mapped to each other: the flyer's (Third-Party Act, Act Plus,
+       Levels 1 to 4, Comprehensive) and the website's (Liability
+       Only, Collision and Upsets, Comprehensive). ICB's review of
+       4 Nov flagged it, and the answer arrived on 7 Dec: Collision
+       and Upsets is not a cover ICB offers, and Liability Only is
+       another name for Third-Party Act. So there is one list, and
+       this is it, in ICB's own words. */
+    covers: ["Third-Party Act (Liability Only)", "Third-Party Act Plus",
+             "Third-Party Liability, Levels 1 to 4", "Comprehensive"],
     coversLabel: { en: "Types of cover", es: "Tipos de cobertura" },
     availableFor: ["Personal Vehicles", "Commercial Vehicles", "Taxis & Buses", "Heavy Duty Vehicles"],
 

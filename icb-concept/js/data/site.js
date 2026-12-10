@@ -186,7 +186,7 @@ ICB.DATA.site = {
        #/insurance/mexican/quote. This address is now only a fallback
        for a pathway that names no destination of its own. */
     mexicanInsurance: "https://www.icbinsurance.com/ana-seguros-quote",
-    /* Short-Term Insurance for visiting drivers. These two are ICB's
+    /* Tourist Short-Term Motor Insurance for visiting drivers. These two are ICB's
        own: shortTermBuy is the system that sells and takes payment for
        it, shortTermGuide is the page explaining the cover and the six
        steps. Both were read on 8 Nov 2026 and are set out at
@@ -254,7 +254,7 @@ ICB.DATA.site = {
              visiting drivers at the border to be reachable from the
              footer. Its name is ICB's, so it stays in English in both
              languages like every other product name here. */
-          { label: "Short-Term Insurance", href: "#/insurance/motor/visitors" },
+          { label: "Tourist Short-Term Motor Insurance", href: "#/insurance/motor/visitors" },
           { label: "Marine Hull Insurance", href: "#/insurance/marine" },
           { label: "Cargo Insurance", href: "#/insurance/cargo" },
           { label: "Liability & Miscellaneous", href: "#/insurance/liability" },

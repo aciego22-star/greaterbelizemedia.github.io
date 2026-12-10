@@ -28,7 +28,10 @@ ICB.DATA.resources = {
   official: [
     {
       label: { en: "Claims forms", es: "Formularios de reclamo" },
-      description: { en: "The Insured Motor Accident, Claimant Motor Accident, Property, Marine and Hurricane forms, straight from ICB.", es: "Los formularios Insured Motor Accident, Claimant Motor Accident, Property, Marine y Hurricane, directamente de ICB." },
+      /* Named five of them until 7 Dec 2026, when there had been nine
+         since 7 Nov. ICB's suggestion, and the right one: do not keep
+         a list here in step with a list on the claims page. */
+      description: { en: "All of ICB's claim forms.", es: "Todos los formularios de reclamo de ICB." },
       route: "#/claims@forms",
       glyph: "document"
     },
@@ -44,12 +47,10 @@ ICB.DATA.resources = {
       route: "#/insurance/mexican/quote",
       glyph: "border"
     },
-    {
-      label: { en: "Mexican Insurance through ANA Seguros", es: "Mexican Insurance a través de ANA Seguros" },
-      description: { en: "Buy Now, View Coverage, Claims and FAQs from ANA Seguros.", es: "Buy Now, View Coverage, Claims y FAQs de ANA Seguros." },
-      hrefKey: "mexicanInsurance",
-      glyph: "border"
-    }
+    /* A third card here sent visitors to the old site for Mexican
+       Insurance. Removed 7 Dec 2026 at ICB's instruction: the quote
+       card above it already covers the same ground and stays on this
+       site. Do not add an off-site card back without asking them. */
   ],
 
   /* Safety material ICB publishes. It used to be a pair of cards that

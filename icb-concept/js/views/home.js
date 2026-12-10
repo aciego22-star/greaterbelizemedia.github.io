@@ -25,7 +25,7 @@ ICB.views = ICB.views || {};
        1. ICB headquarters photograph
        2. "By land, sea or air, ICB is there" campaign artwork
        3. What's New at ICB
-       4. Short-Term Insurance at the Benque Viejo border kiosk
+       4. Tourist Short-Term Motor Insurance at the Benque Viejo border kiosk
        5. The ICB film
 
      After that the carousel may cycle, and the visitor may jump around;
@@ -127,7 +127,7 @@ ICB.views = ICB.views || {};
       actions: []
     },
     {
-      /* Short-Term Insurance at the border, added 8 Nov 2026 at ICB's
+      /* Tourist Short-Term Motor Insurance at the border, added 8 Nov 2026 at ICB's
          request and placed here, straight after What's New, because
          that is where they asked for it.
 
@@ -157,11 +157,11 @@ ICB.views = ICB.views || {};
       srcMid: "assets/img/heroes/icb-kiosk-mid.webp",
       srcStack: "assets/img/heroes/icb-kiosk-stack.webp",
       alt: { en: "The yellow and blue Insurance Corporation of Belize kiosk at the Benque Viejo border crossing", es: "El quiosco amarillo y azul de Insurance Corporation of Belize en el paso fronterizo de Benque Viejo" },
-      eyebrow: "Short-Term Insurance",
+      eyebrow: "Tourist Short-Term Motor Insurance",
       title: { en: "Driving into Belize? Insured at the border.", es: "\u00bfEntra a Belice conduciendo? Asegurado en la frontera." },
       lead: { en: "Third-party cover for a visiting vehicle, by the day, the week or the month. Online, or at the Benque Viejo crossing.", es: "Cobertura ante terceros para un veh\u00edculo visitante, por d\u00eda, por semana o por mes. En l\u00ednea, o en el paso de Benque Viejo." },
       actions: [
-        { label: { en: "Short-Term Insurance", es: "Short-Term Insurance" }, href: "#/insurance/motor/visitors", primary: true },
+        { label: { en: "Tourist Short-Term Motor Insurance", es: "Tourist Short-Term Motor Insurance" }, href: "#/insurance/motor/visitors", primary: true },
         { label: { en: "Find the border branch", es: "Ver la sucursal fronteriza" }, href: "#/locations" }
       ]
     },

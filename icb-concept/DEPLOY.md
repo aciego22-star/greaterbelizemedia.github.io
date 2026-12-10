@@ -224,6 +224,25 @@ Delete the line when the site goes live on ICB's own domain. Nothing else
 needs to change for indexing: `robots.txt` already allows crawling,
 `sitemap.xml` is in place, and the icons are at the paths Google expects.
 
+**This line is also why ICB's icon is not in search results.** Google
+only shows a favicon for a page it has indexed, so the question "why
+isn't our icon showing" has this one answer and no other. The icon set
+itself is complete and correct, checked 10 December 2026:
+
+    /favicon.ico                   48x48, square
+    /assets/img/icon-48.png        48x48
+    /assets/img/icon-96.png        96x96
+    /assets/img/icon-192.png       192x192
+    /assets/img/apple-touch-icon.png  180x180
+    site.webmanifest               48, 96, 144, 192, 512
+
+Every one is square and a multiple of 48, which is what Google asks
+for, all are declared in the head of every page as root-absolute paths
+rather than relative ones, so they resolve from `/es/insurance/motor`
+as readily as from `/`, and nothing in `robots.txt` blocks them. Google
+reads the home page for a site's icon and may take a few crawls to pick
+it up after launch.
+
 The host itself needs no edit. It is set in one place, at the top of
 `build/build-static.js`, and the build writes it into every canonical,
 every hreflang pair, the social URLs, every structured-data identity,

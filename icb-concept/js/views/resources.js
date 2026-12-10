@@ -70,7 +70,10 @@ ICB.views = ICB.views || {};
           '<div class="shell">' +
             R.sectionHead({
               eyebrow: { en: "Official ICB documents", es: "Documentos oficiales de ICB" },
-              title: { en: "Forms and portals, straight from ICB.", es: "Formularios y portales, directamente de ICB." },
+              /* "Forms and portals" outlived the portals. The hero
+                 line was fixed on 19 Nov and this heading was missed,
+                 which ICB caught on 7 Dec. Their wording. */
+              title: { en: "Forms, straight from ICB.", es: "Formularios, directamente de ICB." },
               id: "official-title"
             }) +
             '<div class="official-grid">' + official + "</div>" +

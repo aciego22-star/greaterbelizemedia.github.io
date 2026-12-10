@@ -1,3 +1,144 @@
+# ICB's second review, 7 December 2026
+
+Fifteen items, checked by Rofel Nunez on a computer and a phone, in
+English and Spanish. Thirteen are done. One was already fixed before
+the list arrived. One needs a date only ICB can give.
+
+The November review, and what became of its thirty-seven items, is
+further down this file.
+
+---
+
+## 1. Bee won't open
+
+**Already fixed, 9 and 10 December, before this list arrived.** You saw
+it on the review site before it was updated.
+
+What happened: the chat's frame was being served through ICB's own
+address so the service would not be named in the page source. On
+9 December the service moved its stylesheets and scripts to new paths
+under `/__cb/`, which on ICB's address pointed at ICB's site rather
+than theirs. All 62 of them came back as not found, which is exactly
+what your note said, and the chat rendered as a bee logo on an
+unstyled page.
+
+It is loaded directly from the service again now, which is the
+arrangement they support and test. There is also a check that opens
+the site, taps the pill and reads the chat inside the frame, so this
+cannot reach you unnoticed again.
+
+## 2 and 3. Collision and Upsets
+
+**Done,** on the Motor card and the Motor page, in both languages.
+
+The card now reads, in your words: "Third-party, Act Plus, Levels 1 to
+4 and Comprehensive cover for personal and commercial vehicles." The
+Types of cover list is the four you gave.
+
+This also closes something that had been open since the November
+review. The page used to carry two sets of motor names that nobody at
+ICB had mapped to each other. Your note settles it: Liability Only is
+Third-Party Act under another name, and Collision and Upsets is not a
+cover ICB offers. There is one list now.
+
+## 4. Resources page
+
+**Done,** all three.
+
+The heading is "Forms, straight from ICB." The hero line above it lost
+the word "portals" in November and this heading was missed.
+
+The claims card says "All of ICB's claim forms" rather than naming
+five of nine. Your suggestion, and the right one: a list here would
+only drift from the list on the claims page again.
+
+The Mexican Insurance through ANA Seguros card is gone.
+
+## 5. Property page wording
+
+**Done.** "the three levels of cover we offer".
+
+## 6 and 7. The hurricane and fire guides
+
+**Done.** Both told readers the forms could be filled in on the site,
+which stopped being true when the online form came off on 4 November.
+They now say the forms can be downloaded from the Claims page, in your
+words, in both languages.
+
+## 8. Spanish claims page
+
+**Done.** The line sits above the forms on the Spanish page, in your
+wording, and prints nothing on the English page where it would say
+nothing a reader does not already know.
+
+## 9. Spanish Short-Term page wording
+
+**Done,** both lines, in your wording.
+
+A third line on the same page had the same problem and is fixed too:
+the Spanish said "ICB publica un conjunto aparte de contactos" where
+the English had already been changed to "ICB has a separate set of
+contacts". One more turned up in the insurance quiz and is also done.
+
+Note on the price line: your Spanish wording drops the "no price is
+listed" half of the sentence, so the English now matches rather than
+the two versions saying different things.
+
+## 10. Launch article date
+
+**Waiting on ICB.** The article still says Monday, November 23, 2026,
+because nobody has set a launch date yet.
+
+It is one edit when you have one, and it is first on the launch-day
+checklist. Send the date and it goes in.
+
+## 11 and 12. Seine Bight and San Estevan WhatsApp
+
+**Done.** 679-4999 and 610-0410 are on both location cards and on the
+payment-confirmation list on the Payments page. Sixteen of the
+twenty-two offices are on that list now.
+
+The other six agencies have WhatsApp lines that ICB has never listed
+as taking payment confirmations, so they are still off it. If they do
+take them, say so and they go on.
+
+## 13. Homepage slide 1
+
+**Done.** You could "barely read 'care about, and the road ahead'",
+and you were right: the lead wraps to about 57% of the slide and the
+shading had almost run out by then, right where the white roof is. It
+holds across that span now and still clears the right quarter of the
+photograph, so nothing is hidden.
+
+## 14. Homepage slide 2
+
+**Done,** and the cause was worth finding.
+
+The shading on that slide is not a layer over the whole slide. It sits
+inside the artwork's own column, and only over the artwork. Its
+bottom-up fade was laying near-white over the bottom third of the
+poster, which is exactly where the strapline and the ICB logo are. It
+was doing no work at all, because that slide is dark text on a pale
+ground and the words are on the other side of the slide.
+
+It is gone on a wide screen. The poster now shows the way it does on a
+phone: all four panels, the bee, "By Land, Sea or Air ICB is there!"
+and the logo.
+
+## 15. Tourist Short-Term Motor Insurance
+
+**Done,** all twenty-two places it appeared: the homepage slide and its
+button, the page title and headings, the menu and footer links, the
+Motor page, the Benque kiosk article, the FAQ, and the Spanish side.
+ICB's product names stay in English in both languages, so the new name
+does too.
+
+Two page titles read "Tourist Short-Term Motor Insurance for visiting
+drivers", which repeats itself now that the name says Tourist. They
+are trimmed.
+
+---
+
 # ICB page-by-page review: what was done, what is waiting
 
 Review by Rofel Nunez, checked 4 November 2026. Worked through

@@ -67,6 +67,13 @@ ICB.views = ICB.views || {};
               sub: { en: "Each pathway links to ICB's official claim form, ready to download.", es: "Cada vía enlaza al formulario de reclamo oficial de ICB, listo para descargar." },
               id: "pathways-title"
             }) +
+            /* Spanish readers are told the forms are in English before
+               they tap one, not after. Prints nothing in English,
+               where the string is empty. ICB's request, 7 Dec 2026. */
+            (ICB.s("claimsEnglishOnly")
+              ? '<p class="notice rv">' + ICB.art.glyph("question") +
+                "<span>" + R.esc(ICB.s("claimsEnglishOnly")) + "</span></p>"
+              : "") +
             '<div class="pathway-grid">' + cards + "</div>" +
             /* A claim already reported is a different errand from
                starting one, and the pathways above do not serve it.

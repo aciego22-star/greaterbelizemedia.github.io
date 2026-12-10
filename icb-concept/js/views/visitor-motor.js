@@ -1,5 +1,5 @@
 /* ============================================================================
-   Short-Term Insurance, at /insurance/motor/visitors.
+   Tourist Short-Term Motor Insurance, at /insurance/motor/visitors.
 
    WHAT THIS IS. ICB sells short-term third-party motor cover to drivers
    bringing a foreign-registered vehicle into Belize. They sell it two
@@ -61,8 +61,8 @@ ICB.views = ICB.views || {};
 
   ICB.views.visitorMotor = {
     title: {
-      en: "Short-Term Insurance for visiting drivers | Insurance Corporation of Belize",
-      es: "Short-Term Insurance para conductores visitantes | Insurance Corporation of Belize"
+      en: "Tourist Short-Term Motor Insurance | Insurance Corporation of Belize",
+      es: "Tourist Short-Term Motor Insurance | Insurance Corporation of Belize"
     },
     render: function () {
       var R = ICB.render, esc = R.esc;
@@ -155,9 +155,9 @@ ICB.views = ICB.views || {};
                 { label: ICB.s("home"), href: "#/" },
                 { label: { en: "Insurance", es: "Seguros" }, href: "#/insurance" },
                 { label: "Motor Insurance", href: "#/insurance/motor" },
-                { label: "Short-Term Insurance" }
+                { label: "Tourist Short-Term Motor Insurance" }
               ]) +
-              '<span class="eyebrow">Short-Term Insurance</span>' +
+              '<span class="eyebrow">Tourist Short-Term Motor Insurance</span>' +
               '<h1 id="stm-title">' + T("Driving into Belize? Get insured at the border.",
                                         "¿Entra a Belice conduciendo? Asegúrese en la frontera.") + "</h1>" +
               '<p class="hero-lead">' + T(
@@ -186,15 +186,15 @@ ICB.views = ICB.views || {};
             '<h2>' + T("What it covers.", "Qué cubre.") + "</h2>" +
             "<p>" + T(
               "These are ICB's protection levels for this cover. A limit is the most a policy may respond with, not an amount paid on every claim.",
-              "Estos son los niveles de protección que ICB publica para esta cobertura. Un límite es lo máximo que puede responder una póliza, no un monto que se pague en cada reclamo.") + "</p>" +
+              "Estos son los niveles de protección de esta cobertura. Un límite es lo máximo que puede responder una póliza, no un monto que se pague en cada reclamo.") + "</p>" +
             '<div class="guide-table-wrap"><table class="guide-table"><tbody>' +
               limits.map(function (l) {
                 return '<tr><th scope="row">' + esc(l.label) + "</th><td>" + esc(l.value) + "</td></tr>";
               }).join("") +
             "</tbody></table></div>" +
             '<p class="note-line">' + T(
-              "ICB does not list a price for this cover. What it costs depends on the vehicle and the period, and ICB's own system works it out once you have chosen both.",
-              "ICB no publica un precio para esta cobertura. Lo que cuesta depende del vehículo y del período, y el sistema de ICB lo calcula una vez que usted elige ambos.") + "</p>" +
+              "What it costs depends on the vehicle and the period, and ICB's own system works it out once you have chosen both.",
+              "El precio depende del vehículo y del período, y el sistema de ICB lo calcula una vez que usted elige ambos.") + "</p>" +
 
             '<div class="stm-pair">' +
               "<div>" +
@@ -280,7 +280,7 @@ ICB.views = ICB.views || {};
             '<h2>' + T("If you need to claim.", "Si necesita presentar un reclamo.") + "</h2>" +
             "<p>" + T(
               "ICB has a separate set of contacts for claims on this cover. Use these rather than the general claims line.",
-              "ICB publica un conjunto aparte de contactos para los reclamos de esta cobertura. Use estos en lugar de la línea general de reclamos.") + "</p>" +
+              "ICB tiene un conjunto aparte de contactos para los reclamos de esta cobertura. Use estos en lugar de la línea general de reclamos.") + "</p>" +
             '<ul class="guide-list">' +
               '<li><a href="mailto:icb_claims1@icbinsurance.com">icb_claims1@icbinsurance.com</a></li>' +
               '<li><a href="tel:+5012245328">+501 224-5328/9</a></li>' +
@@ -295,7 +295,7 @@ ICB.views = ICB.views || {};
               '<p class="btn-row">' +
                 '<a class="btn btn-outline btn-sm" href="#/insurance/motor">' +
                   esc(T("Motor Insurance", "Motor Insurance")) + "</a>" +
-                extBtn(GUIDE, T("ICB's Short-Term Insurance site", "Sitio de Short-Term Insurance de ICB"),
+                extBtn(GUIDE, T("ICB's Tourist Short-Term Motor Insurance site", "Sitio de Tourist Short-Term Motor Insurance de ICB"),
                        "btn btn-outline btn-sm") +
               "</p>" +
             "</div>" +

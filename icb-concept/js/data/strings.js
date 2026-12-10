@@ -118,7 +118,7 @@ ICB.STRINGS = {
     quizBusinessTitle: "Business insurance",
     exploreBusiness: "Explore business insurance",
     quizUnsureTitle: "Talk it through with ICB",
-    quizUnsureExtra: "Liability & Miscellaneous is ICB's published category for specialty cover.",
+    quizUnsureExtra: "Liability & Miscellaneous is ICB's category for specialty cover.",
 
     /* ---- claims ---- */
     /* The button is the form's own name, which is printed in English
@@ -146,6 +146,15 @@ ICB.STRINGS = {
        you. The day Claims gives an address, this line becomes
        "... then take it to your nearest ICB office or send it to
        <address>" and the FOR ICB note in ICB-FEEDBACK.md comes off. */
+    /* Spanish only. ICB asked on 7 Dec 2026 for a line telling a
+       Spanish reader that the forms themselves are in English, which
+       is the honest counterpart to the decision of 2 Dec that claim
+       forms are English only. Their wording.
+
+       Empty in English, where it would say nothing a reader does not
+       already know, and the claims view prints nothing when it is
+       empty. */
+    claimsEnglishOnly: "",
     claimsFormNote: "Download it, fill it in and sign it, then take it to your nearest ICB office.",
 
     /* ---- locations ---- */
@@ -320,10 +329,11 @@ ICB.STRINGS = {
     quizBusinessTitle: "Seguros para empresas",
     exploreBusiness: "Ver seguros para empresas",
     quizUnsureTitle: "Conversémoslo con ICB",
-    quizUnsureExtra: "Liability & Miscellaneous es la categoría que ICB publica para coberturas especializadas.",
+    quizUnsureExtra: "Liability & Miscellaneous es la categoría de ICB para coberturas especializadas.",
 
     /* ---- claims ---- */
     claimsFormBtn: "Descargar {form}",
+    claimsEnglishOnly: "Los formularios de reclamo están disponibles solo en inglés. Si necesita ayuda, comuníquese con su sucursal.",
     claimsFormNote: "Descárguelo, llénelo y fírmelo, y llévelo a la oficina de ICB más cercana.",
 
     /* ---- locations ---- */

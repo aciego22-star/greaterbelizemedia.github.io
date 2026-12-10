@@ -176,7 +176,7 @@ ICB.views = ICB.views || {};
         ? { view: "guide", navId: "resources", guideId: p[1] }
         : { view: "notfound", navId: null };
     }
-    /* insurance/motor/visitors: ICB's Short-Term Insurance, the
+    /* insurance/motor/visitors: ICB's Tourist Short-Term Motor Insurance, the
        third-party cover they sell to drivers bringing a vehicle into
        Belize, online and at the Benque Viejo border kiosk. Filed under
        Motor because that is what it is, and alongside the Mexican quote
