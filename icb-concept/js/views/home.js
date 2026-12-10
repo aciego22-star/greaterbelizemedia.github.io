@@ -581,6 +581,49 @@ ICB.views = ICB.views || {};
       root.classList.toggle("is-paused", document.hidden);
     });
 
+    /* The controls get out of the way.
+
+       Asked for on 11 Dec 2026: a more immersive hero. After a few
+       seconds of stillness the controls fade out, and anything that
+       looks like reaching for them brings them straight back: the
+       pointer moving over the hero, a touch, keyboard focus, or an
+       arrow key.
+
+       FADED, NOT REMOVED, and the distinction is the whole mechanism.
+       Autoplay is not a timer in this file. It is the 7 second fill
+       animation on the active progress bar, and the carousel advances
+       when that animation ends. A CSS animation keeps running at
+       opacity 0, so fading costs nothing; display:none or removing
+       the markup would stop the hero dead on slide one. Anyone
+       tempted to tidy this into a hidden attribute should read that
+       twice.
+
+       They stay clickable while faded rather than taking
+       pointer-events: none, so a first tap on a phone is not
+       swallowed, and they are still in the tab order, which is what
+       keeps a keyboard user able to stop a moving carousel.
+
+       They do not hide at all while the film is holding with sound
+       on, because that is the one state the carousel will not leave
+       by itself, so it is the one state where somebody needs a way
+       out. */
+    var IDLE_AFTER = 3000;
+    var idleTimer = null;
+    function goIdle() { root.classList.add("is-idle"); }
+    function wake() {
+      root.classList.remove("is-idle");
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(goIdle, IDLE_AFTER);
+    }
+    ["pointermove", "pointerdown", "pointerup", "focusin", "keydown"].forEach(function (ev) {
+      root.addEventListener(ev, wake, { passive: ev !== "keydown" });
+    });
+    root.addEventListener("pointerleave", function () {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(goIdle, 600);
+    });
+    wake();
+
     root.querySelector("[data-hero-prev]").addEventListener("click", function () { setSlide(idx - 1, true); });
     root.querySelector("[data-hero-next]").addEventListener("click", function () { setSlide(idx + 1, true); });
     Array.prototype.forEach.call(bars, function (b) {

@@ -784,6 +784,20 @@ button {
     linear-gradient(0deg, rgba(6, 6, 7, 0.62) 0%, rgba(6, 6, 7, 0) 40%);
 }
 .hero-slide h2, .hero-slide .hero-lead { text-shadow: 0 1px 14px rgba(6, 6, 7, 0.45); }
+/* The lead carries a second, tight shadow as well.
+
+   It is the line that runs furthest across the slide, so it is the
+   one that ends up over whatever the photograph is brightest at: on
+   slide 1 that is the headquarters roof, and ICB could "barely read
+   'care about, and the road ahead'". The scrim was widened for that
+   on 10 Dec and carries most of it, but the last few words still
+   thin out, and they move with the viewport height so there is no
+   one crop to tune for. A 2px halo gives the glyph edges somewhere
+   to sit on any background and costs the picture nothing, where
+   darkening the scrim further would cost it a good deal. */
+.hero-slide .hero-lead {
+  text-shadow: 0 1px 2px rgba(6, 6, 7, 0.8), 0 1px 14px rgba(6, 6, 7, 0.5);
+}
 .hero-scrim--light {
   background:
     linear-gradient(90deg, rgba(247, 245, 244, 0.97) 0%, rgba(247, 245, 244, 0.9) 34%, rgba(247, 245, 244, 0) 62%),
@@ -859,23 +873,54 @@ button {
   left: 0; right: 0;
   bottom: calc(clamp(2.5rem, 6vw, 3.5rem) + 20px);
   z-index: 5;
+  /* Fades when nothing has happened for a few seconds. See the note
+     on the idle timer in js/views/home.js: these must stay rendered,
+     because the active bar's fill animation is what advances the
+     carousel. Opacity hides them; display would stop the hero. */
+  opacity: 1;
+  transition: opacity 420ms var(--ease);
+}
+.hero-slider.is-idle:not(.is-film-holding) .hero-controls { opacity: 0; }
+/* A control under a keyboard user appears at once rather than fading
+   in over 420ms. The idle class is already removed on focusin, so
+   this only removes the wait, and it has to carry the same weight as
+   the rule above to win. */
+.hero-slider.is-idle:not(.is-film-holding) .hero-controls:focus-within {
+  opacity: 1;
+  transition: none;
+}
+/* And whenever focus is inside them, idle or not. Removing the idle
+   class starts a 420ms fade, which is the wrong speed for somebody
+   who has just tabbed onto a button: they should see what they have
+   landed on, not watch it arrive. */
+.hero-controls:focus-within { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-controls { transition: none; }
 }
 .hero-controls-inner {
   display: flex;
   align-items: center;
-  gap: var(--sp-5);
+  gap: var(--sp-4);
 }
-.hero-progress { display: flex; gap: 10px; align-items: center; }
+/* Small marks, generous targets.
+
+   ICB asked on 11 Dec 2026 for these to be as small as possible. The
+   bars went from 36px to 20px and the arrows from 36px to 24px, but
+   what a finger has to find did not move: every one of them carries
+   an invisible ::after that reaches past the visible edge, so the
+   smallest hit area here is 28 by 44. Shrinking the target along with
+   the mark is how a control ends up looking tidy and missing taps. */
+.hero-progress { display: flex; gap: 8px; align-items: center; }
 .hero-progress button {
   position: relative;
-  width: 36px;
-  height: 28px;
+  width: 20px;
+  height: 18px;
   display: flex;
   align-items: center;
 }
 .hero-progress .bar {
   display: block;
-  width: 36px;
+  width: 20px;
   height: 2px;
   background: rgba(255, 255, 255, 0.28);
   position: relative;
@@ -906,17 +951,17 @@ button {
 }
 
 .hero-count {
-  font-size: 0.72rem;
+  font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--c-text-inverse-soft);
   font-variant-numeric: tabular-nums;
 }
 
-.hero-arrows { display: flex; gap: 10px; margin-left: auto; }
+.hero-arrows { display: flex; gap: 8px; margin-left: auto; }
 .hero-arrows button {
   position: relative;
-  width: 36px; height: 36px;
+  width: 24px; height: 24px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--r-sm);
   color: var(--inv);
@@ -926,16 +971,25 @@ button {
   transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
 .hero-arrows button:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.6); }
-.hero-arrows .glyph { width: 17px; height: 17px; }
-/* Smaller to look at, still a comfortable target: the hit area reaches
-   past the visible edge. */
-.hero-arrows button::after,
+.hero-arrows .glyph { width: 12px; height: 12px; }
+/* The hit areas, which did not shrink with the marks.
+
+   Horizontal reach stays inside half the gap so no control steals its
+   neighbour's taps: bars sit 8px apart and reach 3px each side, so
+   there are 2px of clear water between targets. Vertical reach is
+   free, nothing sits above or below them.
+
+       bar     20x18 drawn, 26x44 to tap
+       arrow   24x24 drawn, 30x44 to tap */
 .hero-progress button::after {
   content: "";
   position: absolute;
-  /* Vertical reach is free; horizontal stays inside the gap so one
-     control never steals its neighbour's taps. */
-  inset: -10px -4px;
+  inset: -13px -3px;
+}
+.hero-arrows button::after {
+  content: "";
+  position: absolute;
+  inset: -10px -3px;
 }
 
 @media (max-width: 768px) {
