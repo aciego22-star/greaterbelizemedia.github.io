@@ -10,20 +10,25 @@ static host can serve it.
 
 writes `dist/site`. That is the website. Drag that folder onto Netlify.
 
-### After every deploy, check the assistant
+### Check the assistant, before and after
 
-    node check/assistant.js
+    python3 -m http.server 8123        # in another terminal
+    node check/assistant.js                                  # the folder
+    node check/assistant.js https://icb.austereautomations.com   # the site
 
-Thirty seconds, and it is the one thing that cannot be checked before
-deploying, because Talk to Bee works through a forwarding rule in
-`_redirects` and only the host acts on that file.
+Thirty seconds. It opens the site the way a visitor does, taps the
+pill, and looks inside the frame for a working chat.
 
-On 9 December 2026 the supplier moved their stylesheets and scripts to
-a new path prefix. The frame is served from ICB's own address, so
-those paths pointed at ICB's site, 62 of them 404'd, and the chat
-rendered as an unstyled page. ICB noticed before we did. This check
-asks the only question worth asking, does the chat work, and if it
-fails it names the path prefix that needs forwarding.
+Run it before building and again after uploading. Until 10 December
+2026 only the second was possible, because the assistant depended on a
+forwarding rule that only the host acted on.
+
+Why it exists: on 9 December ICB reported the chat was not loading. It
+was being served through ICB's own address, the service moved its
+stylesheets and scripts to paths the forwarding rule did not cover, and
+the panel framed an unstyled page. The old probe had asked whether the
+frame's HTML was served. It was, with a clean 200. Nobody had asked
+whether the chat worked.
 
 ### Claim forms
 
@@ -50,86 +55,79 @@ that specific build.
 
 ## Talk to Bee
 
-**This section names the supplier. Do not send this file to ICB.** The
-whole point of what follows is that they do not learn it from us.
+**This section names the service. Do not send this file to ICB.**
 
-The assistant is a third-party service. Until 18 Nov 2026 the site
-loaded its frame straight from the supplier, which put the supplier's
-name and URL in the JavaScript on every page, and in a comment in
+The assistant is a third-party service and the frame is loaded from
+their own address:
+
+    https://www.chatbase.co/chatbot-iframe/goJ6R0Hw-bYT3iEd4kaKE
+
+Nothing to set up. No forwarding rule, no dashboard step, no
+environment variable, nothing to remember on a redeploy. Upload the
+folder and the assistant works.
+
+### Why it is not hidden any more
+
+It was, for three weeks, and that is what broke it.
+
+Until 18 November the site loaded the frame from the service, which put
+their name in the JavaScript on every page and in a comment in
 index.html that the prerender copied into all seventy-two of them. ICB
-read it there. The build now strips every comment out of what it ships
-(see `build/strip-comments.js`) and the page asks this site for the
-frame instead:
+read it there. The build now strips every comment out of what it ships,
+which was the right fix and stays. The frame was also moved behind a
+path on ICB's own site, with the host forwarding it, which was the
+wrong one.
 
-    /assistant/chatbot-iframe/goJ6R0Hw-bYT3iEd4kaKE
+On 9 December the service moved its stylesheets and scripts to
+root-absolute paths under `/__cb/`. Served from ICB's address, those
+paths pointed at ICB's site. All 62 of them 404'd, the frame's HTML
+still answered 200, and ICB opened a chat that was a giant bee on an
+unstyled page.
 
-### Nothing to set up
+Forwarding the new prefix fixed it the same day. The arrangement was
+dropped the next day anyway, because the prefix was only one of the
+ways it could break. The service supports three ways to embed: a plain
+iframe at their address, their widget script, and a custom domain. The
+forwarding trick was a fourth that nobody promised to keep working, and
+a new root path, a framing header, an Origin check or a cookie that did
+not survive the rewrite would each have done it again, without warning.
 
-The forwarding rule ships with the site, one line in `_redirects`:
+Albert's decision, 10 December: an assistant that stays up matters more
+to ICB than a name in the page source, particularly as ICB had already
+seen the name.
 
-    /assistant/*   https://www.chatbase.co/:splat   200
+### If the name has to come out again
 
-Upload the folder and the assistant works. There is no dashboard step,
-no environment variable and nothing to remember on a redeploy.
+Do not reinstate the forwarding rule. The supported answer is the
+service's own custom domain feature: a subdomain of icbinsurance.com,
+say `assist.icbinsurance.com`, pointed at them with a CNAME record from
+their dashboard.
 
-A 200 is a rewrite rather than a redirect: the browser is never told
-where the content came from and the address bar does not change. A 301
-would send the visitor to the supplier and defeat the exercise.
+That gives both things at once. The whole origin becomes theirs, so any
+path they invent next year resolves, and the visitor sees only ICB's
+domain. It needs a DNS record from ICB's IT and up to a few hours to
+propagate, and whether the feature is on the current plan is visible in
+the dashboard under Settings, Custom domains.
 
-**Why `_redirects` is a safe place for the address.** Because it is not
-served. Netlify's own documentation does not say either way, so it was
-measured on the deployed site rather than assumed, on 18 Nov 2026
-against icb.austereautomations.com:
+### What is and is not visible
 
-    /_redirects     404     the site's own not-found page
-    /netlify.toml   404
-    /robots.txt     200     a real file in the same folder
-
-The last line is the control: files in the published folder are served,
-and these two are not, because the host consumes them at deploy time.
-This is observed behaviour rather than a documented guarantee, so it is
-worth re-running those three requests if the site ever moves to another
-host.
-
-**If the line is ever lost**, `/assistant/*` becomes a 404, the probe in
-`js/assistant.js` reads that status, and the panel reports the assistant
-unavailable and offers ICB's contact page rather than framing a
-not-found page. Verified.
-
-**One caveat about handover.** The line is in the deployable folder, so
-whoever operates the site can read it. That is unavoidable for anyone
-running the deployment, and it is a different thing from the public
-being able to read it. If the site is ever handed to ICB's own IT to
-deploy, they will see the supplier there.
-
-### What this does and does not hide
-
-It keeps the supplier out of everything ICB receives: the source of
-every page, the JavaScript, the stylesheet, the ZIP. That is what was
-asked for and it is achieved.
-
-It does not make the embed anonymous to someone who opens the network
-tab and looks. The frame's own document is forwarded through this site,
-but the application inside it talks to its own servers afterwards, and
-those calls are the supplier's own addresses. No arrangement short of
-rebuilding the assistant changes that. Worth saying plainly rather than
-letting anyone believe the embed is untraceable.
+A visitor who opens the network tab sees the service's address. That
+was true even with the forwarding rule, because the application inside
+the frame talks to its own servers whatever the frame's own URL says.
+What changed is that the address is now in the page source as well.
 
 Two things the deployed host must allow, and every ordinary static host
 does by default:
 
-- a frame to the supplier. A Content-Security-Policy with a `frame-src`
+- a frame to the service. A Content-Security-Policy with a `frame-src`
   directive would need their host added to it.
 - microphone permission to reach the frame, which is what
   `allow="microphone"` on the iframe requests. A Permissions-Policy
   header of `microphone=()` would switch the assistant's dictation
   button off.
 
-Where the connection cannot be made the panel says so and offers the
-assistant in a new tab, rather than showing an empty frame. That is what
-happens in the single-file preview, whose sandbox refuses every outside
-request; it is not a fault in the build and it does not happen on a real
-host.
+Where the connection cannot be made the panel says so and offers ICB's
+contact page, rather than showing an empty frame.
 
 ## Netlify (drag and drop)
 

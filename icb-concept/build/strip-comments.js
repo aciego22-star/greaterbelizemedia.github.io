@@ -135,12 +135,22 @@ function html(text) {
    It is deliberately a small list of phrases rather than a cleverer
    test. Anything that tries to judge whether a sentence is "internal"
    will be wrong in both directions; these are the exact markers this
-   codebase uses, and the vendor name nobody outside the build has any
-   business reading. */
+   codebase uses.
+
+   /chatbase/i WAS on this list and came off on 10 Dec 2026. It was
+   added on 18 Nov to stop the assistant's supplier being named in
+   what shipped, which was the right gate for the arrangement at the
+   time: the frame was loaded from a path on ICB's own site and the
+   name belonged nowhere else. That arrangement was abandoned on
+   10 Dec after it broke in front of ICB, and the frame is loaded from
+   the service's own address again, so the name is in js/assistant.js
+   on purpose and the build must not refuse it. See SRC in that file.
+
+   This list is for notes that were never meant to ship. It is not a
+   place to hide a decision. */
 const FORBIDDEN = [
   /INTERNAL TODO/i,
-  /not client-facing/i,
-  /chatbase/i
+  /not client-facing/i
 ];
 
 function audit(text, label) {

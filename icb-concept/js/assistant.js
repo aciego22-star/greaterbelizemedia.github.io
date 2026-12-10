@@ -6,7 +6,9 @@
    their iframe, their chrome, their header. Nothing here restyles the
    assistant itself, so what ICB approved is what a visitor sees.
 
-   The supplier is not named anywhere a visitor can reach. See SRC.
+   The service that runs the assistant is named in SRC, as of
+   10 Dec 2026. It was hidden for three weeks and that is what broke
+   it. The reasoning is written out there in full.
 
    THE IFRAME IS NOT CREATED UNTIL THE PILL IS TAPPED. That is the whole
    point of "until engaged": every other page on this site makes zero
@@ -25,27 +27,46 @@ window.ICB = window.ICB || {};
 (function () {
   "use strict";
 
-  /* The assistant is served from ICB's own address.
+  /* The assistant, loaded from the service that runs it.
 
-     It is a third-party service, and until 18 Nov 2026 this line named
-     the supplier and their URL in full. That shipped: it was in the
-     JavaScript on every page, and in a comment in index.html that the
-     prerender copied into all seventy-two of them. ICB read it. Who
-     built what is under the agency's hood is not something a client
-     learns by pressing Ctrl+U.
+     This line has moved twice and the reasons matter more than the
+     result, so they are written down.
 
-     So the frame is loaded from a path on this site and the host
-     forwards it. The rule is one line in _redirects, which ships with
-     the folder, so there is nothing to set up: upload the site and the
-     assistant works. That file is consumed by the host and not served
-     to anyone, which was measured rather than assumed; the evidence is
-     written out beside the rule.
+     Until 18 Nov 2026 it named the service, here and in a comment in
+     index.html that the prerender copied into all seventy-two pages.
+     ICB read it there. A client should not learn what is under the
+     agency's hood by pressing Ctrl+U, so the frame moved behind a path
+     on this site and the host forwarded it.
 
-     IF THE RULE IS EVER LOST, nothing breaks in an ugly way:
-     /assistant/* becomes a 404, reachable() reads that status, and the
-     panel says the assistant cannot be reached and offers ICB's
-     contact page rather than framing a not-found page. */
-  var SRC = "/assistant/chatbot-iframe/goJ6R0Hw-bYT3iEd4kaKE";
+     On 9 Dec 2026 that arrangement broke. The service moved its own
+     stylesheets and scripts to root-absolute paths under /__cb/. The
+     frame was being served from ICB's address, so those paths pointed
+     at ICB's site, 62 of them 404'd, and ICB opened a chat that was a
+     giant bee on an unstyled page. Forwarding the new prefix fixed it
+     the same day.
+
+     On 10 Dec 2026 it moved back here, deliberately, and this is the
+     decision to leave alone. The service supports three ways to
+     embed: this one, their widget script, and a custom domain they
+     operate on a subdomain you own. Forwarding their iframe through
+     ICB's domain is a fourth that nobody promised to keep working,
+     and the prefix was only one of the ways it could break. A new
+     root path, a framing header, an Origin check, a cookie that does
+     not survive a rewrite: each would do it again, without warning
+     and with no way to see it coming from outside.
+
+     Albert's judgement, and it is the right one: an assistant that
+     stays up matters more to ICB than a name in the page source,
+     particularly now that ICB has already seen the name.
+
+     DO NOT put this back behind a forwarding rule. It is not a
+     tidier version of what is here, it is a different risk, and it
+     has already cost ICB a working assistant once. The option that
+     gives both reliability and a hidden name is the service's own
+     custom domain feature, which needs a CNAME from ICB's IT and is
+     recorded in DEPLOY.md. That is the conversation to have, not this
+     shortcut. */
+  var SRC = "https://www.chatbase.co/chatbot-iframe/goJ6R0Hw-bYT3iEd4kaKE";
 
   /* How long to wait for the frame before saying it did not arrive. Long
      enough for a slow phone on a Belizean mobile connection, short enough
@@ -134,28 +155,29 @@ window.ICB = window.ICB || {};
 
   /* Can we get to the assistant at all?
 
-     The frame's own load event cannot answer that. A cross-origin iframe
-     fires load for the browser's own error page exactly as readily as for
-     the real assistant, and the document inside is unreadable from here,
-     so a frame that failed looks identical to one that worked. Measured:
-     with the request blocked, load fired inside 400ms and the panel
-     cheerfully declared itself ready over a torn-page placeholder.
+     The frame's own load event cannot answer that. A cross-origin
+     iframe fires load for the browser's own error page exactly as
+     readily as for the real assistant, and the document inside is
+     unreadable from here, so a frame that failed looks identical to
+     one that worked. Measured: with the request blocked, load fired
+     inside 400ms and the panel cheerfully declared itself ready over
+     a torn-page placeholder.
 
-     A request answers it, and now that the frame is served from this
-     site's own address the answer can be a real one. It used to be a
-     no-cors probe at the supplier, which resolves opaquely: reachable
-     and unreachable could be told apart, but a 404 could not be told
-     from a working page, because an opaque response has no status to
-     read. Same-origin, the status is readable, so a host that has not
-     been given the forwarding rule fails the probe instead of framing
-     its own 404 page. That matters: the rule is set on the host rather
-     than in anything this build ships, so "not configured yet" is a
-     state that will really happen, and it should look like the
-     assistant being unavailable rather than like a broken frame.
+     A request answers it, coarsely. Cross-origin, a no-cors probe
+     resolves opaquely and carries no readable status, so this tells
+     reachable from unreachable and nothing finer. That is the
+     question worth asking: a 404 would mean the agent had been
+     deleted at the service, which is not a network condition and not
+     something this panel can talk its way around.
 
-     Asking first also means the broken-frame placeholder is never
-     painted at all: the panel goes from "connecting" either to the
-     assistant or to an explanation, and never through a white
+     Between 18 Nov and 10 Dec the frame came from this site's own
+     address and the status was readable, which bought a sharper
+     check. The arrangement that allowed it is gone, and so is the
+     failure it was sharp about. See SRC.
+
+     Asking first means the broken-frame placeholder is never
+     painted: the panel goes from "connecting" either to the
+     assistant or to an explanation, never through a white
      rectangle. */
   function reachable() {
     if (typeof fetch !== "function" || typeof Promise !== "function") {
@@ -164,46 +186,14 @@ window.ICB = window.ICB || {};
     var giveUp = new Promise(function (resolve) {
       setTimeout(function () { resolve(false); }, GIVE_UP);
     });
-    var probe = fetch(SRC, { cache: "no-store" })
-      .then(function (res) {
-        if (!res || !res.ok) return false;
-        return res.text().then(assetsResolve, function () { return true; });
-      }, function () { return false; });
+    /* READ THIS BEFORE CHANGING IT. An opaque response has status 0
+       and ok false even when the request succeeded perfectly well.
+       Resolving IS the answer here. Testing res.ok, which is what the
+       same-origin version of this function did, would report the
+       assistant unreachable on every single page load. */
+    var probe = fetch(SRC, { mode: "no-cors", cache: "no-store" })
+      .then(function () { return true; }, function () { return false; });
     return Promise.race([probe, giveUp]);
-  }
-
-  /* A healthy 200 on the frame's HTML is not the same as a working
-     assistant, which is what 9 Dec 2026 taught us.
-
-     The supplier moved their stylesheets and scripts to root-absolute
-     paths that day. The frame is served from this site's own address,
-     so "root" means this site, and all 62 of them 404'd. The HTML
-     still came back 200, reachable() was satisfied, the panel framed
-     it, and Rofel at ICB opened a chat that was a giant bee and the
-     words "ICB Assist" on an unstyled page. The forwarding rule for
-     the new prefix is in _redirects now and the chat is back.
-
-     This is the general form of that failure. It reads the HTML the
-     supplier just served, takes the first script it asks for, and
-     checks that this site will actually serve it. If the supplier
-     moves their paths again, the panel says the assistant cannot be
-     reached and offers ICB's contact page, which is the honest
-     answer, instead of framing the wreckage.
-
-     Deliberately hard to trigger by accident. Only an explicit "this
-     is not here" counts: a network error, a timeout, an odd status, a
-     page with no root-absolute script, all pass. The cost of a false
-     positive is an assistant switched off for no reason, so anything
-     short of a clear 404 gets the benefit of the doubt. A Range
-     header asks for one byte, so this reads a status rather than
-     downloading a script. */
-  function assetsResolve(html) {
-    var m = /<script[^>]+src="(\/[^"]+)"/i.exec(String(html || ""));
-    if (!m || m[1].indexOf("/assistant/") === 0) return true;
-    return fetch(m[1], { cache: "no-store", headers: { Range: "bytes=0-0" } })
-      .then(function (res) {
-        return !(res.status === 404 || res.status === 403 || res.status === 410);
-      }, function () { return true; });
   }
 
   function createFrame() {

@@ -50,67 +50,34 @@
 # ---------------------------------------------------------------------
 
 # ---------------------------------------------------------------------
-# The assistant, served from ICB's own address.
+# The assistant: no rule here any more, on purpose.
 #
-# Talk to Bee is a third-party service. Until 18 Nov 2026 the site
-# loaded its frame straight from the supplier, which put the supplier's
-# name and URL in the JavaScript on every page, and ICB read it there.
-# Who the agency builds with is not something a client learns from
-# view-source.
+# Between 18 Nov and 10 Dec 2026 this file forwarded /assistant/* to
+# the service that runs Talk to Bee, so the frame would load from
+# ICB's own address and the service would not be named in what
+# shipped.
 #
-# So the page asks this site for the frame and the host forwards it. A
-# 200 is a rewrite, not a redirect: the browser is never told where the
-# content came from and the address bar never changes. A 301 here would
-# send the visitor to the supplier and defeat the whole exercise.
+# It broke on 9 Dec. The service moved its own stylesheets and
+# scripts to root-absolute paths under /__cb/, which on ICB's domain
+# pointed at ICB's site. All 62 of them 404'd. The frame's HTML still
+# answered 200, so the site framed it, and ICB opened a chat that was
+# a giant bee on an unstyled page. A second rule for the new prefix
+# fixed it that day.
 #
-# THIS FILE IS NOT SERVED, which is what makes it the right place for
-# the address. Netlify's documentation does not say so either way, so
-# it was measured on the deployed site rather than assumed:
+# On 10 Dec the whole arrangement was dropped. The service supports
+# three ways to embed and this was not one of them, so nothing
+# obliged them to keep it working, and the prefix was only one of the
+# ways it could break next. js/assistant.js loads the frame from the
+# service's own address now and explains the decision in full at SRC.
 #
-#     /_redirects     404     (the site's own not-found page)
-#     /netlify.toml   404
-#     /robots.txt     200     (a real file in the same folder)
+# Both rules were deleted rather than left behind. A live forwarder
+# from ICB's domain to a third party, pointed at by nothing, is not
+# housekeeping anyone should inherit.
 #
-# The last line is the control: files in the published folder are
-# served, and these two are not, because the host consumes them at
-# deploy time. Checked 18 Nov 2026 against icb.austereautomations.com.
-# Worth re-checking if the site ever moves to another host, because
-# this is behaviour rather than a promise.
-#
-# Nothing to configure anywhere: upload the folder and the assistant
-# works. If this line is ever lost, /assistant/* becomes a 404, and
-# js/assistant.js reads that status and has the panel say the assistant
-# cannot be reached and offer ICB's contact page, rather than framing a
-# not-found page.
-#
-# BROKEN AND FIXED, 9 Dec 2026. The rule above forwards the frame's
-# HTML. It does not forward what that HTML then asks for, and on
-# 9 Dec the supplier moved their stylesheets and scripts to
-# root-absolute paths under /__cb/.
-#
-# Because the frame is served from ICB's own address, "root" is
-# icbinsurance.com, not the supplier. All 62 of them 404'd. The frame
-# loaded, so js/assistant.js saw a healthy 200 and framed it, and the
-# visitor got an unstyled page: a giant bee and the words "ICB Assist".
-# Rofel reported it; that is what he was looking at.
-#
-# Measured before and after, against the deployed site:
-#
-#     /__cb/_next/.../01026p53ak51n.js   404 here, 200 at the supplier
-#
-# The second rule below forwards that prefix the same way. Nothing in
-# this repository changed to cause this and nothing in it could have
-# prevented it: the supplier can move their own paths whenever they
-# like. What CAN be prevented is the visitor seeing the wreckage, and
-# js/assistant.js now checks that the frame's assets resolve before it
-# shows the frame at all. See the note on assetsResolve() there.
-#
-# If the chat ever goes blank or unstyled again, this is the first
-# thing to check: open the frame URL on the live site and look for
-# 404s on a prefix that is not forwarded here.
-# ---------------------------------------------------------------------
-/assistant/*   https://www.chatbase.co/:splat   200
-/__cb/*        https://www.chatbase.co/__cb/:splat   200
+# DO NOT ADD IT BACK. If the name in the page source has to go, the
+# answer is the service's own custom domain on a subdomain of
+# icbinsurance.com, which needs a CNAME from ICB's IT. DEPLOY.md has
+# the detail.
 
 
 # ---------------------------------------------------------------------
