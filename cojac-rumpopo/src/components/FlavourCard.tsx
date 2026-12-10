@@ -51,9 +51,9 @@ export function ProductPicture({
   );
 }
 
-export function FlavourVisual({ product, large = false }: { product: Product; large?: boolean }) {
+export function FlavourVisual({ product, large = false, image }: { product: Product; large?: boolean; image?: ProductImage }) {
   const p = product.palette;
-  const img = product.images[0];
+  const img = image ?? product.images[0];
   if (img) {
     return (
       <div className={`flavour-visual flavour-visual--photo ${large ? 'flavour-visual--large' : ''}`}>
@@ -78,11 +78,13 @@ export function FlavourVisual({ product, large = false }: { product: Product; la
 }
 
 /** Full catalogue card with size, quantity, note and Add to Order. */
-export function FlavourCard({ product }: { product: Product }) {
+export function FlavourCard({ product, initialVariantId }: { product: Product; initialVariantId?: string }) {
   const { add, openDrawer } = useCart();
   const uid = useId();
   const orderable = product.variants.filter((v) => isOrderable(v.availability));
-  const [variantId, setVariantId] = useState<string | null>(orderable[0]?.variantId ?? null);
+  const [variantId, setVariantId] = useState<string | null>(
+    (initialVariantId && orderable.find((v) => v.variantId === initialVariantId)?.variantId) || orderable[0]?.variantId || null,
+  );
   const variant = product.variants.find((v) => v.variantId === variantId) ?? null;
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState('');
@@ -109,7 +111,7 @@ export function FlavourCard({ product }: { product: Product }) {
 
   return (
     <article className="flavour-card" ref={cardRef} aria-labelledby={`${uid}-name`}>
-      <FlavourVisual product={product} />
+      <FlavourVisual product={product} image={variant?.image} />
       <div className="flavour-card__body">
         <div className="flavour-card__chips">
           <AvailabilityChip value={availability} />

@@ -36,7 +36,7 @@ function Slide({ i, active, show }: { i: number; active: boolean; show: boolean 
   const s = heroSlides[i];
   return (
     <div
-      className={`hero-slides__slide ${active ? 'is-active' : ''} ${s.fit === 'contain' ? 'hero-slides__slide--contain' : ''}`}
+      className={`hero-slides__slide ${active ? 'is-active' : ''} ${s.fit === 'contain' ? 'hero-slides__slide--contain' : ''} ${s.still ? 'hero-slides__slide--still' : ''}`}
       style={
         s.backdrop || s.mobilePosition
           ? ({

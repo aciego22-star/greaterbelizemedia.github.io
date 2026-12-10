@@ -65,7 +65,19 @@ export const products: Product[] = [
     images: photo('Cojacs_Classic_Vanilla_Rumpopo', 'Classic Vanilla'),
     seasonalCollection: 'classic',
     highlighted: true,
-    variants: sizes(17, 32),
+    // Gallon added 10 Dec 2026 (owners' post: "Starting at $110 for Classic Vanilla").
+    variants: [...sizes(17, 32), {
+        variantId: 'gallon',
+        bottleSize: t('Gallon', 'Galón'),
+        priceBZD: 110,
+        availability: 'on-menu',
+        image: {
+          base: 'Cojacs_Classic_Vanilla_Gallon',
+          src: '/products/Cojacs_Classic_Vanilla_Gallon_Desktop_1600x1200.jpg',
+          mobileSrc: '/products/Cojacs_Classic_Vanilla_Gallon_Mobile_1080x1350.jpg',
+          alt: t('Gallon jugs of Cojac’s Classic Vanilla Rumpopo on a granite counter', 'Galones de rumpopo Cojac’s Classic Vanilla sobre un mostrador de granito'),
+        },
+      },],
     dietaryLabel: null,
     palette: { cream: '#F3E6C8', deep: '#D9BF8C', accent: '#7A1F2B' },
   },

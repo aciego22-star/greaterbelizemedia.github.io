@@ -40,7 +40,7 @@ describe('Spanish content', () => {
     expect(routes.flavours.nav).toBe('Encuentra tu sabor');
     expect(routes.flavours.path).toBe('/flavours');
     expect(catalogue[0].name).toBe('Classic Vanilla Rumpopo');
-    expect(catalogue[0].variants.map((v) => v.bottleSize)).toEqual(['Medio litro (500 mL)', 'Litro (1 L)']);
+    expect(catalogue[0].variants.map((v) => v.bottleSize)).toEqual(['Medio litro (500 mL)', 'Litro (1 L)', 'Galón']);
     expect(site.fulfilment.find((f) => f.id === 'delivery')?.label).toBe('Entrega');
     expect(site.credit.label).toBe('Sitio web desarrollado por Austere Automations');
   });

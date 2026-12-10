@@ -5,7 +5,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
-PASS  newest story (CSR Rumpopo Flight) is featured first
+PASS  newest story (gallon rumpopo) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -52,7 +52,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
-PASS  newest story (CSR Rumpopo Flight) is featured first
+PASS  newest story (gallon rumpopo) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -99,7 +99,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
-PASS  newest story (CSR Rumpopo Flight) is featured first
+PASS  newest story (gallon rumpopo) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s
@@ -146,7 +146,7 @@ PASS  footer links to the Holiday Blog
 PASS  index shows the featured story
 PASS  index shows six topic tiles
 PASS  empty topics say "Stories coming soon" (no fake posts)
-PASS  newest story (CSR Rumpopo Flight) is featured first
+PASS  newest story (gallon rumpopo) is featured first
 PASS  no pagination on the index
 PASS  post has exactly one H1
 PASS  post has section H2s

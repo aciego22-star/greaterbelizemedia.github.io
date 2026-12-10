@@ -37,10 +37,10 @@ function Article({ slug }: { slug: string }) {
         {product && (
           <section className="blog-buy" aria-labelledby="blog-buy-title">
             <h2 id="blog-buy-title" className="blog-buy__title">
-              {t(`Add the ${product.name} to your basket`, `Añade el ${product.name} a tu canasta`)}
+              {post.buyTitle ?? t(`Add the ${product.name} to your basket`, `Añade el ${product.name} a tu canasta`)}
             </h2>
             <div className="blog-buy__card">
-              <FlavourCard product={product} />
+              <FlavourCard product={product} initialVariantId={post.variantId} />
             </div>
           </section>
         )}

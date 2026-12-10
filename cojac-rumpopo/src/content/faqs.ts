@@ -173,7 +173,10 @@ export const faqs: FaqItem[] = [
     category: 'product',
     published: true,
     question: t('What bottle sizes do you offer?', '¿Qué tamaños de botella ofrecen?'),
-    answer: t(`Every flavour comes in two sizes: ${listText(sizeNames)}.`, `Cada sabor viene en dos tamaños: ${listText(sizeNames)}.`),
+    answer: t(
+      `Every flavour comes in two sizes: ${listText(sizeNames)}. Classic Vanilla also comes by the gallon (BZD $110), for holiday functions; ask on WhatsApp about gallons of other flavours.`,
+      `Cada sabor viene en dos tamaños: ${listText(sizeNames)}. Classic Vanilla también viene por galón (BZD $110), para tus fiestas; pregunta por WhatsApp por galones de otros sabores.`,
+    ),
   },
   {
     id: 'prices',
@@ -181,8 +184,8 @@ export const faqs: FaqItem[] = [
     published: from !== null,
     question: t('How much does a bottle of Cojac’s rumpopo cost?', '¿Cuánto cuesta una botella de rumpopo Cojac’s?'),
     answer: t(
-      `Prices start from BZD $${from} for a half liter. This season’s prices (half liter, liter): ${priceLines}. Delivery in Belize City is BZD $${DELIVERY_FEE_BZD}, pickup is free, and shipping charges are confirmed on WhatsApp.`,
-      `Los precios empiezan desde BZD $${from} por medio litro. Precios de esta temporada (medio litro, litro): ${priceLines}. La entrega en la Ciudad de Belice cuesta BZD $${DELIVERY_FEE_BZD}, recoger es gratis y el costo de envío se confirma por WhatsApp.`,
+      `Prices start from BZD $${from} for a half liter. This season’s prices: ${priceLines}. Delivery in Belize City is BZD $${DELIVERY_FEE_BZD}, pickup is free, and shipping charges are confirmed on WhatsApp.`,
+      `Los precios empiezan desde BZD $${from} por medio litro. Precios de esta temporada: ${priceLines}. La entrega en la Ciudad de Belice cuesta BZD $${DELIVERY_FEE_BZD}, recoger es gratis y el costo de envío se confirma por WhatsApp.`,
     ),
   },
 

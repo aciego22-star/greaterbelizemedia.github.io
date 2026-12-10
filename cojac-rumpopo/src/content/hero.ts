@@ -24,6 +24,8 @@ export interface HeroSlide {
    * 'center top' keeps words near the top whole. Default 'center'.
    */
   mobilePosition?: string;
+  /** Skip the gentle zoom-in on phones (for artwork with words right up to its edges). */
+  still?: boolean;
   /** Optional page the slide opens when tapped (a site path such as '/holiday-blog/…'). */
   href?: string;
   /** What the link says to screen readers, e.g. 'Read about the CSR Rumpopo Flight'. */
@@ -36,7 +38,21 @@ export const heroIntervalMs = 6000;
 
 export const heroSlides: HeroSlide[] = [
   {
-    // New gift pack supplied by the family (1 Dec 2026): shown first; tapping it opens its story.
+    // Gallon offer supplied by the family (10 Dec 2026): shown first; tapping it opens its story.
+    // Supplied as one landscape image: the wide and tall versions show it whole on a blurred copy of itself.
+    id: 'gallon-rumpopo',
+    desktop: '/hero/Cojacs_Hero_Gallon_Rumpopo_Desktop_16x9',
+    mobile: '/hero/Cojacs_Hero_Gallon_Rumpopo_Mobile_9x16',
+    alt: t(
+      'Available now: Vanilla Rumpopo, $110 a gallon. Rows of gallon jugs of Cojac’s Sumptuous Rumpopo. WhatsApp 621-8372, Belize City, delivery $7, countrywide shipping.',
+      'Ya disponible: Vanilla Rumpopo, $110 el galón. Filas de galones de Cojac’s Sumptuous Rumpopo. WhatsApp 621-8372, Ciudad de Belice, entrega $7, envíos a todo el país.',
+    ),
+    href: '/holiday-blog/gallon-rumpopo-holiday-functions',
+    still: true,
+    linkLabel: t('Read about gallon-sized rumpopo and add a gallon to your basket', 'Lee sobre el rumpopo por galón y añade un galón a tu canasta'),
+  },
+  {
+    // New gift pack supplied by the family (1 Dec 2026): shown second; tapping it opens its story.
     id: 'rumpopo-flight',
     desktop: '/hero/Cojacs_Hero_Rumpopo_Flight_Desktop_16x9',
     mobile: '/hero/Cojacs_Hero_Rumpopo_Flight_Mobile_9x16',
@@ -53,18 +69,6 @@ export const heroSlides: HeroSlide[] = [
     },
   },
   {
-    // Supplied by the family (Nov 2026): shown second, after the Rumpopo Flight.
-    id: 'trimming-the-tree',
-    desktop: '/hero/Cojacs_Hero_Trimming_The_Tree_Desktop_16x9',
-    mobile: '/hero/Cojacs_Hero_Trimming_The_Tree_Mobile_9x16',
-    alt: t(
-      'A bottle of Cojac’s Sumptuous Rum Po-Po beside a glass of rumpopo topped with nutmeg, in front of a lit Christmas tree. Trimming the tree? Add rumpopo to that!',
-      'Una botella de Cojac’s Sumptuous Rum Po-Po junto a un vaso de rumpopo con nuez moscada, frente a un árbol de Navidad iluminado. Texto: «Trimming the tree? Add rumpopo to that!» (¿Decorando el árbol? ¡Agrégale rumpopo!)',
-    ),
-    // The words sit near the top: on phones, trim from the bottom only.
-    mobilePosition: 'center top',
-  },
-  {
     // Promotion supplied by the family (Nov 2026).
     id: 'rumpopo-slush',
     desktop: '/hero/Cojacs_Hero_00_Rumpopo_Slush_Desktop_16x9',
@@ -78,6 +82,18 @@ export const heroSlides: HeroSlide[] = [
       desktop: 'linear-gradient(90deg, #316d10 0 50%, #bf0403 50% 100%)',
       mobile: '#2e6c07',
     },
+  },
+  {
+    // Supplied by the family (Nov 2026): shown after the Slush promotion.
+    id: 'trimming-the-tree',
+    desktop: '/hero/Cojacs_Hero_Trimming_The_Tree_Desktop_16x9',
+    mobile: '/hero/Cojacs_Hero_Trimming_The_Tree_Mobile_9x16',
+    alt: t(
+      'A bottle of Cojac’s Sumptuous Rum Po-Po beside a glass of rumpopo topped with nutmeg, in front of a lit Christmas tree. Trimming the tree? Add rumpopo to that!',
+      'Una botella de Cojac’s Sumptuous Rum Po-Po junto a un vaso de rumpopo con nuez moscada, frente a un árbol de Navidad iluminado. Texto: «Trimming the tree? Add rumpopo to that!» (¿Decorando el árbol? ¡Agrégale rumpopo!)',
+    ),
+    // The words sit near the top: on phones, trim from the bottom only.
+    mobilePosition: 'center top',
   },
   {
     id: 'cocktail',

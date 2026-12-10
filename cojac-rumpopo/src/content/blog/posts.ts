@@ -106,7 +106,71 @@ export interface BlogPost {
   published: boolean;
   /** Optional catalogue product sold from this story: shows its add-to-basket card under the text. */
   productId?: string;
+  /** Size the add-to-basket card opens on (e.g. 'gallon'). */
+  variantId?: string;
+  /** Heading above the add-to-basket card (default: "Add the … to your basket"). */
+  buyTitle?: string;
 }
+
+const gallonOrderLink = (text: string) => `https://wa.me/${site.whatsapp.orderNumber}?text=${encodeURIComponent(text)}`;
+
+const GALLON_EN = `
+**Gallon-sized rumpopo for your holiday functions? Oh yes, we’ve got them!** Gallons start at **BZD $110** for our delicious **Classic Vanilla**, the flavour that started it all.
+
+## Made for a crowd
+
+Office parties, family gatherings, church and community functions: when there is a crowd to serve, a gallon keeps the glasses full. And as always, we guarantee you:
+
+- **No eggy taste.**
+- **Not thin or diluted.**
+- **Every bottle filled to the top.**
+
+Enjoy a smooth, creamy blend that your guests will love.
+
+## Other flavours by the gallon
+
+Gallons are available in our other flavours as well: Pumpkin Spice, Peanut Delight, Snickerdeluxe, White Chocolate Hazelnut and Coquito. Ask us on WhatsApp for the price of the flavour you want, and **we work with you to customize orders to suit your budget**.
+
+## Ordering
+
+- **Classic Vanilla, BZD $110 a gallon.** Add it to your basket below, or message us.
+- Please order **at least one day before**.
+- We are in **Belize City**. Delivery is BZD $${DELIVERY_FEE_BZD}, and we ship countrywide (the shipping charge is confirmed on WhatsApp).
+- Inbox us on Facebook or WhatsApp **621-8372**.
+
+[Ask about gallons on WhatsApp](${gallonOrderLink('Hi Cojac’s! I would like to order gallon-sized rumpopo.')})
+
+[[signoff]]
+`;
+
+const GALLON_ES = `
+**¿Rumpopo por galón para tus fiestas navideñas? ¡Claro que sí, lo tenemos!** Los galones empiezan desde **BZD $110** con nuestro delicioso **Classic Vanilla**, el sabor con el que todo empezó.
+
+## Hecho para muchos invitados
+
+Fiestas de oficina, reuniones familiares, actividades de la iglesia o de la comunidad: cuando hay mucha gente que atender, un galón mantiene los vasos llenos. Y como siempre, te garantizamos:
+
+- **Sin sabor a huevo.**
+- **Ni ralo ni aguado.**
+- **Cada botella llena hasta el tope.**
+
+Disfruta una mezcla suave y cremosa que a tus invitados les va a encantar.
+
+## Otros sabores por galón
+
+También hay galones de nuestros otros sabores: Pumpkin Spice, Peanut Delight, Snickerdeluxe, White Chocolate Hazelnut y Coquito. Pregúntanos por WhatsApp el precio del sabor que quieras, y **trabajamos contigo para ajustar el pedido a tu presupuesto**.
+
+## Pedidos
+
+- **Classic Vanilla, BZD $110 el galón.** Añádelo a tu canasta abajo, o escríbenos.
+- Haz tu pedido **con al menos un día de anticipación**.
+- Estamos en la **Ciudad de Belice**. La entrega cuesta BZD $${DELIVERY_FEE_BZD}, y hacemos envíos a todo el país (el costo de envío se confirma por WhatsApp).
+- Escríbenos por Facebook o por WhatsApp al **621-8372**.
+
+[Pregunta por los galones por WhatsApp](${gallonOrderLink('¡Hola, Cojac’s! Quisiera pedir rumpopo por galón.')})
+
+[[signoff]]
+`;
 
 /** WhatsApp chat with the Rumpopo Flight order already typed (no brackets: they would end the Markdown link). */
 const flightOrderLink = (text: string) => `https://wa.me/${site.whatsapp.orderNumber}?text=${encodeURIComponent(text)}`;
@@ -248,6 +312,52 @@ Estén pendientes de nuestro Blog navideño y de nuestra página oficial de Face
 `;
 
 export const posts: BlogPost[] = [
+  {
+    slug: 'gallon-rumpopo-holiday-functions',
+    productId: 'classic-vanilla',
+    variantId: 'gallon',
+    buyTitle: t('Add a gallon of Classic Vanilla to your basket', 'Añade un galón de Classic Vanilla a tu canasta'),
+    title: t('Gallon-Sized Rumpopo for Your Holiday Functions', 'Rumpopo por galón para tus fiestas navideñas'),
+    seoTitle: t('Gallon Rumpopo in Belize from BZD $110 | Cojac’s', 'Rumpopo por galón en Belice desde BZD $110 | Cojac’s'),
+    metaDescription: t(
+      'Gallon-sized rumpopo for holiday functions in Belize: Classic Vanilla from BZD $110 a gallon, other flavours on request. No eggy taste, never thin, filled to the top. Order a day ahead.',
+      'Rumpopo por galón para tus fiestas en Belice: Classic Vanilla desde BZD $110 el galón, otros sabores a pedido. Sin sabor a huevo, nunca ralo, lleno hasta el tope. Pide con un día de anticipación.',
+    ),
+    excerpt: t(
+      'Serving a crowd this Christmas? Cojac’s rumpopo now comes by the gallon, starting at BZD $110 for Classic Vanilla, with other flavours available and orders customized to your budget.',
+      '¿Vas a atender a muchos invitados esta Navidad? El rumpopo de Cojac’s ahora viene por galón, desde BZD $110 el Classic Vanilla, con otros sabores disponibles y pedidos ajustados a tu presupuesto.',
+    ),
+    dek: t(
+      'Oh yes, we’ve got them: smooth, creamy rumpopo by the gallon, from BZD $110 for Classic Vanilla.',
+      'Claro que sí, lo tenemos: rumpopo suave y cremoso por galón, desde BZD $110 el Classic Vanilla.',
+    ),
+    publishedAt: '2026-12-10',
+    updatedAt: '2026-12-10',
+    categories: ['seasonal-news', 'offers-pop-ups'],
+    tags: t(
+      'gallon rumpopo|rumpopo Belize|holiday party drinks Belize|Classic Vanilla rumpopo|rum popo gallon',
+      'rumpopo por galón|rumpopo Belice|bebidas para fiestas Belice|rumpopo Classic Vanilla|galón de rum popo',
+    ).split('|'),
+    author: 'Cojac’s Sumptuous Rumpopo',
+    published: true,
+    image: {
+      desktopJpg: '/blog/Cojacs_Gallon_Rumpopo_Blog_DESKTOP_1284x949.jpg',
+      desktopWebp: '/blog/Cojacs_Gallon_Rumpopo_Blog_DESKTOP_1284x949.webp',
+      desktopWebpSmall: '/blog/Cojacs_Gallon_Rumpopo_Blog_DESKTOP_642x475.webp',
+      desktopWidth: 1284,
+      desktopHeight: 949,
+      mobileJpg: '/blog/Cojacs_Gallon_Rumpopo_Blog_DESKTOP_1284x949.jpg',
+      mobileWebp: '/blog/Cojacs_Gallon_Rumpopo_Blog_DESKTOP_1284x949.webp',
+      mobileWebpSmall: '/blog/Cojacs_Gallon_Rumpopo_Blog_DESKTOP_642x475.webp',
+      mobileWidth: 1284,
+      mobileHeight: 949,
+      alt: t(
+        'Rows of gallon jugs of Cojac’s Sumptuous Rumpopo on a granite counter with Christmas decorations. Available now: Vanilla Rumpopo, $110 a gallon. WhatsApp 621-8372, Belize City, delivery $7, countrywide shipping.',
+        'Filas de galones de Cojac’s Sumptuous Rumpopo sobre un mostrador de granito con adornos navideños. Ya disponible: Vanilla Rumpopo, $110 el galón. WhatsApp 621-8372, Ciudad de Belice, entrega $7, envíos a todo el país.',
+      ),
+    },
+    body: t(GALLON_EN, GALLON_ES),
+  },
   {
     slug: 'csr-rumpopo-flight-gift-pack',
     productId: 'csr-rumpopo-flight',

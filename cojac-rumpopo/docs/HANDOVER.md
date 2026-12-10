@@ -8,7 +8,7 @@ You make all of these edits in plain text files in `src/content/`. After saving,
 
 ## 0. Homepage slideshow
 
-`src/content/hero.ts` lists the hero slides: the CSR Rumpopo Flight first (tapping it opens its story, set with `href`), then “Trimming the tree? Add rumpopo to that!”, then the Rumpopo Slush promotion (Puma Freetown), then the four photos. On computers every slide is shown whole (never trimmed) and fits on screen; on phones photos fill the screen (desktop 16:9 and mobile 9:16, in `public/hero/`). They rotate every 6 seconds in the listed order and loop. To change the order, move the entries; to change the speed, edit `heroIntervalMs`. For artwork with words or prices (like the Slush promotion), add `fit: 'contain'` and a `backdrop` colour so the whole image is always shown. For a new photo, add the desktop and mobile versions (PNG or JPG, same naming) to `public/hero/` and a new entry with a short description (`alt`). The build makes the WebP copies, the smaller phone and laptop sizes and a light JPG fallback. Then move the big PNG originals to `originals/hero/` so they are not uploaded with the site.
+`src/content/hero.ts` lists the hero slides: Gallon rumpopo first and the CSR Rumpopo Flight second (each opens its story, set with `href`), then the Slush promotion, then “Trimming the tree? Add rumpopo to that!”, then the Rumpopo Slush promotion (Puma Freetown), then the four photos. On computers every slide is shown whole (never trimmed) and fits on screen; on phones photos fill the screen (desktop 16:9 and mobile 9:16, in `public/hero/`). They rotate every 6 seconds in the listed order and loop. To change the order, move the entries; to change the speed, edit `heroIntervalMs`. For artwork with words or prices (like the Slush promotion), add `fit: 'contain'` and a `backdrop` colour so the whole image is always shown. For a new photo, add the desktop and mobile versions (PNG or JPG, same naming) to `public/hero/` and a new entry with a short description (`alt`). The build makes the WebP copies, the smaller phone and laptop sizes and a light JPG fallback. Then move the big PNG originals to `originals/hero/` so they are not uploaded with the site.
 
 ## 0b. English and Spanish
 
@@ -50,6 +50,8 @@ whatsapp: {
 | Vegan | BZD $25 | BZD $50 |
 
 **To change a price**, find the flavour in `src/content/catalogue.ts` and edit the two numbers in `variants: sizes(17, 32)` (half liter first, then liter). Everything else — cards, totals, WhatsApp message, FAQs, Google data — updates from that.
+
+**Gallons:** Classic Vanilla has a third size, `gallon` (BZD $110), with its own photo (`image` on that size) shown while it is selected. Gallons of other flavours are priced on WhatsApp; to sell one online, add a `gallon` size to that flavour the same way. A story can open its basket card on a size with `variantId` (the gallon story uses `variantId: 'gallon'`).
 
 **Gift packs:** the CSR Rumpopo Flight is in `catalogue.ts` with `seasonalCollection: 'gift'`, which lists it under *Gift Packs* at the bottom of the menu and keeps it out of the flavour counts. A Holiday Blog story can sell a product by adding `productId` (the Flight story uses `productId: 'csr-rumpopo-flight'`), which shows its add-to-basket card under the text.
 

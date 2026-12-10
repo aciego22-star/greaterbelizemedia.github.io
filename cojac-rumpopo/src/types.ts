@@ -13,6 +13,8 @@ export type Availability =
   | 'coming-soon'; // announced but not yet taking requests
 
 export interface ProductVariant {
+  /** Optional photo for this size, shown on the card while it is selected (e.g. gallon jugs). */
+  image?: ProductImage;
   variantId: string;
   /** e.g. "750 ml bottle" — only enter sizes the family has confirmed. */
   bottleSize: string;

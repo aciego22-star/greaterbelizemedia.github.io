@@ -48,7 +48,7 @@ for (const [label, opts] of [
   check('index shows the featured story', (await page.locator('.post-card--featured').count()) === 1);
   check('index shows six topic tiles', (await page.locator('.blog-topic').count()) === 6);
   check('empty topics say "Stories coming soon" (no fake posts)', (await page.getByText('Stories coming soon').count()) === 3);
-  check('newest story (CSR Rumpopo Flight) is featured first', (await page.locator('.post-card--featured .post-card__title a').getAttribute('href')) === FLIGHT);
+  check('newest story (gallon rumpopo) is featured first', (await page.locator('.post-card--featured .post-card__title a').getAttribute('href')) === '/holiday-blog/gallon-rumpopo-holiday-functions');
   check('no pagination on the index', (await page.locator('[aria-label*="agination"], .pagination').count()) === 0);
 
   // Open the post from the card

@@ -239,11 +239,24 @@ console.log('\n== Hero slideshow and Rumpopo Flight ==');
     seen.push(await state());
     await page.waitForTimeout(6300);
   }
-  check('slide order: Rumpopo Flight, Trimming the Tree, Slush', /Rumpopo_Flight/.test(seen[0].src) && /Trimming_The_Tree/.test(seen[1].src) && /Rumpopo_Slush/.test(seen[2].src), seen.map((x) => x.src.split('/').pop()).join(' | '));
+  check('slide order: Gallon, Rumpopo Flight, Slush', /Gallon_Rumpopo/.test(seen[0].src) && /Rumpopo_Flight/.test(seen[1].src) && /Rumpopo_Slush/.test(seen[2].src), seen.map((x) => x.src.split('/').pop()).join(' | '));
   check('slideshow keeps rotating with the mouse resting on it', seen[0].i === 0 && seen[1].i === 1 && seen[2].i === 2);
   check('every slide is fully loaded when it appears', seen.every((x) => x.loaded));
   check('computers: the whole image is shown (not trimmed)', await page.evaluate(() => getComputedStyle(document.querySelector('.hero-slides__slide.is-active picture:not(.hero-slides__backdrop) img')).objectFit === 'contain'));
+  // Gallon slide (first) opens its story, with a gallon of Classic Vanilla ready to add
   await page.evaluate(() => document.querySelectorAll('.hero-slides__dot')[0].click());
+  await page.waitForTimeout(1600);
+  await page.mouse.click(683, 400);
+  await page.waitForURL('**/holiday-blog/gallon-rumpopo-holiday-functions**', { timeout: 5000 }).catch(() => {});
+  check('clicking the Gallon slide opens its story', /\/holiday-blog\/gallon-rumpopo-holiday-functions\/?$/.test(page.url()), page.url());
+  const gbuy = page.locator('.blog-buy');
+  check('gallon story: card opens on Gallon, BZD $110', (await gbuy.locator('h3').innerText()) === 'Classic Vanilla Rumpopo' && (await gbuy.locator('input[value="gallon"]').isChecked()) && (await gbuy.locator('.flavour-card__price strong').innerText()) === 'BZD $110.00');
+  await gbuy.locator('.flavour-card__add').click();
+  await page.waitForTimeout(2000);
+  check('gallon story: Add to Order puts a gallon in the basket', (await page.locator('.site-header .cart-btn__count').innerText()) === '1');
+  // Flight slide (second) opens its story
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.querySelectorAll('.hero-slides__dot')[1].click());
   await page.waitForTimeout(1600);
   await page.mouse.click(683, 400);
   await page.waitForURL('**/holiday-blog/csr-rumpopo-flight-gift-pack**', { timeout: 5000 }).catch(() => {});
@@ -252,14 +265,21 @@ console.log('\n== Hero slideshow and Rumpopo Flight ==');
   check('story has an add-to-basket card for the Flight', (await buy.locator('h3').innerText()) === 'CSR Rumpopo Flight' && (await buy.locator('.size-option__price').innerText()) === 'BZD $75.00');
   await buy.locator('.flavour-card__add').click();
   await page.waitForTimeout(2000);
-  check('Add to Order on the story puts the Flight in the basket', (await page.locator('.site-header .cart-btn__count').innerText()) === '1');
+  check('Add to Order on the story puts the Flight in the basket', (await page.locator('.site-header .cart-btn__count').innerText()) === '2');
   await page.goto(BASE + '/order', { waitUntil: 'networkidle' });
-  check('the Flight appears on the order page at BZD $75.00', (await page.locator('.summary-lines').innerText()).includes('CSR Rumpopo Flight') && (await page.locator('.summary-totals').innerText()).includes('BZD $75.00'));
+  const lines = await page.locator('.summary-lines').innerText();
+  check('order page: gallon BZD $110 + Flight BZD $75 = BZD $185.00', lines.includes('Classic Vanilla Rumpopo') && lines.includes('Gallon') && lines.includes('CSR Rumpopo Flight') && (await page.locator('.summary-totals').innerText()).includes('BZD $185.00'));
+  await page.goto(BASE + '/flavours', { waitUntil: 'networkidle' });
+  const vanilla = page.locator('article.flavour-card', { has: page.getByRole('heading', { name: 'Classic Vanilla Rumpopo' }) });
+  check('menu: Classic Vanilla offers Half liter, Liter and Gallon', (await vanilla.locator('.size-option__size').allInnerTexts()).map((x) => x.split('\n')[0].trim()).join('|') === 'Half liter|Liter|Gallon');
   await ctx.close();
 }
 {
   const ctx = await context({ ...devices['iPhone 13'], locale: 'es-MX' });
   const page = await ctx.newPage();
+  await page.goto(BASE + '/es/holiday-blog/gallon-rumpopo-holiday-functions');
+  const g = page.locator('.blog-buy');
+  check('Spanish gallon story: card in Spanish, on Galón', (await g.locator('.blog-buy__title').innerText()) === 'Añade un galón de Classic Vanilla a tu canasta' && (await g.locator('input[value="gallon"]').isChecked()));
   await page.goto(BASE + '/es/holiday-blog/csr-rumpopo-flight-gift-pack');
   const buy = page.locator('.blog-buy');
   check('Spanish story: basket card in Spanish', (await buy.locator('.blog-buy__title').innerText()).startsWith('Añade el CSR Rumpopo Flight') && (await buy.locator('.flavour-card__add').innerText()).includes('Añadir al pedido'));
