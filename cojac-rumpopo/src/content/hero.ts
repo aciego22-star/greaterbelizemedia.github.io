@@ -24,6 +24,8 @@ export interface HeroSlide {
    * 'center top' keeps words near the top whole. Default 'center'.
    */
   mobilePosition?: string;
+  /** Phones: fill any spare space beside a 'contain' slide with a blurred copy of it (instead of a flat backdrop). */
+  blurFill?: boolean;
   /** Skip the gentle zoom-in on phones (for artwork with words right up to its edges). */
   still?: boolean;
   /** Optional page the slide opens when tapped (a site path such as '/holiday-blog/…'). */
@@ -39,7 +41,8 @@ export const heroIntervalMs = 6000;
 export const heroSlides: HeroSlide[] = [
   {
     // Gallon offer supplied by the family (10 Dec 2026): shown first; tapping it opens its story.
-    // Supplied as one landscape image: the wide and tall versions show it whole on a blurred copy of itself.
+    // Wide version made from the landscape banner (shown whole on a blurred copy of itself);
+    // tall phone version supplied by the family (10 Dec 2026).
     id: 'gallon-rumpopo',
     desktop: '/hero/Cojacs_Hero_Gallon_Rumpopo_Desktop_16x9',
     mobile: '/hero/Cojacs_Hero_Gallon_Rumpopo_Mobile_9x16',
@@ -48,6 +51,8 @@ export const heroSlides: HeroSlide[] = [
       'Ya disponible: Vanilla Rumpopo, $110 el galón. Filas de galones de Cojac’s Sumptuous Rumpopo. WhatsApp 621-8372, Ciudad de Belice, entrega $7, envíos a todo el país.',
     ),
     href: '/holiday-blog/gallon-rumpopo-holiday-functions',
+    fit: 'contain',
+    blurFill: true,
     still: true,
     linkLabel: t('Read about gallon-sized rumpopo and add a gallon to your basket', 'Lee sobre el rumpopo por galón y añade un galón a tu canasta'),
   },

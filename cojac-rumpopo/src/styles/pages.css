@@ -2420,6 +2420,17 @@
     animation: heroZoom 7.5s ease-out both;
   }
 }
+.hero-slides .hero-slides__slide--blurfill .hero-slides__backdrop {
+  display: block;
+}
+.hero-slides .hero-slides__slide--blurfill .hero-slides__backdrop img {
+  object-fit: cover;
+  object-position: center;
+  height: 100%;
+  filter: blur(28px) saturate(1.15) brightness(0.85);
+  transform: scale(1.15);
+  animation: none;
+}
 .hero-slides .hero-slides__slide--still.is-active img {
   animation: none;
 }
