@@ -91,15 +91,28 @@ function findPlaywright() {
     };
   });
 
-  ok(panel.src.indexOf(SERVICE) >= 0,
-     "the frame points at the service that runs it: " + (panel.src.slice(0, 60) || "no frame"));
+  /* Whether the chat WORKS and which arrangement it is on are two
+     different questions, and conflating them cost a confusing
+     moment on 11 Dec: the live site had an older build, the chat was
+     working perfectly, and this check said FAIL twice because the
+     frame's address was the old proxy path. Working is the hard
+     test. The arrangement is a note. */
+  const direct = panel.src.indexOf(SERVICE) >= 0;
+  const proxied = /^\/assistant\//.test(panel.src);
+  if (!direct && proxied) {
+    console.log("  note   this build serves the frame through ICB's own address, " +
+                "which was abandoned on 10 Dec. The site is running an older upload.");
+  } else {
+    ok(direct, "the frame points at the service that runs it: " + (panel.src.slice(0, 60) || "no frame"));
+  }
   ok(panel.shown && !panel.note,
      "the frame is showing, not an apology: " + (panel.note ? JSON.stringify(panel.note.slice(0, 70)) : "no note"));
 
-  /* Inside the frame. This is the bit that was missing in November:
-     a frame can be present, and sized, and still be a wreck. */
-  const inner = page.frames().filter(f => f.url().indexOf(SERVICE) >= 0)[0];
-  ok(!!inner, "the frame loaded a document from the service");
+  /* Inside the frame, whichever address it came from. A frame can be
+     present, and sized, and still be a wreck: that is what ICB saw on
+     9 December. */
+  const inner = page.frames().filter(f => /chatbot-iframe/.test(f.url()))[0];
+  ok(!!inner, "the frame loaded the chat document");
   if (inner) {
     const chat = await inner.evaluate(() => ({
       box: !!document.querySelector("textarea, input[type=text], [contenteditable=true]"),

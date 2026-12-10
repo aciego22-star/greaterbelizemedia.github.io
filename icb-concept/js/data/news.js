@@ -60,25 +60,29 @@ ICB.DATA.news = {
          other four on 7 Nov; the site carries all nine, so the article
          says nine. */
       id: "icb-belize-new-website-launch",
-      /* LAUNCH DAY: THIS DATE IS A PLACEHOLDER. ICB asked on 7 Dec 2026
-         for the real launch date "once we have it", and nobody has set
-         one yet. Change all four values below together, in the same
-         edit, or the printed date and the date search engines read will
-         disagree:
+      /* LAUNCH DAY. Set by ICB on 11 Dec 2026: Monday 21 December 2026.
+         It replaces the 23 November placeholder that ICB asked about
+         in their second review.
+
+         All four values have to move together or the printed date and
+         the date search engines read will disagree:
 
              published   the sort key
              text.en     what the page prints
              text.es     the same in Spanish
              iso         what the structured data publishes
 
-         DEPLOY.md lists this as the first of the launch-day switches,
-         beside the one that lets Google index the site. */
+         21 December 2026 is a Monday, checked rather than assumed.
+
+         If the launch slips, change all four again. DEPLOY.md lists
+         this beside the other launch-day switch, the noindex line
+         that keeps the site, and ICB's icon, out of Google. */
       launchDay: true,
-      published: "2026-11-23",
+      published: "2026-12-21",
       dated: {
         label: { en: "Published", es: "Publicado" },
-        text: { en: "Monday, November 23, 2026", es: "Lunes 23 de noviembre de 2026" },
-        iso: "2026-11-23"
+        text: { en: "Monday, December 21, 2026", es: "Lunes 21 de diciembre de 2026" },
+        iso: "2026-12-21"
       },
       category: { en: "Company News", es: "Noticias corporativas" },
       title: {

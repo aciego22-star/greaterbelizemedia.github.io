@@ -205,7 +205,7 @@ That article is only true once the site is actually live on ICB's own
 domain. If the cutover happens on a different day, change all three to
 that day before you ship. To find them:
 
-    grep -n "launchDay\|2026-11-23\|November 23" js/data/news.js
+    grep -n "launchDay\|2026-12-21\|December 21" js/data/news.js
 
 The flag is inert in the build. It is a marker for a person, not a
 switch: an entry hidden from the preview is an entry nobody reviews.

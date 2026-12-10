@@ -86,11 +86,11 @@ the two versions saying different things.
 
 ## 10. Launch article date
 
-**Waiting on ICB.** The article still says Monday, November 23, 2026,
-because nobody has set a launch date yet.
+**Done.** Monday 21 December 2026, set on 11 December.
 
-It is one edit when you have one, and it is first on the launch-day
-checklist. Send the date and it goes in.
+All four values that carry a date moved together: the sort key, the
+line the page prints, its Spanish counterpart, and the one search
+engines read.
 
 ## 11 and 12. Seine Bight and San Estevan WhatsApp
 
