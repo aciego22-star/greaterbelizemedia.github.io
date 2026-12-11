@@ -252,10 +252,13 @@ python3 fmcsa.py CA --city "LOS ANGELES" \
 The portal throttles anonymous callers (HTTP 429) quite aggressively. The
 tool backs off and retries, and a year range is pushed into the query so a
 narrow slice downloads only the carriers it needs. Carriers are fetched
-first and the status lookup then asks about only those DOT numbers, in
-batches, rather than paging a whole city's census. If the status dataset
-cannot be reached the run keeps its prospects and says so, rather than
-discarding them all. A free Socrata app token in `SOCRATA_APP_TOKEN` lifts
+first, and the status lookup then picks whichever strategy fits the scope: for
+a narrow slice it asks about only those DOT numbers in batches, and for a broad
+one it filters the census server-side and pages it. A statewide pull of 19,000
+carriers is 3 requests that way instead of 64. A status lookup that cannot be
+completed returns "unknown" rather than a partial answer, because absence from
+a partial active-set reads as "inactive" and would silently drop every carrier
+on a page that was never fetched; the run then keeps its prospects and says so. A free Socrata app token in `SOCRATA_APP_TOKEN` lifts
 the rate limit and is worth setting for repeated runs.
 
 ### Checking the tool still works
@@ -264,7 +267,7 @@ the rate limit and is worth setting for repeated runs.
 python3 fmcsa.py --self-test
 ```
 
-runs 91 offline checks of the email classification, website derivation,
+runs 107 offline checks of the email classification, website derivation,
 date parsing, fleet-size filters, status handling and de-duplication.
 
 ---

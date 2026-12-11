@@ -169,6 +169,11 @@ def derive_website(address):
 
 
 STATUS_BATCH = 300  # DOT numbers per targeted status lookup
+# Above this many carriers, asking the census about each DOT number costs more
+# requests than filtering the whole census server-side and paging it. At 300 per
+# batch, 1200 carriers is four requests either way; past that the bulk query wins
+# (19,000 carriers is 64 targeted requests against 3 bulk pages).
+BULK_STATUS_THRESHOLD = 1200
 MAX_YEAR_SPAN = 12  # beyond this, filter years in Python instead of the query
 
 
@@ -380,7 +385,6 @@ def active_subset(session, dot_numbers):
         return None
 
     active = set()
-    answered = False
     for start in range(0, len(wanted), STATUS_BATCH):
         batch = wanted[start:start + STATUS_BATCH]
         quoted = ",".join(f"'{d}'" for d in batch)
@@ -388,11 +392,52 @@ def active_subset(session, dot_numbers):
         rows, complete = fetch_rows(session, CENSUS_DATASET, "dot_number",
                                     where, label="status ")
         if not complete:
-            continue
-        answered = True
+            # One missing batch makes the whole set unusable as a filter: the
+            # carriers we never asked about would look inactive and be
+            # dropped. Report "unknown" rather than a partial answer.
+            return None
         active |= {tidy(r.get("dot_number")) for r in rows}
 
-    return active if answered else None
+    return active
+
+
+def active_in_scope(session, state, min_units, max_units, city,
+                    added_from=None, added_to=None):
+    """Active DOT numbers for a whole scope, filtered census-side.
+
+    The counterpart to active_subset(): instead of naming each carrier, this
+    asks the census the same question the carrier query asked and pages the
+    answer. Cheap for a broad scope, wasteful for a narrow one.
+
+    Returns None if the lookup could not be completed, same contract as
+    active_subset().
+    """
+    where = build_where(state, min_units, max_units, city, "power_units",
+                        added_from, added_to)
+    where += " AND status_code='A'"
+    rows, complete = fetch_rows(session, CENSUS_DATASET, "dot_number", where,
+                                label="status ")
+    if not complete:
+        # A partial active-set is worse than none: absence from it is read as
+        # "inactive", so every carrier on a page we never fetched would be
+        # silently dropped as dead. Only a complete answer can be a filter.
+        return None
+    return {tidy(r.get("dot_number")) for r in rows if r.get("dot_number")}
+
+
+def use_bulk_status(carrier_count):
+    """Whether a scope is broad enough that the bulk census query is cheaper."""
+    return carrier_count > BULK_STATUS_THRESHOLD
+
+
+def lookup_active(session, rows, state, args):
+    """Find which carriers are active, by whichever strategy fits the scope."""
+    if use_bulk_status(len(rows)):
+        print(f"  {len(rows)} carriers — filtering the census server-side")
+        return active_in_scope(session, state, args.min_units, args.max_units,
+                               args.city, args.added_from, args.added_to)
+    print(f"  {len(rows)} carriers — asking about each one")
+    return active_subset(session, {tidy(r.get("dot_number")) for r in rows})
 
 
 def fetch_carriers(session, state, min_units, max_units, city,
@@ -576,6 +621,27 @@ def self_test():
     check("city clause upper-cased",
           "upper(phy_city)='BAKERSFIELD'" in where_city, where_city)
 
+    # --- which status-lookup strategy fits the scope --------------------
+    check("a narrow slice asks about each carrier",
+          not use_bulk_status(1053))
+    check("one batch stays targeted", not use_bulk_status(300))
+    check("a statewide pull filters the census instead",
+          use_bulk_status(19075))
+    check("the threshold itself stays targeted",
+          not use_bulk_status(BULK_STATUS_THRESHOLD))
+    check("one carrier over the threshold switches to bulk",
+          use_bulk_status(BULK_STATUS_THRESHOLD + 1))
+
+    bulk_where = build_where("CA", 4, 10, None, "power_units") + " AND status_code='A'"
+    check("bulk lookup filters to active only",
+          "status_code='A'" in bulk_where, bulk_where)
+    check("bulk lookup casts the census unit field",
+          "power_units::number between 4 and 10" in bulk_where, bulk_where)
+    check("bulk lookup is scoped to the state",
+          "phy_state='CA'" in bulk_where, bulk_where)
+    check("bulk lookup uses the census field name, not the contact one",
+          "nbr_power_unit" not in bulk_where, bulk_where)
+
     # --- registration date (add_date) vs filing date (mcs150_date) ------
     # These two are easy to confuse and mean opposite things for targeting.
     veteran = {"add_date": "10-JAN-02", "mcs150_date": "21-JUN-25"}
@@ -754,6 +820,45 @@ def self_test():
     check("registration date appears in the output",
           got[0]["Date Registered"] == "22-JUN-26", got[0]["Date Registered"])
 
+    # A status lookup that could not complete must report "I don't know"
+    # (None), never "nothing is active" (an empty set). Confusing the two
+    # would discard every prospect and write an empty file, which is the
+    # worst possible failure here: it looks like a clean run.
+    global fetch_rows
+    real_fetch_rows = fetch_rows
+    try:
+        fetch_rows = lambda *a, **k: ([], False)          # total failure
+        check("failed bulk lookup says 'unknown', not 'none active'",
+              active_in_scope(None, "CA", 4, 10, None) is None)
+        check("failed targeted lookup says 'unknown', not 'none active'",
+              active_subset(None, {"1", "2"}) is None)
+
+        fetch_rows = lambda *a, **k: ([], True)           # genuinely empty
+        check("successful but empty bulk lookup is an empty set, not None",
+              active_in_scope(None, "CA", 4, 10, None) == set())
+        check("successful but empty targeted lookup is an empty set, not None",
+              active_subset(None, {"1"}) == set())
+
+        # A partial answer must not be used as a filter — the carriers we
+        # never saw would be dropped as inactive.
+        fetch_rows = lambda *a, **k: ([{"dot_number": "1"}], False)
+        check("partial bulk lookup is rejected, not used",
+              active_in_scope(None, "CA", 4, 10, None) is None)
+
+        calls = {"n": 0}
+
+        def flaky(*a, **k):
+            calls["n"] += 1
+            return ([{"dot_number": "1"}], calls["n"] == 1)  # 2nd batch fails
+
+        fetch_rows = flaky
+        many = {str(i) for i in range(STATUS_BATCH + 10)}
+        check("one failed batch rejects the whole targeted lookup",
+              active_subset(None, many) is None, f"after {calls['n']} calls")
+    finally:
+        fetch_rows = real_fetch_rows
+    check("fetch_rows restored after the stub", fetch_rows is real_fetch_rows)
+
     # --- output shape ---------------------------------------------------
     record = build_record(rows[0])
     check("record has every output column",
@@ -852,14 +957,18 @@ def main():
     active = None
     if not args.no_status_check:
         print("Checking which of those are still active ...")
-        active = active_subset(session, {tidy(r.get("dot_number")) for r in rows})
+        active = lookup_active(session, rows, state, args)
         if active is None:
             # Could not find out. Keep the prospects rather than discard them
             # all, and say so plainly so the list is not trusted too far.
             print("  Could not reach the status dataset — keeping all carriers.")
             print("  Some may since have gone inactive; re-run to verify.")
         else:
-            print(f"  {len(active)} of {len(rows)} are active")
+            # Count our own rows against the set, not the set itself: the
+            # census covers carriers the contact dataset does not, so its
+            # size can exceed the number of rows we are filtering.
+            matched = sum(1 for r in rows if tidy(r.get("dot_number")) in active)
+            print(f"  {matched} of {len(rows)} are active")
         print()
 
     no_site, has_domain, stats = select_prospects(
