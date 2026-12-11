@@ -94,8 +94,8 @@ MONTHS = {
 OUTPUT_HEADER = [
     "Business Name", "DBA Name", "Address", "City", "ZIP", "Phone",
     "Email", "Email Type", "Website", "Power Units", "Drivers",
-    "DOT Number", "Carrier Operation", "Date Registered", "MCS-150 Date",
-    "Category",
+    "DOT Number", "Carrier Operation", "Registered", "Years Registered",
+    "Date Registered", "MCS-150 Date", "Category",
 ]
 
 CARRIER_OPERATION = {
@@ -117,12 +117,18 @@ def to_int(value):
         return None
 
 
-def parse_mcs150_date(value):
+def parse_census_date(value, today=None):
     """Parse the census date format 'DD-MON-YY' (e.g. 12-FEB-26) to a date.
 
-    The field is stored as TEXT, not a date, so it cannot be compared in
-    SoQL — a string comparison on '12-FEB-26' is meaningless. Filtering on
-    it therefore happens here, after the rows are downloaded.
+    Used for both date fields the census publishes — add_date and
+    mcs150_date. Both are stored as TEXT, not dates, so they cannot be
+    compared in SoQL: a string comparison on '12-FEB-26' is meaningless, and
+    sorting that text puts 2002 above 2026. Parsing happens here instead.
+
+    The two-digit year needs a century, and carrier registrations run back to
+    the 1970s: '74' is 1974, not 2074. Anything that would land in the future
+    is therefore read as 19xx, since no carrier can have registered or filed
+    after today.
     """
     if not value:
         return None
@@ -133,10 +139,34 @@ def parse_mcs150_date(value):
     if mon not in MONTHS:
         return None
     try:
-        # Two-digit years: the MCS-150 form predates nothing earlier than 2000.
-        return dt.date(2000 + int(year), MONTHS[mon], int(day))
+        full_year = 2000 + int(year)
     except ValueError:
         return None
+    # One year of slack, so a date keyed slightly ahead is not thrown back a
+    # century. Beyond that, a "future" year is really a last-century one.
+    ceiling = (today or dt.date.today()).year + 1
+    if full_year > ceiling:
+        full_year -= 100
+    try:
+        return dt.date(full_year, MONTHS[mon], int(day))
+    except ValueError:
+        return None
+
+
+def iso_date(value):
+    """The census date as YYYY-MM-DD, which sorts correctly in a spreadsheet."""
+    parsed = parse_census_date(value)
+    return parsed.isoformat() if parsed else ""
+
+
+def years_registered(value, today=None):
+    """Whole years since the carrier registered, or '' if unknown."""
+    parsed = parse_census_date(value)
+    if not parsed:
+        return ""
+    today = today or dt.date.today()
+    years = today.year - parsed.year - ((today.month, today.day) < (parsed.month, parsed.day))
+    return str(max(0, years))
 
 
 def email_domain(address):
@@ -233,7 +263,7 @@ def recent_enough(row, cutoff):
     """True if this carrier's MCS-150 was filed on or after the cutoff."""
     if cutoff is None:
         return True
-    filed = parse_mcs150_date(row.get("mcs150_date"))
+    filed = parse_census_date(row.get("mcs150_date"))
     return filed is not None and filed >= cutoff
 
 
@@ -247,7 +277,7 @@ def registered_in_range(row, first_year, last_year):
     """
     if first_year is None and last_year is None:
         return True
-    added = parse_mcs150_date(row.get("add_date"))  # same DD-MON-YY format
+    added = parse_census_date(row.get("add_date"))
     if added is None:
         return False
     if first_year is not None and added.year < first_year:
@@ -477,6 +507,8 @@ def build_record(row):
         "Drivers": tidy(row.get("driver_total")),
         "DOT Number": tidy(row.get("dot_number")),
         "Carrier Operation": CARRIER_OPERATION.get(operation, operation),
+        "Registered": iso_date(row.get("add_date")),
+        "Years Registered": years_registered(row.get("add_date")),
         "Date Registered": tidy(row.get("add_date")),
         "MCS-150 Date": tidy(row.get("mcs150_date")),
         "Category": "owner-operator trucking",
@@ -539,11 +571,26 @@ def select_prospects(rows, active=None, cutoff=None,
     return no_site, has_domain, stats
 
 
+def newest_first(records):
+    """Sort by registration date, most recently registered first.
+
+    A carrier that has traded for twenty years without a website has spent
+    twenty years deciding it does not need one; a carrier that registered
+    last year and already runs several trucks is still building. Recency is
+    the more useful calling order, so it is the default.
+
+    Rows with no usable registration date sort last rather than first.
+    """
+    return sorted(records,
+                  key=lambda r: (r.get("Registered") or "", r.get("Business Name", "")),
+                  reverse=True)
+
+
 def write_csv(records, path):
     with open(path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=OUTPUT_HEADER)
         writer.writeheader()
-        for record in records:
+        for record in newest_first(records):
             writer.writerow(record)
     return path
 
@@ -595,13 +642,63 @@ def self_test():
     check("non-numeric is None", to_int("N/A") is None)
 
     # --- the DD-MON-YY date field ---------------------------------------
-    check("census date parsed", parse_mcs150_date("12-FEB-26") == dt.date(2026, 2, 12))
+    check("census date parsed", parse_census_date("12-FEB-26") == dt.date(2026, 2, 12))
     check("another census date parsed",
-          parse_mcs150_date("30-MAY-24") == dt.date(2024, 5, 30))
-    check("lowercase month parsed", parse_mcs150_date("01-jan-25") == dt.date(2025, 1, 1))
-    check("blank date is None", parse_mcs150_date("") is None)
-    check("garbage date is None", parse_mcs150_date("2024-05-30") is None)
-    check("impossible date is None", parse_mcs150_date("31-FEB-24") is None)
+          parse_census_date("30-MAY-24") == dt.date(2024, 5, 30))
+    check("lowercase month parsed", parse_census_date("01-jan-25") == dt.date(2025, 1, 1))
+    check("blank date is None", parse_census_date("") is None)
+    check("garbage date is None", parse_census_date("2024-05-30") is None)
+    check("impossible date is None", parse_census_date("31-FEB-24") is None)
+
+    # Two-digit years need a century. Carrier registrations run back to the
+    # 1970s, so a year that would land in the future is last century's.
+    # Getting this wrong made 1974 registrations sort as 2074 — i.e. the
+    # oldest carriers appeared as the newest.
+    ref = dt.date(2026, 12, 11)
+    check("a 1974 registration is not read as 2074",
+          parse_census_date("01-JUN-74", ref) == dt.date(1974, 6, 1),
+          str(parse_census_date("01-JUN-74", ref)))
+    check("a 1999 registration is not read as 2099",
+          parse_census_date("15-MAR-99", ref) == dt.date(1999, 3, 15),
+          str(parse_census_date("15-MAR-99", ref)))
+    check("this year still reads as this century",
+          parse_census_date("12-FEB-26", ref) == dt.date(2026, 2, 12))
+    check("next year is allowed as slack, not thrown back a century",
+          parse_census_date("12-FEB-27", ref) == dt.date(2027, 2, 12))
+    check("two years ahead is read as last century",
+          parse_census_date("12-FEB-28", ref) == dt.date(1928, 2, 12),
+          str(parse_census_date("12-FEB-28", ref)))
+    check("2000 reads as 2000", parse_census_date("01-JAN-00", ref)
+          == dt.date(2000, 1, 1))
+
+    # The spreadsheet-sortable column and the age in years.
+    check("ISO date is emitted for sorting", iso_date("01-JUN-74") == "1974-06-01")
+    check("ISO date of a recent year", iso_date("12-FEB-26") == "2026-02-12")
+    check("ISO date of junk is blank", iso_date("not a date") == "")
+    check("years registered counts whole years",
+          years_registered("12-FEB-26", ref) == "0", years_registered("12-FEB-26", ref))
+    check("years registered for a 1974 carrier",
+          years_registered("01-JUN-74", ref) == "52", years_registered("01-JUN-74", ref))
+    check("years registered before the anniversary rounds down",
+          years_registered("31-DEC-25", ref) == "0", years_registered("31-DEC-25", ref))
+    check("years registered of junk is blank", years_registered("junk", ref) == "")
+
+    # Newest-first ordering, with undated rows last.
+    ordered = newest_first([
+        {"Registered": "2002-01-10", "Business Name": "OLD"},
+        {"Registered": "2026-06-22", "Business Name": "NEW"},
+        {"Registered": "", "Business Name": "UNKNOWN"},
+        {"Registered": "1974-06-01", "Business Name": "ANCIENT"},
+    ])
+    check("newest registration sorts first",
+          ordered[0]["Business Name"] == "NEW", ordered[0]["Business Name"])
+    check("oldest registration sorts above only the undated",
+          ordered[2]["Business Name"] == "ANCIENT", ordered[2]["Business Name"])
+    check("rows with no date sort last",
+          ordered[-1]["Business Name"] == "UNKNOWN", ordered[-1]["Business Name"])
+    check("text sort would have been wrong, ISO sort is right",
+          [r["Business Name"] for r in ordered] == ["NEW", "OLD", "ANCIENT", "UNKNOWN"],
+          str([r["Business Name"] for r in ordered]))
 
     cutoff = cutoff_date(24, today=dt.date(2026, 12, 9))
     check("24-month cutoff is in the past", cutoff < dt.date(2026, 12, 9))
@@ -1008,8 +1105,7 @@ def main():
     if args.single_file:
         # One list, email or not. The Email Type column still shows which is
         # which, so the split is not lost — just not separated into files.
-        combined = sorted(no_site + has_domain,
-                          key=lambda r: r["Business Name"])
+        combined = no_site + has_domain   # write_csv sorts newest-first
         if combined:
             print("Saved to:", write_csv(combined, f"{prefix}.csv"))
         return

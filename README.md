@@ -245,9 +245,16 @@ python3 fmcsa.py CA --city "LOS ANGELES" \
 
 * Numeric fields are stored as **text**, so the queries cast them
   (`nbr_power_unit::number`) or the portal rejects the comparison.
-* `mcs150_date` is **text in `DD-MON-YY` form** (`12-FEB-26`), not a date, so a
-  date comparison in the query would silently return nonsense. Recency is
-  filtered in Python instead.
+* `add_date` and `mcs150_date` are **text in `DD-MON-YY` form** (`12-FEB-26`),
+  not dates, so a date comparison in the query would silently return nonsense
+  and sorting that text puts 2002 above 2026. Both are parsed in Python
+  instead, and output carries a `Registered` column in `YYYY-MM-DD` form that
+  sorts correctly in a spreadsheet, plus `Years Registered`.
+* The two-digit year needs a century. Carrier registrations run back to the
+  1970s, so `74` is 1974, not 2074: any year that would land in the future is
+  read as last century's. Output is sorted newest registration first, on the
+  reasoning that a carrier trading twenty years without a website has already
+  decided it does not need one.
 
 The portal throttles anonymous callers (HTTP 429) quite aggressively. The
 tool backs off and retries, and a year range is pushed into the query so a
@@ -267,7 +274,7 @@ the rate limit and is worth setting for repeated runs.
 python3 fmcsa.py --self-test
 ```
 
-runs 107 offline checks of the email classification, website derivation,
+runs 124 offline checks of the email classification, website derivation,
 date parsing, fleet-size filters, status handling and de-duplication.
 
 ---
