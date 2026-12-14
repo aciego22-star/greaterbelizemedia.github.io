@@ -279,6 +279,49 @@ date parsing, fleet-size filters, status handling and de-duplication.
 
 ---
 
+## Mode 5 — `haulers.py`: who can actually be found by searching
+
+Splits a carrier list into businesses whose customers search for them and
+broker-fed freight carriers, because the two need different pitches.
+
+```bash
+python3 haulers.py prospects_trucking_CA_no_site.csv
+python3 haulers.py --self-test
+```
+
+A website does not win freight — loads come from load boards, brokers and
+direct shipper contracts. So for a general freight carrier, "you need a
+website" argues against the industry, which is why so many have gone twenty
+years without one and are not wrong.
+
+But a carrier list is not all freight carriers. A tow truck, a mover, a tree
+service and a pool company all register with FMCSA because they run trucks,
+and their customers do search for them. The business name sorts one from the
+other, and each row is labelled:
+
+| Customer | Meaning | Pitch |
+|---|---|---|
+| `consumer` | a member of the public searches and calls | website |
+| `trade` | a GC or site manager finds and vets them | website |
+| `freight` | fed by brokers and load boards | AI phone agent |
+
+Patterns are ordered most-specific first, so "A1 TOWING AND CONSTRUCTION"
+lands in towing rather than construction. Word boundaries matter: `TOWER` must
+not match `TOW`, and `STREET` must not match `TREE` — both are in the tests.
+
+Reads only a CSV `fmcsa.py` already wrote. No network, no cost.
+
+### Checking the tool still works
+
+```bash
+python3 haulers.py --self-test
+```
+
+runs 27 offline checks of the segment patterns, the ordering rule, the word
+boundaries, and that freight carriers are never tagged as searchable.
+
+---
+
 ## Cost
 
 Modes 1–3 request only four fields (name, address, phone, website). Two of
