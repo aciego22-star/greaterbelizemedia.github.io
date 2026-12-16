@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  This file exists so the host's form handler knows the Careers form.
+
+  WHY IT IS SEPARATE FROM THE PAGE. The handler finds forms by reading
+  the HTML of a deploy and looking for its own attributes on a <form>.
+  Put those attributes on the Careers page and the host's name is in
+  the Careers page source, where anyone who opens view-source reads
+  what ICB's site is built on. That is the thing we are not doing
+  again. So the attributes live here, in a file nothing links to, and
+  the Careers page ships clean markup with no vendor name on it.
+
+  HOW A SUBMISSION STILL FINDS ITS WAY. The handler matches a POST to
+  a form by the form-name field in the body, not by the path it was
+  posted to. The Careers page sends form-name=careers, this file
+  registers a form called careers, and they meet.
+
+  THE FIELD NAMES BELOW MUST MATCH js/views/careers.js. The handler
+  keeps the fields it was told about and drops the rest, so a name
+  that drifts here is a question an applicant answered and ICB never
+  sees. check/careers.js compares the two and fails if they differ;
+  if you add a field to the page, add it here in the same breath.
+
+  Not linked from anywhere, not in the sitemap, and of no use to a
+  visitor who finds it.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><title>Forms</title><meta name="robots" content="noindex"></head>
+<body>
+  <form name="careers" data-netlify="true" netlify-honeypot="company-website"
+        enctype="multipart/form-data" hidden>
+    <input type="hidden" name="form-name" value="careers">
+    <input name="company-website">
+    <input name="name">
+    <input type="email" name="email">
+    <input type="tel" name="phone">
+    <input name="role">
+    <textarea name="about"></textarea>
+    <input type="file" name="cv">
+    <input type="file" name="letter">
+  </form>
+</body>
+</html>

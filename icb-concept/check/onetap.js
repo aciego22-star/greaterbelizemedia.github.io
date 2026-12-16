@@ -32,7 +32,7 @@ const BASE = (process.argv[2] || "http://127.0.0.1:8123").replace(/\/$/, "");
 const ROUTES = ["", "insurance", "insurance/property", "insurance/motor", "insurance/marine",
   "insurance/cargo", "insurance/liability", "insurance/mexican", "insurance/motor/visitors",
   "insurance/mexican/quote", "business", "claims", "payments", "locations", "contact",
-  "about", "resources", "faq", "news", "gallery", "kiosk", "bee",
+  "about", "resources", "faq", "news", "gallery", "kiosk", "bee", "careers",
   "privacy", "terms", "accessibility"];
 
 const VIEWPORTS = [
@@ -54,11 +54,43 @@ function findPlaywright() {
 function auditPage() {
   const SEL = "a[href], button, [role='button'], summary, select, " +
               "input:not([type='hidden']), textarea, [tabindex]:not([tabindex='-1'])";
+  /* A form control is named by its <label>, and that is the ordinary
+     way to do it: <label for="x"> next to id="x", or a label wrapped
+     round the control. A browser computes the accessible name that
+     way and so does a screen reader, so a check that ignores it
+     reports every properly built form as nameless.
+
+     This was the fifth false alarm. The careers page is the first on
+     this site to put a form where a visitor lands on it, and the
+     moment it arrived this check called all seven of its fields
+     unnamed, twice over for the two languages and twice again for the
+     two viewports: 28 failures, none of them real. Every field had a
+     label pointing at it. Nothing was wrong with the page.
+
+     Checked here rather than worked around on the page. The fix for a
+     check that does not know how naming works is to teach it, not to
+     decorate good markup with aria-label until it stops complaining:
+     that would have put a second, competing name on every field and
+     left the real gap for the next form to fall into.
+
+     Note what is still NOT a name: a placeholder. It disappears the
+     moment somebody types, which is exactly when they most need to
+     know what they are filling in. */
+  const labelled = el => {
+    if (el.id) {
+      const l = document.querySelector('label[for="' + CSS.escape(el.id) + '"]');
+      if (l && l.textContent.trim()) return l.textContent;
+    }
+    const wrap = el.closest("label");
+    return wrap && wrap.textContent.trim() ? wrap.textContent : "";
+  };
+
   const name = el => (
     el.getAttribute("aria-label") ||
     (el.getAttribute("aria-labelledby") &&
       (document.getElementById(el.getAttribute("aria-labelledby")) || {}).textContent) ||
     el.textContent ||
+    labelled(el) ||
     el.getAttribute("title") ||
     (el.querySelector("img") && el.querySelector("img").alt) ||
     el.value || ""

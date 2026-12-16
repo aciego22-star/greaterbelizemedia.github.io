@@ -2424,6 +2424,19 @@ button {
   max-width: 46rem;
 }
 .notice strong { color: var(--c-accent-ink); }
+/* Every other glyph on the site is sized by the thing that holds it,
+   and .notice was the one holder that never did. An SVG with no width
+   in a flex row takes what it can get: on the Spanish claims page, the
+   English-only note ICB asked for on 7 Dec 2026 was being announced by
+   a question mark 326 pixels across. Sized here rather than at the two
+   call sites, so the next notice does not inherit the same surprise. */
+.notice .glyph {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-accent-ink);
+}
 
 .badge {
   display: inline-block;
@@ -2564,6 +2577,89 @@ select.input {
   background-size: 16px;
   padding-right: 2.5rem;
 }
+
+/* ============================ Careers page ============================ */
+
+.careers-panel {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-soft);
+  border-radius: var(--r-md);
+  padding: var(--sp-6);
+  margin-top: var(--sp-6);
+  max-width: 56rem;
+}
+.careers-panel .field:last-of-type { margin-bottom: 0; }
+
+/* Two fields abreast where there is room, one where there is not.
+   Stated as two columns rather than auto-fit: auto-fit fits as many as
+   the panel allows, which made three and left the fourth field alone
+   on a row of its own. Pairs are the point. Row gap stays 0 because
+   .field already carries its own bottom margin. */
+.careers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--sp-5);
+}
+@media (min-width: 560px) {
+  .careers-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.field-optional {
+  font-weight: 400;
+  font-size: var(--fs-200);
+  color: var(--c-text-soft);
+}
+
+/* A file input cannot be styled the way a text input can; browsers own
+   the button inside it. So this only matches the box around it, and
+   leaves the button alone rather than fighting for a half-result. */
+.input--file {
+  padding: 0.55rem 0.7rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.input--file::file-selector-button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--c-brand);
+  background: var(--c-tint);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  padding: 0.35rem 0.8rem;
+  margin-right: var(--sp-4);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+.input--file::file-selector-button:hover { background: var(--c-tint-deep); }
+
+/* The honeypot. Off-screen rather than display:none, because some
+   robots skip what is not rendered at all, and that is the point of it. */
+.careers-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+[data-careers-error]:not([hidden]) {
+  color: var(--c-accent-ink);
+  font-weight: 600;
+  margin-top: var(--sp-4);
+}
+
+.careers-done, .careers-fallback { border-left: 3px solid var(--c-accent); }
+.careers-done h3, .careers-fallback h3 { margin: 0 0 var(--sp-3); }
+.careers-done p, .careers-fallback p { margin: 0; max-width: 44rem; }
+.careers-done:focus-visible, .careers-fallback:focus-visible { outline: none; }
+
+.careers-direct {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-300);
+  color: var(--c-text-soft);
+  max-width: 56rem;
+}
+.careers-direct a { color: var(--c-accent-ink); }
 
 /* ============================ Claims page ============================ */
 

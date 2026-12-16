@@ -8,6 +8,70 @@ Recorded 27 Oct 2026.
 
 ---
 
+## Careers, raised 14 Dec 2026. Three things for ICB, one for us
+
+Rofel Nunez, 14 Dec 2026: "For launch, we'd like to keep it simple with
+a short line on the site, something like: 'Interested in working with
+ICB? Send your CV to icb@icbinsurance.com with "Careers" in the subject
+line.' We'd like to come back to the full Careers section with you
+later on."
+
+What was built is that line plus a form that takes the CV and the cover
+letter and delivers them to the same address, reachable from the footer
+only. ICB's wording and ICB's address are on the page unchanged, so
+somebody who would rather send an email still can.
+
+### 1. Does ICB agree to the host holding applicants' CVs
+
+An uploaded CV is stored by the company hosting the site, and the email
+ICB receives links to it. So a third party holds applicants' CVs and
+their contact details, not only ICB. This is ordinary for a careers
+form and it is how every hosted form works, but it is ICB's call, and
+their IT will reasonably ask.
+
+**Assumed meanwhile:** yes, because the alternative is no portal at
+all. **If ICB says no:** delete the form and keep the line Rofel wrote.
+The page already carries it, so that is a deletion and nothing else.
+
+### 2. Where vacancies will come from, when there are any
+
+The page says vacancy announcements are coming and that it is open for
+general applications in the meantime. That is a promise with no date on
+it, which is what ICB asked for, but it is a promise. Nothing on the
+site can post a vacancy today.
+
+**Assumed meanwhile:** ICB comes back to this, as Rofel said they
+would. **When they do:** vacancies want the shape the news entries
+already have, and a vacancy with a closing date wants that date to be
+the thing that removes it.
+
+### 3. There is no careers photograph
+
+The hero borrows the picture of an ICB staff member already used on the
+business page. It is ICB's own image and it fits, but it is not a
+careers photograph and it is the second page to use it.
+
+**Assumed meanwhile:** it stays. **When ICB sends one:** one line in
+`js/data/images.js`, under `careers-hero`. This rides along with the
+standing question about imagery across the site, which has been open
+since 2 Dec and is the larger of the two.
+
+### And one for us, before ICB ever sees an application
+
+The host has to be told to forward what the form receives to
+`icb@icbinsurance.com`. Until that is done, an application is accepted
+and sits in the host's dashboard rather than arriving at ICB. It is a
+one-time setting, it is in DEPLOY.md under "The careers form", and it
+cannot be done from here because it lives in the hosting account.
+
+Nothing is lost while it is undone: the page only ever says an
+application was sent when the host confirms it took one, and otherwise
+hands the applicant the email route with their answers already written
+in. But an unconfigured form is a form ICB is not reading, and the
+first they would know of it is an applicant asking why nobody replied.
+
+---
+
 ## 1. Where a submitted claim should land. Closed 4 Nov 2026
 
 **ICB answered this by removing the question.** It used to ask where a

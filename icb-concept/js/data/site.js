@@ -270,7 +270,14 @@ ICB.DATA.site = {
           { label: { en: "Locations", es: "Ubicaciones" }, href: "#/locations" },
           { label: { en: "Gallery", es: "Galería" }, href: "#/gallery" },
           { label: { en: "Resource Centre", es: "Centro de recursos" }, href: "#/resources" },
-          { label: { en: "Contact", es: "Contacto" }, href: "#/contact" }
+          { label: { en: "Contact", es: "Contacto" }, href: "#/contact" },
+          /* The only way in to the Careers page, by Albert's instruction
+             of 14 Dec 2026: footer for now, and not in the main
+             navigation. ICB has no vacancies posted yet, so a header
+             link would promise a jobs board that does not exist. When
+             ICB comes back with vacancy announcements, this is the line
+             to reconsider, not to work around. */
+          { label: { en: "Careers", es: "Trabaje con ICB" }, href: "#/careers" }
         ]
       },
       {

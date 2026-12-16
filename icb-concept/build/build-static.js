@@ -103,7 +103,12 @@ const SHIP = ["index.html", "css", "js", "assets",
                  ranking and its inbound links die with it. That belongs
                  in a _redirects file at the root, so the build ships one
                  if it finds one. */
-              "_redirects"];
+              "_redirects",
+              /* Registers the Careers form with the host's form handler.
+                 Carries the host's attributes so the Careers page does
+                 not have to; see the note at the top of the file. It is
+                 linked from nowhere and kept out of the sitemap. */
+              "__forms.html"];
 
 /* In the repository but on no page: an earlier encode kept for
    reference, and the crop the Marine hero used before the boat. */

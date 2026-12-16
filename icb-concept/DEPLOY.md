@@ -138,6 +138,52 @@ contact page, rather than showing an empty frame.
 3. Netlify publishes it at a random `*.netlify.app` URL immediately.
    Open it and confirm the homepage loads.
 
+## The careers form: one setting, once
+
+The Careers page takes a CV and a cover letter and hands them to
+Netlify's own form handler. The handler is free, it is part of the
+hosting, and it needs no code. It does need to be told where to send
+what it receives, and until it is told, applications sit in the Netlify
+dashboard instead of arriving at ICB.
+
+Do this once, after the first deploy that includes the Careers page:
+
+1. In Netlify, open the site, then **Forms**. A form named `careers`
+   is listed. If it is not, the deploy did not include the Careers
+   page; redeploy and look again.
+2. Open it, then **Settings and usage**, then **Form notifications**.
+3. **Add notification**, **Email notification**.
+4. Send it to `icb@icbinsurance.com`. In the subject line put
+   `Careers`, which is the word ICB asked applicants to use, so these
+   sort the same way whichever route they came by.
+5. Save, then open the live Careers page and send yourself a test
+   application with a small PDF attached. The email should arrive with
+   the file on it.
+
+Two things worth knowing before this goes to ICB.
+
+**Where the files sit.** An uploaded CV is stored by the host, and the
+email ICB receives links to it. So the host holds applicants' CVs and
+their contact details, not just ICB. That is ordinary for a careers
+form and it is how every hosted form works, but it is ICB's decision
+to make rather than ours to assume, and it is the sort of thing their
+IT will ask about. The free tier covers 100 submissions a month and
+10 MB of uploads; past that, submissions are rejected rather than
+queued, which is the one case where an applicant would be told to
+email instead.
+
+**What happens if the handler does not answer.** The page never tells
+anybody their application went through unless the handler accepted it.
+If the upload fails for any reason, including this setting never being
+made, the applicant is told plainly and handed an email addressed to
+`icb@icbinsurance.com` with the subject line `Careers` and their own
+answers already written into it, and asked to attach the two files.
+Nothing is silently lost. That fallback is also what serves anyone
+whose browser blocks the upload.
+
+The page carries ICB's own instruction in plain text underneath the
+form as well, so somebody who would rather just write an email can.
+
 ## Pointing a domain at it
 
 The site is built for `www.icbinsurance.com`, which is where it goes
