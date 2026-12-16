@@ -2253,13 +2253,47 @@ the only exits as the corner cross and the Escape key, which on a touch
 screen is a trap. Checked at four sizes: at 1280x900 nothing scrolls at all,
 and at the other three the body scrolls while both ways out stay visible.
 
-### Frequency
+### Frequency: once per visit
 
-`FREQUENCY` in `assets/js/natfish-greeting.js` is `"load"`, which is what was
-asked for: every page load, including a refresh and a move to another page.
-The alternative is `"session"`, one appearance a browser session. One word.
-The client was told which is in and what the other does, because the
-difference is how often someone reading four pages is interrupted.
+`FREQUENCY` in `assets/js/natfish-greeting.js` is `"session"`. It opens on
+the first page a visitor lands on and stays shut while they read on, a
+refresh included, until they come back in a new browser session. The client
+asked for every load first and changed their mind once they saw that someone
+reading four pages would meet it four times. `"load"` is still there, one
+word away.
+
+Tested by navigating ONE tab rather than opening four, which matters:
+`sessionStorage` is per tab, so a test that opens a new page object each time
+gets a fresh store every time and reports the suppression broken when it is
+not. The first run of this test did exactly that.
+
+### It takes itself down
+
+`HOLIDAY_ENDS_MS` is midnight at the start of Monday 4 January 2027, Belize
+time, which is 06:00 UTC, carried into the page as epoch milliseconds so the
+browser does one integer comparison and no timezone parsing.
+
+An inline script in the HEAD, not the deferred one at the foot, because a
+deferred script runs after the HTML is parsed and the band would paint and
+then vanish, which is worse to look at than either state. The head script
+sets `data-season-over` on `<html>` before anything paints and the stylesheet
+hides the band and the card. The greeting script checks the same attribute
+rather than the date, so there is one source of truth. An attribute rather
+than a class, because `no-js` already uses the class list on that element.
+
+Verified against a faked clock: one second before the cutoff both the band
+and the pop-up are there, one second after neither is, on the homepage and
+the Contact page.
+
+Two limits worth being honest about. It rests on the visitor's own clock, so
+a device set to the wrong year sees the wrong thing. And with JavaScript off
+nothing is set, so the band stays up. That is the right way round: before the
+cutoff, which is the whole point of the notice, everyone sees the hours
+including anyone without scripting, and after it the stale band is shown only
+to a much smaller audience than the notice was for.
+
+`HOLIDAY_NOTICE_ACTIVE = False` and a rebuild is still the real removal, and
+is what should happen whenever the site is next touched after the season.
 
 ### Great Vibes
 

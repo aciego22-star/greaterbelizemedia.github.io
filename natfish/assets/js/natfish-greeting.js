@@ -10,13 +10,18 @@
   var dialog = document.getElementById("greeting");
   if (!dialog || typeof dialog.showModal !== "function") return;
 
+  /* The season is over: the head script has already marked the document and
+     the stylesheet has already hidden the card. Nothing to open. */
+  if (document.documentElement.dataset.seasonOver) return;
+
   /* How often the greeting appears.
-     "load"    every page load, which is what was asked for: land on the site,
-               refresh, or move to another page and it shows again.
-     "session" once per browser session, remembered until the tab is closed.
+     "session" once per visit, which is what the client asked for: the first
+               page they land on shows it, and reading on does not show it
+               again until they come back in a new browser session.
+     "load"    every page load, refreshes and internal navigation included.
      One word to change, and the only difference is how often a visitor who
      is reading several pages is interrupted. */
-  var FREQUENCY = "load";
+  var FREQUENCY = "session";
   var KEY = "natfish-greeting-seen";
 
   function seen() {

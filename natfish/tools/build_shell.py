@@ -10,6 +10,7 @@ Accuracy tiers used throughout:
   CLIENT CONFIRMATION REQ.   never written onto a public page, see INTERNAL-NOTES
 """
 
+import datetime
 import hashlib
 import json
 import pathlib
@@ -125,6 +126,25 @@ HOURS = "Monday to Friday, 8:00 a.m. to 5:00 p.m."
 # expect next year tho". So there is no forward-looking sentence here, and one
 # must not be added without asking again.
 HOLIDAY_NOTICE_ACTIVE = True
+
+# When the notice takes ITSELF down, with nobody rebuilding anything.
+#
+# Midnight at the start of Monday 4 January 2027, Belize time, which is the
+# morning regular hours resume and the moment the schedule below stops being
+# true. Belize is UTC-6 all year, so that is 06:00 UTC, and it is carried into
+# the page as epoch milliseconds rather than a date string: the browser then
+# does a single integer comparison and no timezone parsing, which is the part
+# that goes wrong.
+#
+# This is a CLIENT-SIDE expiry, so it rests on the visitor's own clock. A
+# device set to the wrong year sees the wrong thing, which is the price of
+# expiring without a rebuild. HOLIDAY_NOTICE_ACTIVE is still the real switch:
+# setting it to False and rebuilding removes the markup altogether rather than
+# hiding it.
+HOLIDAY_ENDS = datetime.datetime(2027, 1, 4, 6, 0, 0,
+                                 tzinfo=datetime.timezone.utc)
+HOLIDAY_ENDS_MS = int(HOLIDAY_ENDS.timestamp() * 1000)
+HOLIDAY_ENDS_HUMAN = "Monday 4 January 2027, 00:00 Belize time"
 
 HOLIDAY_NOTICE = {
     "eyebrow": "Season&rsquo;s greetings",
@@ -285,6 +305,36 @@ def greeting_dialog():
 """
 
 
+def holiday_expiry_script():
+    """Marks the document when the season is over, before anything paints.
+
+    Inline and in the head on purpose. An external or deferred script runs
+    after the HTML is parsed, so the band would paint and then vanish, which
+    is a worse thing to show than either state. This runs first and sets an
+    attribute the stylesheet keys on, so the band is never painted at all
+    after the cutoff.
+
+    The attribute, not a class: `no-js` already uses the class list on the
+    same element and this has nothing to do with it.
+
+    With JavaScript off nothing is set and the notice stays visible. That is
+    the right way round. Before the cutoff, which is the whole point of the
+    notice, everyone sees the hours including anyone without scripting; after
+    it, a visitor with no JavaScript sees a stale band until the next rebuild,
+    and that is a far smaller audience than the one the notice is for.
+    """
+    if not HOLIDAY_NOTICE_ACTIVE:
+        return ""
+    return (
+        "  <!-- The seasonal notice takes itself down at "
+        f"{HOLIDAY_ENDS_HUMAN}. -->\n"
+        "  <script>"
+        f"if(Date.now()>={HOLIDAY_ENDS_MS})"
+        "document.documentElement.dataset.seasonOver=\"1\";"
+        "</script>\n"
+    )
+
+
 def greeting_script():
     """The one script tag the greeting needs, and only while it is up."""
     if not HOLIDAY_NOTICE_ACTIVE:
@@ -297,7 +347,7 @@ def holiday_section():
     if not HOLIDAY_NOTICE_ACTIVE:
         return ""
     return f"""
-    <section class="section section--sand" aria-labelledby="holiday-h">
+    <section class="section section--sand holiday-band" aria-labelledby="holiday-h">
       <div class="container">
         {holiday_block(heading_id="holiday-h")}
       </div>
@@ -1501,7 +1551,7 @@ def head(title, description, path, og_image="official/og-card", preload="",
        swap means the fallback shows immediately and nothing is ever invisible. -->
   <link rel="preload" href="assets/fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-{inline_css()}
+{holiday_expiry_script()}{inline_css()}
 {preload}{jsonld}</head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>

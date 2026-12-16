@@ -6395,3 +6395,18 @@ body.nav-open {
   from { opacity: 0; transform: translateY(12px) scale(0.985); }
   to   { opacity: 1; transform: none; }
 }
+
+/* The seasonal notice, after its date. The head script sets the attribute
+   before anything paints, so neither the band nor the card is ever drawn
+   rather than being drawn and then taken away. The real removal is still
+   HOLIDAY_NOTICE_ACTIVE and a rebuild; this is what happens in between. */
+[data-season-over] .holiday-band,
+[data-season-over] .holiday,
+[data-season-over] .greeting {
+  display: none !important;
+}
+
+/* The gap this block adds above the Contact page's cards goes with it. */
+[data-season-over] .holiday + .grid {
+  margin-top: 0;
+}

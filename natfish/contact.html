@@ -32,6 +32,7 @@
 
   <link rel="preload" href="assets/fonts/bitter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if(Date.now()>=1799042400000)document.documentElement.dataset.seasonOver="1";</script>
   <style>
 /* ==========================================================================
    NATFISH webfonts, self-hosted
@@ -6494,6 +6495,21 @@ body.nav-open {
   to   { opacity: 1; transform: none; }
 }
 
+/* The seasonal notice, after its date. The head script sets the attribute
+   before anything paints, so neither the band nor the card is ever drawn
+   rather than being drawn and then taken away. The real removal is still
+   HOLIDAY_NOTICE_ACTIVE and a rebuild; this is what happens in between. */
+[data-season-over] .holiday-band,
+[data-season-over] .holiday,
+[data-season-over] .greeting {
+  display: none !important;
+}
+
+/* The gap this block adds above the Contact page's cards goes with it. */
+[data-season-over] .holiday + .grid {
+  margin-top: 0;
+}
+
   </style>
   <script type="application/ld+json">
   {
@@ -7202,6 +7218,6 @@ body.nav-open {
   <script src="assets/js/natfish-seasons.js?v=c270a135"></script>
   <script src="assets/js/natfish.js?v=79e88ac3"></script>
   <script src="assets/js/natfish-ai.js?v=3d6226a6" defer></script>
-  <script src="assets/js/natfish-greeting.js?v=210e3029" defer></script>
+  <script src="assets/js/natfish-greeting.js?v=afdd42e0" defer></script>
 </body>
 </html>
