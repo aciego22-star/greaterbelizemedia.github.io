@@ -2213,3 +2213,71 @@ reading as a list. Caught on the rendered page, not in the markup.
 
 Thirteen pages at 1440 and 390: no console errors, no failed requests, no
 horizontal overflow. Spanish 756 strings, 0 missing.
+
+## TEMPORARY: the seasonal pop-up
+
+Added 16 December 2026, on top of the holiday band. Same switch:
+`HOLIDAY_NOTICE_ACTIVE = False` in `tools/build_shell.py` drops the band, the
+`<dialog>`, its script tag and the script file from the deployment in one go.
+
+### What is NOT in it, and why
+
+The brief asked for a closing line about "bigger and better things in 2027".
+That is the one thing the client refused, by email on 14 December: asked
+whether the message could thank people, wish them well AND outline what to
+expect next year, the answer was "no what to expect next year tho". The
+pop-up therefore closes on "We look forward to welcoming you back in the New
+Year", which is seasonal courtesy rather than a promise about next year's
+work. The omission is recorded in the comment above `GREETING` so it is not
+helpfully filled in later by someone who did not see the email, and the swap
+was offered back to the client to clear with her if they want it.
+
+### A native <dialog>, not a hand-rolled overlay
+
+`showModal()` gives the focus trap, Escape, the inert background and the
+backdrop for nothing, and all four are easy to get subtly wrong by hand.
+Verified in the browser: Escape closes it, the button closes it, a click on
+the backdrop closes it, it reopens on refresh, and focus is inside the card
+while it is open.
+
+With JavaScript off the markup is inert and invisible and the page is exactly
+as it was. Nothing is lost, because the same hours are on the page itself.
+
+### Three parts, because it does not fit
+
+Measured content is about 830px on a desktop and past 1100 on a phone,
+against 608px of room on a 360x640 handset. So the card is a flex column: a
+corner close that never scrolls, a body that scrolls, and a foot that keeps
+the dismiss button on screen. Letting the dismiss scroll away would have left
+the only exits as the corner cross and the Escape key, which on a touch
+screen is a trap. Checked at four sizes: at 1280x900 nothing scrolls at all,
+and at the other three the body scrolls while both ways out stay visible.
+
+### Frequency
+
+`FREQUENCY` in `assets/js/natfish-greeting.js` is `"load"`, which is what was
+asked for: every page load, including a refresh and a move to another page.
+The alternative is `"session"`, one appearance a browser session. One word.
+The client was told which is in and what the other does, because the
+difference is how often someone reading four pages is interrupted.
+
+### Great Vibes
+
+A third self-hosted face, OFL like the other two, fetched by the same script
+and served from our own origin. No CDN was added. It is a single weight, so
+about 43 KB for the latin subset against the 100 KB-plus the variable faces
+cost. The latin-ext subset is also packaged, at 66 KB, and is never actually
+downloaded by a visitor: `unicode-range` only fetches it for characters above
+U+00FF, and neither the English nor the Spanish greeting has one. Worth
+knowing if the package ever needs the space back.
+
+### Measured
+
+Thirteen pages at 1440 and 390: no console errors, no failed requests, no
+horizontal overflow, and the pop-up present and open on every one. Spanish
+763 strings, 0 missing, the whole card checked in the browser after the
+toggle. Core Web Vitals against the build before it, same throttled profile:
+desktop LCP 5140ms against 5064, phone 3296 against 3328, both inside the
+run-to-run spread, and the LCP element is still the hero photograph rather
+than the dialog, which is what the 450ms delay before opening is for. CLS
+0.0088 desktop, against the 0.1 that counts as good.

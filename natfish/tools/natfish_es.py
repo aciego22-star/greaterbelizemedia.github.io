@@ -2872,3 +2872,23 @@ ES.update({
     "Saturday 2 January": "Sábado 2 de enero",
     "Monday 4 January": "Lunes 4 de enero",
 })
+
+# TEMPORARY: the seasonal greeting pop-up. Goes with HOLIDAY_NOTICE_ACTIVE.
+# Note what is absent, deliberately: no sentence about what the co-operative
+# will do in 2027. The client refused that scope on 14 December.
+ES.update({
+    "Merry Christmas and a Happy New Year": "Feliz Navidad y próspero Año Nuevo",
+    "Season’s greetings from NatFish": "Saludos navideños de NatFish",
+    "From the management and staff of National Fishermen Producers Co-operative Society Ltd. to our members, our customers and our partners: warm greetings this festive season.":
+        "De parte de la dirección y el personal de National Fishermen "
+        "Producers Co-operative Society Ltd. para nuestros socios, nuestros "
+        "clientes y nuestros aliados: un cordial saludo en estas fiestas.",
+    "Please note our opening hours over the holidays.":
+        "Tenga en cuenta nuestro horario durante las fiestas.",
+    "Thank you for your patronage throughout 2026, and for the support you have shown the co-operative here on our website. We look forward to welcoming you back in the New Year.":
+        "Gracias por su preferencia durante todo 2026 y por el apoyo que ha "
+        "brindado a la cooperativa aquí en nuestro sitio web. Esperamos "
+        "recibirle de nuevo en el Año Nuevo.",
+    "Close": "Cerrar",
+    "Close the seasonal greeting": "Cerrar el saludo navideño",
+})

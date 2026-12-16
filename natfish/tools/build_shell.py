@@ -193,6 +193,105 @@ def holiday_block(*, heading_id, heading_level="h2"):
           </div>"""
 
 
+# The pop-up copy. Separate from HOLIDAY_NOTICE's because the band on the page
+# is read in passing and this is read once, deliberately, by someone who has
+# just had it put in front of them.
+#
+# WHAT IS NOT HERE. The client asked, by email on 14 December, whether the
+# seasonal message could also "outline what they can expect from us next
+# year", and the answer was no: "no what to expect next year tho". So there is
+# no line here promising bigger and better things in 2027, however natural it
+# would read. If that changes, the client has to say so first.
+GREETING = {
+    "script": "Merry Christmas and a Happy New Year",
+    "heading": "Season&rsquo;s greetings from NatFish",
+    "lead": (
+        "From the management and staff of National Fishermen Producers "
+        "Co-operative Society Ltd. to our members, our customers and our "
+        "partners: warm greetings this festive season."
+    ),
+    "hours_intro": "Please note our opening hours over the holidays.",
+    "thanks": (
+        "Thank you for your patronage throughout 2026, and for the support "
+        "you have shown the co-operative here on our website. We look "
+        "forward to welcoming you back in the New Year."
+    ),
+    "close": "Close",
+    "close_label": "Close the seasonal greeting",
+}
+
+
+def greeting_dialog():
+    """The seasonal greeting, as a modal shown once the page has painted.
+
+    A native <dialog> opened with showModal(), not a hand-rolled overlay. That
+    is what gives the focus trap, Escape to dismiss, the inert background and
+    the backdrop, none of which are worth reimplementing and all of which are
+    easy to get subtly wrong. The markup is inert and invisible until the
+    script opens it, so a visitor with JavaScript off sees the page exactly as
+    it is - the same hours are on the page itself, so nothing is lost.
+
+    Returns "" when the notice is switched off, which also drops the script
+    tag that drives it.
+    """
+    if not HOLIDAY_NOTICE_ACTIVE:
+        return ""
+    g = GREETING
+    cards = []
+    for label, rows in HOLIDAY_NOTICE["schedules"]:
+        items = "\n              ".join(
+            f"<div><dt>{day}</dt><dd>{time}</dd></div>" for day, time in rows)
+        cards.append(
+            f'<div class="hours">\n'
+            f'              <p class="hours__label">{label}</p>\n'
+            f'              <dl class="hours__list">\n'
+            f'              {items}\n'
+            f'              </dl>\n'
+            f'            </div>')
+    schedules = "\n            ".join(cards)
+    # Three parts, not one: a corner close that never scrolls away, a body
+    # that scrolls when it has to, and a foot that keeps the dismiss button on
+    # screen. The card is taller than a short laptop window and much taller
+    # than a phone, and a modal whose only way out has scrolled off the bottom
+    # is a trap.
+    return f"""
+  <dialog class="greeting" id="greeting" aria-labelledby="greeting-h">
+    <button type="button" class="greeting__close" data-greeting-close
+            aria-label="{g['close_label']}">
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <div class="greeting__body">
+      <img class="greeting__logo" src="{asset('assets/img/natfish-logo-400.png')}"
+           width="{LOGO_W}" height="{LOGO_H}" alt="{LEGAL_NO_DOT}" loading="lazy" decoding="async">
+
+      <p class="greeting__script">{g['script']}</p>
+      <h2 class="visually-hidden" id="greeting-h">{g['heading']}</h2>
+
+      <p class="greeting__lead">{g['lead']}</p>
+
+      <p class="greeting__hours-intro">{g['hours_intro']}</p>
+      <div class="greeting__schedules">
+            {schedules}
+      </div>
+
+      <p class="greeting__thanks">{g['thanks']}</p>
+    </div>
+
+    <div class="greeting__foot">
+      <button type="button" class="btn btn--primary greeting__dismiss" data-greeting-close>{g['close']}</button>
+    </div>
+  </dialog>
+"""
+
+
+def greeting_script():
+    """The one script tag the greeting needs, and only while it is up."""
+    if not HOLIDAY_NOTICE_ACTIVE:
+        return ""
+    return f"\n  <script src=\"{asset('assets/js/natfish-greeting.js')}\" defer></script>"
+
+
 def holiday_section():
     """The holiday block as a section of its own, for the homepage."""
     if not HOLIDAY_NOTICE_ACTIVE:
@@ -1668,14 +1767,14 @@ def footer(with_lightbox=False, with_ai_pill=True):
       </p>
     </div>
   </footer>
-{ai_pill() if with_ai_pill else ''}{lightbox}
+{ai_pill() if with_ai_pill else ''}{lightbox}{greeting_dialog()}
   <p class="visually-hidden" id="lang-status" role="status" aria-live="polite"></p>
 
   <script src="{asset('assets/js/natfish-strings.js')}"></script>
   <script src="{asset('assets/js/natfish-i18n.js')}"></script>
   <script src="{asset('assets/js/natfish-seasons.js')}"></script>
   <script src="{asset('assets/js/natfish.js')}"></script>
-  <script src="{asset('assets/js/natfish-ai.js')}" defer></script>
+  <script src="{asset('assets/js/natfish-ai.js')}" defer></script>{greeting_script()}
 </body>
 </html>
 """

@@ -6233,3 +6233,165 @@ body.nav-open {
 .holiday + .grid {
   margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
 }
+
+/* ---------------------------------------------------- seasonal greeting -- */
+/* TEMPORARY, alongside HOLIDAY_NOTICE_ACTIVE in tools/build_shell.py. With
+   the notice switched off the <dialog> is never emitted and none of this
+   matches, so it can stay until it is next wanted.
+
+   A native <dialog>, so the focus trap, Escape, the inert background and the
+   backdrop all come from the browser. Everything below is appearance and
+   layout.
+
+   The card is a flex column: a body that scrolls and a foot that does not.
+   Measured, the content runs about 830px on a desktop and past 1100 on a
+   phone, against 608px of room on a 360x640 handset, so it WILL scroll on
+   most screens. Letting the dismiss button scroll away with it would leave
+   the only exits as the corner cross and the Escape key, which is a trap on
+   a touch screen. The foot holds it still. */
+
+.greeting {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--turq-500);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(3, 25, 42, 0.38);
+  overflow: hidden;
+}
+
+.greeting::backdrop {
+  background: rgba(3, 25, 42, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.greeting__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.4rem, 4vw, 2.1rem) clamp(1.25rem, 4.5vw, 2.5rem) 0;
+  text-align: center;
+}
+
+.greeting__foot {
+  flex: 0 0 auto;
+  padding: clamp(0.9rem, 2.5vw, 1.25rem) clamp(1.25rem, 4.5vw, 2.5rem);
+  text-align: center;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.greeting__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.65rem;
+  z-index: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.greeting__close:hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.greeting__logo {
+  display: block;
+  width: clamp(7.5rem, 22vw, 9.5rem);
+  height: auto;
+  margin: 0 auto clamp(0.5rem, 1.5vw, 0.8rem);
+}
+
+/* Great Vibes is a formal script: it needs size and air to read as a greeting
+   rather than as a mistake, and it sits low on its line, so the line-height
+   is tightened and the descenders given room instead. */
+.greeting__script {
+  margin: 0 0 clamp(0.7rem, 2vw, 1rem);
+  font-family: "Great Vibes", "Bitter", cursive;
+  font-weight: 400;
+  font-size: clamp(1.95rem, 6.5vw, 2.6rem);
+  line-height: 1.12;
+  padding-bottom: 0.14em;
+  color: var(--teal-600);
+}
+
+.greeting__lead {
+  margin: 0 0 clamp(0.9rem, 2.5vw, 1.25rem);
+  font-size: 0.99rem;
+  color: var(--ink);
+}
+
+.greeting__hours-intro {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.greeting__schedules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: clamp(0.75rem, 2.5vw, 1.5rem);
+  text-align: left;
+  padding: clamp(0.85rem, 2.5vw, 1.15rem);
+  background: var(--sand);
+  border-radius: var(--radius);
+}
+
+/* Same stacked rows as the band on the page, for the same reason: the day and
+   the status are not a predictable width together, so side by side some rows
+   wrap and some do not. */
+.greeting__schedules .hours__list {
+  gap: 0.45rem;
+}
+
+.greeting__schedules .hours__list > div {
+  display: block;
+}
+
+.greeting__schedules .hours__list > div:last-child dt,
+.greeting__schedules .hours__list > div:last-child dd {
+  font-weight: 600;
+  color: var(--teal-600);
+}
+
+.greeting__thanks {
+  margin: clamp(0.9rem, 2.5vw, 1.25rem) 0 clamp(1rem, 2.5vw, 1.3rem);
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.greeting__dismiss {
+  min-width: 10rem;
+}
+
+/* The card arrives rather than appearing, which is what makes it read as a
+   greeting instead of an interruption. Nothing moves for anyone who has asked
+   the system not to move things. */
+@media (prefers-reduced-motion: no-preference) {
+  .greeting[open] {
+    animation: greeting-in 0.38s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+}
+
+@keyframes greeting-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
