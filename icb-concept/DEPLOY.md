@@ -165,7 +165,24 @@ form is not registered, and the fix is to deploy again.
    sort the same way whichever route they came by.
 7. Save, then open the live Careers page and send yourself a test
    application with a small PDF attached. The email should arrive with
-   the file on it.
+   the file on it. Open the submission in the dashboard too and check
+   the CV downloads: a submission can be recorded without its file.
+8. ICB'S ADDRESS NEEDS CONFIRMING, AND ONLY ICB CAN DO IT. An address
+   that is not on the hosting account's team is not trusted on sight.
+   The host emails it asking whether it wants these notifications, and
+   the notification sits at "waiting to confirm" until somebody there
+   opens that mail and chooses Confirm. Nothing is sent to them before
+   that.
+
+   So the last step of this is not yours. Ask ICB to look for it, and
+   to check their junk folder, because it arrives at a corporate
+   mailbox from a sender they have never heard from.
+
+   Submissions are still recorded while it is pending, so nothing is
+   lost. But a careers page collecting CVs that nobody is told about
+   is the same silent failure as a form that posts into thin air. Keep
+   a confirmed address of your own on the notification as well until
+   ICB's goes green, so somebody is watching in the meantime.
 
 If the test application shows the email fallback instead of a thank
 you, the form is not registered: detection was off when that deploy
