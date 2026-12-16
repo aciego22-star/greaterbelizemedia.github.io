@@ -131,7 +131,7 @@
       var iframe = doc.createElement("iframe");
       iframe.className = "roland-frame";
       iframe.setAttribute("src", ROLAND_EMBED);
-      iframe.setAttribute("title", "Roland AI — Sutherland Septic Services");
+      iframe.setAttribute("title", "Roland AI, Sutherland Septic Services");
       iframe.setAttribute("allow", "microphone");
       iframe.setAttribute("loading", "lazy");
       m.card.appendChild(iframe);
@@ -222,4 +222,116 @@
       }, 8000);
     }
   }
+
+  /* ---- Holiday greeting popup -------------------------------------------
+     Shows once per browser session. A refresh will NOT bring it back, because
+     the flag lives in sessionStorage; closing the tab or browser clears it, so
+     a fresh visit shows it again.
+
+     It also switches itself off automatically after HOLIDAY_END, so a
+     "Merry Christmas" message can never still be greeting people in February.
+     To retire it early, set HOLIDAY_ON to false. To run it again next year,
+     move the two dates below.
+  ------------------------------------------------------------------------ */
+  var HOLIDAY_ON    = true;
+  var HOLIDAY_START = "2026-12-01";
+  var HOLIDAY_END   = "2027-01-06"; // last day it may appear
+  var HOLIDAY_KEY   = "sss-holiday-2026";
+
+  function holidayInWindow() {
+    var today = new Date();
+    var d = today.getFullYear() + "-" +
+            String(today.getMonth() + 1).padStart(2, "0") + "-" +
+            String(today.getDate()).padStart(2, "0");
+    return d >= HOLIDAY_START && d <= HOLIDAY_END;
+  }
+
+  function holidayAlreadySeen() {
+    try { return sessionStorage.getItem(HOLIDAY_KEY) === "1"; }
+    catch (e) { return false; }           // private mode: just show it
+  }
+
+  function markHolidaySeen() {
+    try { sessionStorage.setItem(HOLIDAY_KEY, "1"); } catch (e) {}
+  }
+
+  var holidayModal = null;
+
+  function closeHoliday() {
+    if (!holidayModal) return;
+    holidayModal.classList.remove("open");
+    doc.body.style.overflow = "";
+    setTimeout(function () {
+      if (holidayModal && holidayModal.parentNode) holidayModal.parentNode.removeChild(holidayModal);
+      holidayModal = null;
+    }, 320);
+  }
+
+  function buildHoliday() {
+    var o = doc.createElement("div");
+    o.className = "xmas-modal";
+    o.setAttribute("role", "dialog");
+    o.setAttribute("aria-modal", "true");
+    o.setAttribute("aria-labelledby", "xmasTitle");
+
+    o.innerHTML =
+      '<div class="xmas-card">' +
+        '<button class="xmas-close" type="button" aria-label="Close holiday greeting">' +
+          '<svg class="icon" aria-hidden="true"><use href="images/icons.svg#close"></use></svg>' +
+        '</button>' +
+        '<div class="xmas-top">' +
+          '<span class="xmas-lights" aria-hidden="true"></span>' +
+          '<img class="xmas-logo" src="images/logo-full.jpg" alt="Sutherland Septic Services" width="96" height="96" />' +
+        '</div>' +
+        '<div class="xmas-body">' +
+          '<h2 class="xmas-script" id="xmasTitle">Merry Christmas<span>&amp; a Happy New Year</span></h2>' +
+          '<div class="xmas-rule" aria-hidden="true">' +
+            '<svg class="icon"><use href="images/icons.svg#sparkle"></use></svg>' +
+          '</div>' +
+          '<p class="xmas-lead">The management and staff of <strong>Sutherland Septic Services</strong> wish you and your family a Merry Christmas and a Happy New Year.</p>' +
+          '<p class="xmas-open"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#clock"></use></svg> Open 24 hours, all through the holidays</p>' +
+          '<p class="xmas-note">Septic trouble does not take a holiday, so neither do we. Message us, book with Roland, or call any time.</p>' +
+          '<div class="xmas-actions">' +
+            '<button class="btn btn-primary btn-block" data-xmas-roland type="button">' +
+              '<svg class="icon" aria-hidden="true"><use href="images/icons.svg#chat"></use></svg> Book with Roland AI</button>' +
+            '<a class="btn btn-whatsapp btn-block" href="https://wa.me/5016146462">' +
+              '<svg class="icon" aria-hidden="true"><use href="images/icons.svg#whatsapp"></use></svg> WhatsApp Us</a>' +
+            '<a class="btn btn-dark btn-block" href="tel:+5016146462">' +
+              '<svg class="icon" aria-hidden="true"><use href="images/icons.svg#phone"></use></svg> Call 614-6462</a>' +
+          '</div>' +
+          '<p class="xmas-thanks">Thank you for your overwhelming support in 2026. We look forward to serving you in 2027 and beyond.</p>' +
+          '<p class="xmas-slogan">Sutherland Septic Services<span>"#1 inna d #2 business"</span></p>' +
+        '</div>' +
+      '</div>';
+
+    doc.body.appendChild(o);
+
+    o.querySelector(".xmas-close").addEventListener("click", closeHoliday);
+    o.addEventListener("click", function (e) { if (e.target === o) closeHoliday(); });
+    o.querySelector("[data-xmas-roland]").addEventListener("click", function () {
+      closeHoliday();
+      setTimeout(function () { if (window.openRoland) window.openRoland(); }, 260);
+    });
+    // dialing or messaging should dismiss the greeting behind it
+    o.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me"]').forEach(function (a) {
+      a.addEventListener("click", function () { setTimeout(closeHoliday, 120); });
+    });
+
+    holidayModal = o;
+    return o;
+  }
+
+  if (HOLIDAY_ON && holidayInWindow() && !holidayAlreadySeen()) {
+    markHolidaySeen();
+    setTimeout(function () {
+      var o = buildHoliday();
+      requestAnimationFrame(function () {
+        o.classList.add("open");
+        doc.body.style.overflow = "hidden";
+        var c = o.querySelector(".xmas-close");
+        if (c) c.focus();
+      });
+    }, 700); // let the page paint first
+  }
+
 })();
