@@ -174,6 +174,27 @@ fallback is what the applicant would have been given too.
 
 Two things worth knowing before this goes to ICB.
 
+**A flagged application is a silent one.** Every submission is run
+through the host's spam filtering, and one it flags produces no
+notification email at all. There is no setting to turn that off. The
+submission is still kept and still listed under the form, just set
+apart from the rest, so nothing is destroyed; but nobody is told it
+arrived, and ICB's first sign of it would be the applicant asking why
+they never heard back.
+
+This is the one hole the page cannot cover. The page's promise is that
+it never says an application was sent unless the handler confirmed it
+took one, and that holds here: the handler did take it. Accepted and
+read are not the same thing.
+
+So somebody has to look at the form in the dashboard now and then, the
+spam list included, rather than trusting the inbox to be complete.
+Worth saying plainly to ICB when the page is handed over, because it
+is theirs to own once the notifications point at them. A test
+application sent to prove the form works is the most likely thing of
+all to be flagged, having made-up details and a placeholder file, so
+do not read one flagged test as the form being broken.
+
 **Where the files sit.** An uploaded CV is stored by the host, and the
 email ICB receives links to it. So the host holds applicants' CVs and
 their contact details, not just ICB. That is ordinary for a careers
