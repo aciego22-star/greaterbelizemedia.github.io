@@ -33,8 +33,21 @@
    and an attribute put back on the form by a later edit would undo it
    quietly.
 
-   Run before building and, once the form is registered, against the
-   deploy.
+   DO NOT POINT THIS AT A LIVE DEPLOY WHERE THE FORM IS REGISTERED.
+   It submits an application to prove the honest path works. Against a
+   folder or a deploy with no handler that costs nothing: the post
+   fails, which is the thing being checked. Against a registered form
+   it is a real submission, and if notifications are already pointed at
+   icb@icbinsurance.com then ICB receives a CV from "Check Applicant"
+   and has to work out who sent it. It would also report a false
+   failure, because a working deploy correctly shows the thank you
+   where this expects the fallback.
+
+   So it refuses anything but localhost unless ICB_ALLOW_LIVE=1 is set,
+   which is there for a deploy whose form is NOT yet registered. Run it
+   before building, and against a staging deploy before detection is
+   switched on. After that, the page itself is the instrument: a real
+   application that shows the thank you proves the handler took it.
    ========================================================================== */
 const fs = require("fs");
 const path = require("path");
@@ -67,6 +80,17 @@ function registeredFields() {
   let m;
   while ((m = re.exec(form[0]))) names.push(m[1]);
   return { names: names, html: form[0] };
+}
+
+const LOCAL = /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:|\/|$)/.test(TARGET);
+if (!LOCAL && process.env.ICB_ALLOW_LIVE !== "1") {
+  console.error(
+    "check/careers: refusing to run against " + TARGET + ".\n" +
+    "This check SUBMITS an application. If that host has the careers form\n" +
+    "registered, the submission is real and ICB may receive it.\n" +
+    "If you are certain the form is not registered there, set ICB_ALLOW_LIVE=1.");
+  process.exitCode = 1;
+  return;
 }
 
 (async () => {
