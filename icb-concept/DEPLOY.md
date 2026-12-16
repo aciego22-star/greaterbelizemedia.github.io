@@ -146,19 +146,31 @@ hosting, and it needs no code. It does need to be told where to send
 what it receives, and until it is told, applications sit in the Netlify
 dashboard instead of arriving at ICB.
 
-Do this once, after the first deploy that includes the Careers page:
+ORDER MATTERS. The handler reads a deploy's HTML as that deploy is
+published, so it only ever sees a form that was already there. Turning
+detection on does not reach back into deploys that have already
+happened. Turn it on first, deploy second. The other way round and the
+form is not registered, and the fix is to deploy again.
 
-1. In Netlify, open the site, then **Forms**. A form named `careers`
-   is listed. If it is not, the deploy did not include the Careers
-   page; redeploy and look again.
-2. Open it, then **Settings and usage**, then **Form notifications**.
-3. **Add notification**, **Email notification**.
-4. Send it to `icb@icbinsurance.com`. In the subject line put
+1. In Netlify, open the site, then **Forms**, and press **Enable form
+   detection**. Do this before the deploy, not after.
+2. Deploy the ZIP that contains the Careers page.
+3. Back in **Forms**, a form named `careers` is now listed. If it is
+   not, either detection was switched on after that deploy or the
+   deploy did not contain the page. Deploy again and look again.
+4. Open it, then **Settings and usage**, then **Form notifications**.
+5. **Add notification**, **Email notification**.
+6. Send it to `icb@icbinsurance.com`. In the subject line put
    `Careers`, which is the word ICB asked applicants to use, so these
    sort the same way whichever route they came by.
-5. Save, then open the live Careers page and send yourself a test
+7. Save, then open the live Careers page and send yourself a test
    application with a small PDF attached. The email should arrive with
    the file on it.
+
+If the test application shows the email fallback instead of a thank
+you, the form is not registered: detection was off when that deploy
+went out. Deploy again with it on. Nothing was lost, because the
+fallback is what the applicant would have been given too.
 
 Two things worth knowing before this goes to ICB.
 
