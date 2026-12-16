@@ -318,9 +318,26 @@ ICB.views = ICB.views || {};
           return;
         }
 
-        /* Posted to this page's own address. The host matches it to
-           the form by the form-name field rather than by the path. */
-        fetch(window.location.pathname, { method: "POST", body: new FormData(form) })
+        /* Posted to the site root, NOT to this page's own address.
+
+           This was wrong first time round and cost a night of
+           debugging, so it is worth the paragraph. The handler does
+           match a submission to its form by the form-name field in the
+           body, but it only inspects posts made to the root or to the
+           registration file. A post to a sub-path such as /careers is
+           not examined at all: the CDN simply serves the page that
+           lives there, with a 200, and the submission goes nowhere.
+
+           A 200 therefore does NOT prove the submission was taken. It
+           proved only that something answered. The first live test
+           showed the applicant a thank you, recorded nothing, and
+           emailed nobody, which is the exact failure this file was
+           written to make impossible.
+
+           The dashboard count is the only real proof, and it is the
+           thing to check after any change here. Do not take a 200 at
+           face value again. */
+        fetch("/", { method: "POST", body: new FormData(form) })
           .then(function (res) {
             restore();
             /* ONLY a response the handler accepted counts. A 404 means
