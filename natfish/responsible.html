@@ -6223,6 +6223,95 @@ body.nav-open {
   box-shadow: 0 12px 30px rgba(3, 25, 42, 0.13);
 }
 
+/* ------------------------------------------------------ holiday notice -- */
+/* TEMPORARY, and tied to tools/build_shell.py's HOLIDAY_NOTICE_ACTIVE. When
+   that is switched off the markup stops being emitted and these rules match
+   nothing, so they can stay until the next holiday rather than being removed
+   and rewritten.
+
+   Two columns on a wide screen, the greeting on the left and the two
+   schedules on the right; one column below that, with the greeting first,
+   because the message is the part worth reading on a phone and the dates are
+   the part worth scanning. The schedules reuse .hours, so the holiday dates
+   line up with the regular opening times they sit beside on the Contact
+   page. */
+
+.holiday {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--turq-500);
+  border-radius: var(--radius);
+}
+
+.section--sand .holiday {
+  background: var(--white);
+}
+
+.holiday__intro h2,
+.holiday__intro h3 {
+  margin: 0.35rem 0 0.75rem;
+}
+
+.holiday__message {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+
+.holiday__intro-note {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+
+.holiday__schedules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+/* Each row stacks instead of sitting day-left/time-right. The regular hours
+   lists get away with one line a row because "Monday to Friday" and "8:00
+   a.m. to 5:00 p.m." are a predictable width. These are not: "Friday 25
+   December / Closed" fits on one line and "Thursday 24 December / Closing at
+   12:00 p.m." does not, so some rows wrapped and some did not and the list
+   stopped reading as a list. Stacked, every row is the same shape. */
+.holiday__schedules .hours__list {
+  gap: 0.6rem;
+}
+
+.holiday__schedules .hours__list > div {
+  display: block;
+}
+
+.holiday__schedules .hours__list dd {
+  margin-top: 0.05rem;
+}
+
+/* The last row of each schedule is the day service resumes, which is the
+   opposite of a closure and should not read as one more line of the same. */
+.holiday__schedules .hours__list > div:last-child dt,
+.holiday__schedules .hours__list > div:last-child dd {
+  font-weight: 600;
+  color: var(--teal-600);
+}
+
+@media (max-width: 860px) {
+  .holiday {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* On the Contact page the block sits between the section heading and the
+   contact cards, so it needs the gap the grid below it does not provide. */
+.holiday + .grid {
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
   </style>
   <script type="application/ld+json">
   {
@@ -6733,7 +6822,7 @@ body.nav-open {
 
   <p class="visually-hidden" id="lang-status" role="status" aria-live="polite"></p>
 
-  <script src="assets/js/natfish-strings.js?v=9d98ccbf"></script>
+  <script src="assets/js/natfish-strings.js?v=ce14c0d1"></script>
   <script src="assets/js/natfish-i18n.js?v=b8a289c3"></script>
   <script src="assets/js/natfish-seasons.js?v=c270a135"></script>
   <script src="assets/js/natfish.js?v=79e88ac3"></script>

@@ -101,6 +101,109 @@ MARKET_HOURS = [
 # The one-line form, for a sentence that has room for the weekday office hours
 # and nothing more. Everywhere with room for the full picture uses the lists.
 HOURS = "Monday to Friday, 8:00 a.m. to 5:00 p.m."
+
+# ------------------------------------------------------- holiday notice --
+#
+# TEMPORARY. This is dated content and it goes stale on 4 January 2027, the
+# morning regular hours resume. Set HOLIDAY_NOTICE_ACTIVE to False and rebuild
+# and the band disappears from every page that carries it; nothing else has to
+# be touched and the dates below can stay for next year's reference.
+#
+# PROVENANCE. The schedule is the client's, given by Ms. Denise O'Brien by
+# email on 14 December 2026 in reply to a direct question about hours for the
+# rest of the year. The dates and times are hers exactly. The WEEKDAY NAMES
+# are ours, worked out from the calendar rather than supplied, and they check
+# out against the schedule: the two half days fall on Thursdays, the two
+# closures run Friday and Saturday, and both "resume regular hours" days are
+# Mondays with a Sunday in between that the co-operative does not open on
+# anyway.
+#
+# The greeting is approved and its SCOPE is approved too. The client was asked
+# whether the message could thank members, customers and partners, wish them a
+# Merry Christmas and a prosperous New Year, AND outline what to expect next
+# year. The reply approved the first three and refused the last: "no what to
+# expect next year tho". So there is no forward-looking sentence here, and one
+# must not be added without asking again.
+HOLIDAY_NOTICE_ACTIVE = True
+
+HOLIDAY_NOTICE = {
+    "eyebrow": "Season&rsquo;s greetings",
+    "heading": "Holiday hours at NatFish",
+    "message": (
+        "The co-operative thanks its members, its customers and its partners "
+        "for their continued support throughout the year, and wishes everyone "
+        "a Merry Christmas and a prosperous New Year."
+    ),
+    "intro": (
+        "The office and the seafood market keep the hours below over "
+        "Christmas and New Year. Regular hours apply on every other day."
+    ),
+    "schedules": [
+        ("Christmas", [
+            ("Thursday 24 December", "Closing at 12:00 p.m."),
+            ("Friday 25 December", "Closed"),
+            ("Saturday 26 December", "Closed"),
+            ("Monday 28 December", "Regular hours resume"),
+        ]),
+        ("New Year", [
+            ("Thursday 31 December", "Closing at 12:00 p.m."),
+            ("Friday 1 January", "Closed"),
+            ("Saturday 2 January", "Closed"),
+            ("Monday 4 January", "Regular hours resume"),
+        ]),
+    ],
+}
+
+
+def holiday_block(*, heading_id, heading_level="h2"):
+    """The holiday hours and the season's greeting, as one block.
+
+    Returns "" when the notice is switched off, so every call site empties
+    itself at once rather than each page needing its own guard.
+
+    The schedules reuse the `.hours` list the Contact page already uses for
+    regular opening times, so a visitor reads the holiday dates in the same
+    shape as the hours directly beside them.
+    """
+    if not HOLIDAY_NOTICE_ACTIVE:
+        return ""
+    n = HOLIDAY_NOTICE
+    cards = []
+    for label, rows in n["schedules"]:
+        items = "\n                ".join(
+            f"<div><dt>{day}</dt><dd>{time}</dd></div>" for day, time in rows)
+        cards.append(
+            f'<div class="hours">\n'
+            f'                <p class="hours__label">{label}</p>\n'
+            f'                <dl class="hours__list">\n'
+            f'                {items}\n'
+            f'                </dl>\n'
+            f'              </div>')
+    schedules = "\n              ".join(cards)
+    return f"""<div class="holiday reveal">
+            <div class="holiday__intro">
+              <span class="eyebrow">{n['eyebrow']}</span>
+              <{heading_level} id="{heading_id}">{n['heading']}</{heading_level}>
+              <p class="holiday__message">{n['message']}</p>
+              <p class="holiday__intro-note">{n['intro']}</p>
+            </div>
+            <div class="holiday__schedules">
+              {schedules}
+            </div>
+          </div>"""
+
+
+def holiday_section():
+    """The holiday block as a section of its own, for the homepage."""
+    if not HOLIDAY_NOTICE_ACTIVE:
+        return ""
+    return f"""
+    <section class="section section--sand" aria-labelledby="holiday-h">
+      <div class="container">
+        {holiday_block(heading_id="holiday-h")}
+      </div>
+    </section>
+"""
 MAPS = ("https://www.google.com/maps/search/?api=1&amp;query="
         "%231+Angel+Lane%2C+Belize+City%2C+Belize")
 

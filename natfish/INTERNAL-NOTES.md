@@ -2161,3 +2161,55 @@ Whether anything specific from the Facebook promotion should be reflected in
 the piece. The article stands on its own without it, but if the campaign made
 a particular offer or named a format, the article is the natural place to
 echo it and nobody here can see the post.
+
+## TEMPORARY: the Christmas and New Year notice
+
+Published 16 December 2026. **It goes stale on the morning of Monday 4
+January 2027**, when regular hours resume.
+
+To take it down: set `HOLIDAY_NOTICE_ACTIVE = False` in
+`tools/build_shell.py` and rebuild. The band stops being emitted on both
+pages that carry it, the CSS block matches nothing and can stay, and the
+dates and the Spanish can stay too, as a starting point for next year.
+
+### What was approved, and what was refused
+
+The client was asked two things by email on 14 December and answered both.
+
+The schedule is Ms. Denise O'Brien's, given verbatim. The **weekday names are
+ours**, worked out from the calendar rather than supplied, so they were
+checked against her schedule before publishing: both half days fall on a
+Thursday, both closures run Friday and Saturday, and both "resume regular
+hours" days are Mondays with a Sunday between that the co-operative does not
+open on anyway. All four line up, which is the evidence that the dates were
+transcribed correctly.
+
+The greeting's scope was explicitly narrowed. The ask was whether the message
+could thank members, customers and partners, wish them a Merry Christmas and
+a prosperous New Year, **and** outline what to expect next year. The reply
+approved the first three and refused the last: "no what to expect next year
+tho". So there is no forward-looking sentence, and the comment above
+`HOLIDAY_NOTICE` records that refusal so it is not helpfully added later by
+someone who did not see the email.
+
+### One thing the client has not confirmed
+
+The question asked about "Natfish and the seafood market" and the answer gave
+a single schedule, so the notice says the office and the market both keep
+these hours. That is the natural reading but it was not stated, and the site
+carries two different sets of regular hours for the two. If the market's
+holiday hours differ, this is the line to change.
+
+### Design note
+
+The schedules reuse the `.hours` list from the Contact page so the holiday
+dates read in the same shape as the regular opening times beside them, but
+their rows STACK rather than sitting day-left / time-right. The regular lists
+get away with one line a row because "Monday to Friday" and "8:00 a.m. to
+5:00 p.m." are a predictable width; these are not. "Friday 25 December /
+Closed" fits on one line and "Thursday 24 December / Closing at 12:00 p.m."
+does not, so half the rows wrapped and half did not and the list stopped
+reading as a list. Caught on the rendered page, not in the markup.
+
+Thirteen pages at 1440 and 390: no console errors, no failed requests, no
+horizontal overflow. Spanish 756 strings, 0 missing.

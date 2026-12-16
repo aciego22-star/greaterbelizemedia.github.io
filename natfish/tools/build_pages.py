@@ -23,7 +23,7 @@ from build_shell import (
     AI_PAGE, HOURS, MARKET_HOURS, OFFICE_HOURS, RULE_WAVE, SITE_URL,
     NAV_LABEL, ORG_ID, _plain, faq_node, page_url, shipped_image,
     about_hero_preload, contact_strip, cta_band, faq_section, footer, head,
-    header, hero_picture,
+    header, hero_picture, holiday_block, holiday_section,
     hero_preload, hero_tiers, identity_ribbon, logo_full, banner_tiers,
     page_banner, page_banner_preload, page_hero, picture,
 )
@@ -443,7 +443,7 @@ def home():
         </ul>
       </div>
     </div>
-
+{holiday_section()}
     <section class="section" aria-labelledby="home-about-h">
       <div class="container">
         <div class="split">
@@ -2528,6 +2528,8 @@ def contact():
             For co-operative matters, media requests and general questions.
           </p>
         </div>
+
+        {holiday_block(heading_id="holiday-contact-h", heading_level="h3")}
 
         <div class="grid grid--3">
           <div class="contact-card reveal">

@@ -2839,3 +2839,36 @@ ES.update({
         "los pescadores beliceños que realizaron la captura, y le da al "
         "comprador un único punto de contacto para la línea Belizean Pride.",
 })
+
+# TEMPORARY: the holiday notice. Remove alongside HOLIDAY_NOTICE_ACTIVE in
+# tools/build_shell.py once the season is over, or leave it for next year.
+# Times follow the "a. m." / "p. m." spacing the rest of the hours use, and
+# months and weekdays are lower case in Spanish except where the phrase
+# starts, which is how "Lunes a viernes" and "Sábado" are already handled.
+ES.update({
+    "Season’s greetings": "Felices fiestas",
+    "Holiday hours at NatFish": "Horario festivo de NatFish",
+    "The co-operative thanks its members, its customers and its partners for their continued support throughout the year, and wishes everyone a Merry Christmas and a prosperous New Year.":
+        "La cooperativa agradece a sus socios, a sus clientes y a sus aliados "
+        "su apoyo constante durante todo el año, y les desea a todos una "
+        "Feliz Navidad y un próspero Año Nuevo.",
+    "The office and the seafood market keep the hours below over Christmas and New Year. Regular hours apply on every other day.":
+        "La oficina y el mercado de productos del mar mantienen el siguiente "
+        "horario durante la Navidad y el Año Nuevo. El resto de los días rige "
+        "el horario habitual.",
+
+    "Christmas": "Navidad",
+    "New Year": "Año Nuevo",
+    "Closed": "Cerrado",
+    "Closing at 12:00 p.m.": "Cierra a las 12:00 p. m.",
+    "Regular hours resume": "Se retoma el horario habitual",
+
+    "Thursday 24 December": "Jueves 24 de diciembre",
+    "Friday 25 December": "Viernes 25 de diciembre",
+    "Saturday 26 December": "Sábado 26 de diciembre",
+    "Monday 28 December": "Lunes 28 de diciembre",
+    "Thursday 31 December": "Jueves 31 de diciembre",
+    "Friday 1 January": "Viernes 1 de enero",
+    "Saturday 2 January": "Sábado 2 de enero",
+    "Monday 4 January": "Lunes 4 de enero",
+})
