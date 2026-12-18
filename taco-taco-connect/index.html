@@ -607,6 +607,66 @@ a,button,[tabindex],label,summary{touch-action:manipulation}
 }
 
 /* ============================================================
+   CHRISTMAS
+   A seasonal coat over whatever the page is already doing. It never
+   replaces the day/dusk/night sky or the hours logic: [data-season] is a
+   second, independent attribute, so the mascot still wakes, takes his
+   morning drink and goes to sleep on schedule, just dressed for it.
+
+   It switches itself on and off by date, so nothing has to be uploaded
+   again in January.
+   ============================================================ */
+
+/* Snow sits BEHIND the content and in FRONT of the ground, so it drifts
+   across the sky and between the cards but never over a word of text. It
+   is fixed rather than absolute: the page is several thousand pixels
+   tall, and a flake animated across all of that falls absurdly slowly. */
+.snow{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.6s var(--ease);
+}
+[data-season="christmas"] .snow{opacity:1}
+.snow i{
+  position:absolute;
+  top:0;
+  left:var(--sl);
+  width:var(--ss);
+  height:var(--ss);
+  border-radius:50%;
+  background:#FFFDF8;
+  box-shadow:0 0 var(--sg,6px) rgba(255,255,255,.75);
+  opacity:0;
+  animation:snowfall var(--sd) linear infinite var(--sdl);
+}
+@keyframes snowfall{
+  0%   {opacity:0;   transform:translate3d(0,-12vh,0) rotate(0deg)}
+  8%   {opacity:var(--so,.85)}
+  92%  {opacity:var(--so,.85)}
+  100% {opacity:0;   transform:translate3d(var(--sx,16px),108vh,0) rotate(260deg)}
+}
+
+/* the brand bar goes Christmas, which costs one rule */
+[data-season="christmas"] .flavour-bar i:nth-child(1){background:#C8102E}
+[data-season="christmas"] .flavour-bar i:nth-child(2){background:#F5F3EC}
+[data-season="christmas"] .flavour-bar i:nth-child(3){background:#1E7A46}
+[data-season="christmas"] .flavour-bar i:nth-child(4){background:#E8B33A}
+
+/* the greeting gets its own colours, distinct from open-green and closing-red */
+[data-callout="christmas"] .hype{background:#14532D;color:#FFF6E5}
+[data-callout="christmas"] .hype .hype__dot{color:#E8B33A}
+
+@media (prefers-reduced-motion:reduce){
+  /* Snow that cannot fall is just white dots parked on the page, so it goes
+     entirely rather than freezing at the first frame. */
+  .snow{display:none !important}
+}
+
+/* ============================================================
    THE MOON AND THE STARS
    Both live inside the 3D scene and sit further back than the outer ring,
    so the parallax carries them with everything else. They are painted at
@@ -1602,6 +1662,7 @@ footer{
 
 <div class="nightfall" aria-hidden="true"></div>
 <div class="daybreak" aria-hidden="true"></div>
+<div class="snow" aria-hidden="true"><i style="--sl:37.2%;--ss:4px;--sd:16.4s;--sdl:-13.4s;--sx:55px;--so:0.62;--sg:4px"></i><i style="--sl:93.9%;--ss:4px;--sd:12.2s;--sdl:-7.6s;--sx:9px;--so:0.74;--sg:6px"></i><i style="--sl:41.0%;--ss:6px;--sd:16.8s;--sdl:-1.6s;--sx:54px;--so:0.80;--sg:9px"></i><i style="--sl:28.4%;--ss:6px;--sd:15.6s;--sdl:-11.3s;--sx:-47px;--so:0.48;--sg:6px"></i><i style="--sl:17.8%;--ss:4px;--sd:13.4s;--sdl:-6.8s;--sx:32px;--so:0.55;--sg:9px"></i><i style="--sl:30.7%;--ss:4px;--sd:9.6s;--sdl:-10.9s;--sx:-3px;--so:0.64;--sg:6px"></i><i style="--sl:38.0%;--ss:9px;--sd:9.2s;--sdl:-14.8s;--sx:51px;--so:0.58;--sg:6px"></i><i style="--sl:34.6%;--ss:7px;--sd:16.7s;--sdl:-1.4s;--sx:0px;--so:0.48;--sg:6px"></i><i style="--sl:12.7%;--ss:7px;--sd:16.2s;--sdl:-18.8s;--sx:31px;--so:0.64;--sg:4px"></i><i style="--sl:62.4%;--ss:5px;--sd:9.2s;--sdl:-11.7s;--sx:36px;--so:0.68;--sg:4px"></i><i style="--sl:75.8%;--ss:5px;--sd:10.0s;--sdl:-17.5s;--sx:20px;--so:0.82;--sg:4px"></i><i style="--sl:69.1%;--ss:7px;--sd:14.2s;--sdl:-8.7s;--sx:-32px;--so:0.64;--sg:6px"></i><i style="--sl:9.9%;--ss:5px;--sd:12.2s;--sdl:-6.6s;--sx:16px;--so:0.49;--sg:9px"></i><i style="--sl:63.4%;--ss:9px;--sd:15.3s;--sdl:-15.5s;--sx:52px;--so:0.59;--sg:4px"></i><i style="--sl:76.8%;--ss:5px;--sd:16.2s;--sdl:-6.4s;--sx:-33px;--so:0.55;--sg:9px"></i><i style="--sl:60.0%;--ss:9px;--sd:17.0s;--sdl:-4.5s;--sx:55px;--so:0.70;--sg:4px"></i><i style="--sl:55.8%;--ss:4px;--sd:9.4s;--sdl:-7.8s;--sx:-18px;--so:0.57;--sg:9px"></i><i style="--sl:49.0%;--ss:7px;--sd:18.1s;--sdl:-3.9s;--sx:-36px;--so:0.94;--sg:4px"></i><i style="--sl:42.9%;--ss:4px;--sd:12.6s;--sdl:-2.0s;--sx:-61px;--so:0.94;--sg:9px"></i><i style="--sl:0.6%;--ss:4px;--sd:16.1s;--sdl:-17.6s;--sx:3px;--so:0.68;--sg:4px"></i><i style="--sl:51.0%;--ss:4px;--sd:14.9s;--sdl:-11.8s;--sx:-54px;--so:0.48;--sg:6px"></i><i style="--sl:31.3%;--ss:4px;--sd:15.4s;--sdl:-16.4s;--sx:21px;--so:0.94;--sg:6px"></i><i style="--sl:0.9%;--ss:6px;--sd:9.5s;--sdl:-6.8s;--sx:-28px;--so:0.86;--sg:9px"></i><i style="--sl:72.6%;--ss:6px;--sd:10.2s;--sdl:-12.2s;--sx:-19px;--so:0.59;--sg:4px"></i><i style="--sl:18.5%;--ss:5px;--sd:18.8s;--sdl:-13.6s;--sx:-29px;--so:0.50;--sg:4px"></i><i style="--sl:85.2%;--ss:3px;--sd:14.9s;--sdl:-16.8s;--sx:-55px;--so:0.63;--sg:6px"></i></div>
 
 <!-- Tacos drifting and turning the whole way down the page, over every
      section rather than only behind the hero. -->
@@ -1973,9 +2034,13 @@ footer{
       mascot_alt_sleep: "The Taco Taco mascot asleep, because the restaurant is closed",
       snore_label: "Tap the taco to hear him snore",
       mascot_alt_coffee: "The Taco Taco mascot with a morning coffee, waiting to open",
+      mascot_alt_xmas: "The Taco Taco mascot in a Santa sombrero, holding a candy cane",
+      mascot_alt_xmas_dawn: "The Taco Taco mascot in a Santa sombrero with a candy cane, waiting to open",
+      mascot_alt_xmas_sleep: "The Taco Taco mascot asleep in a Santa sombrero, because the restaurant is closed",
       hype_opening: "Opening soon",
       hype_open: "We're open · Stop on by",
       hype_closing: "Closing soon · Last call",
+      hype_christmas: "Merry Christmas 🎄",
       hero_title: "Taco Taco Connect",
       hero_tagline: "Everything Taco Taco. One place.",
       hero_lede: "Explore our menu, order your favourites, find us online and stay connected with Taco Taco Mexican Restaurant in Belmopan.",
@@ -2036,9 +2101,13 @@ footer{
       mascot_alt_sleep: "La mascota de Taco Taco dormida, porque el restaurante está cerrado",
       snore_label: "Toca el taco para oírlo roncar",
       mascot_alt_coffee: "La mascota de Taco Taco con un café, esperando para abrir",
+      mascot_alt_xmas: "La mascota de Taco Taco con sombrero de Santa y un bastón de caramelo",
+      mascot_alt_xmas_dawn: "La mascota de Taco Taco con sombrero de Santa y un bastón de caramelo, esperando para abrir",
+      mascot_alt_xmas_sleep: "La mascota de Taco Taco dormida con sombrero de Santa, porque el restaurante está cerrado",
       hype_opening: "Abrimos pronto",
       hype_open: "Estamos abiertos · Pásate",
       hype_closing: "Cerramos pronto · Último pedido",
+      hype_christmas: "¡Feliz Navidad! 🎄",
       hero_title: "Taco Taco Connect",
       hero_tagline: "Todo Taco Taco. En un solo lugar.",
       hero_lede: "Explora nuestro menú, ordena tus favoritos, encuéntranos en línea y mantente conectado con Taco Taco Mexican Restaurant en Belmopan.",
@@ -2239,6 +2308,7 @@ footer{
     try {
       var parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Belize", weekday: "short",
+        month: "numeric", day: "numeric",
         hour: "2-digit", minute: "2-digit", hour12: false
       }).formatToParts(new Date());
       var got = {};
@@ -2246,8 +2316,14 @@ footer{
       var day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(got.weekday);
       var hour = parseInt(got.hour, 10) % 24;
       var minute = parseInt(got.minute, 10);
+      var month = parseInt(got.month, 10);
+      var date = parseInt(got.day, 10);
       if (day < 0 || isNaN(hour) || isNaN(minute)) return null;
-      return { day: day, minutes: hour * 60 + minute };
+      // month and date are only used by the Christmas window; if the runtime
+      // withholds them the season simply never opens, which is the safe way
+      // for it to fail.
+      return { day: day, minutes: hour * 60 + minute,
+               month: isNaN(month) ? 0 : month, date: isNaN(date) ? 0 : date };
     } catch (e) { return null; }
   }
 
@@ -2268,6 +2344,32 @@ footer{
     night: { webp: "assets/mascot-sleep-400.webp 557w, assets/mascot-sleep.webp 1114w",
              png: "assets/mascot-sleep.png", alt: "mascot_alt_sleep" }
   };
+
+  // The same three poses, dressed for Christmas. Only fetched in December, and
+  // only the one the hour calls for.
+  var MASCOT_XMAS = {
+    open:  { webp: "assets/mascot-xmas-400.webp 557w, assets/mascot-xmas.webp 1114w",
+             png: "assets/mascot-xmas.png", alt: "mascot_alt_xmas" },
+    dawn:  { webp: "assets/mascot-xmas-dawn-400.webp 557w, assets/mascot-xmas-dawn.webp 1114w",
+             png: "assets/mascot-xmas-dawn.png", alt: "mascot_alt_xmas_dawn" },
+    night: { webp: "assets/mascot-xmas-sleep-400.webp 557w, assets/mascot-xmas-sleep.webp 1114w",
+             png: "assets/mascot-xmas-sleep.png", alt: "mascot_alt_xmas_sleep" }
+  };
+
+  // December 1st to January 6th: Christmas through to Día de Reyes, which is
+  // when the season actually ends in Belize rather than on Boxing Day. Read
+  // off the Belize date, like everything else here, so a visitor's own
+  // timezone cannot start or end it early. It turns itself off, so nothing
+  // needs re-uploading in January.
+  var XMAS_FROM = { month: 12, day: 1 };
+  var XMAS_UNTIL = { month: 1, day: 6 };
+
+  function isChristmas(now) {
+    if (!now) return false;
+    if (now.month === XMAS_FROM.month) return now.date >= XMAS_FROM.day;
+    if (now.month === XMAS_UNTIL.month) return now.date <= XMAS_UNTIL.day;
+    return false;
+  }
 
   // Shut, but morning: he is up with a coffee rather than asleep. Defined as
   // "from seven until today's opening", so it follows the HOURS table instead
@@ -2295,6 +2397,9 @@ footer{
      ------------------------------------------------------------------ */
   var LAST_CALL = 120;              // minutes before closing that "soon" starts
   var HYPE_SPOTS = ["a", "b", "c"];
+  // The pom-pom raises his silhouette into the top-left spot, so in December
+  // the badge tours only the two below him and never crosses the hat.
+  var HYPE_SPOTS_XMAS = ["b", "c"];
   var HYPE_IN = 5600;               // how long it stays up
   var HYPE_OUT = 2600;              // and how long the gap is
   var hypeSpot = 0, hypeTimer = null, hypeHold = null;
@@ -2313,10 +2418,27 @@ footer{
     hypeTimer = hypeHold = null;
   }
 
+  // What the badge is saying between pops. In December it alternates with the
+  // greeting, so the trading message still gets said; at night, when there is
+  // no trading message, the greeting has the badge to itself.
+  var hypeBase = "", hypeLang = "en";
+
+  function sayHype(which) {
+    var el = document.getElementById("hype");
+    var label = document.getElementById("hype-text");
+    if (!el || !label) return;
+    var dict = I18N[hypeLang] || I18N.en;
+    label.textContent = dict["hype_" + which] || "";
+    document.documentElement.dataset.callout = which;
+  }
+
   function popHype() {
     var el = document.getElementById("hype");
     if (!el) return;
-    el.dataset.spot = HYPE_SPOTS[hypeSpot % HYPE_SPOTS.length];
+    var xmas = document.documentElement.dataset.season === "christmas";
+    sayHype(xmas && (!hypeBase || hypeSpot % 2 === 1) ? "christmas" : hypeBase);
+    var spots = xmas ? HYPE_SPOTS_XMAS : HYPE_SPOTS;
+    el.dataset.spot = spots[hypeSpot % spots.length];
     hypeSpot++;
     requestAnimationFrame(function () { el.classList.add("is-in"); });
     hypeHold = setTimeout(function () { el.classList.remove("is-in"); }, HYPE_IN);
@@ -2326,15 +2448,16 @@ footer{
     var el = document.getElementById("hype");
     var label = document.getElementById("hype-text");
     if (!el || !label) return;
-    var dict = I18N[lang] || I18N.en;
-    if (!callout) {
+    var xmas = document.documentElement.dataset.season === "christmas";
+    hypeBase = callout;
+    hypeLang = lang;
+    if (!callout && !xmas) {
       stopHype();
       el.classList.remove("is-in");
       delete document.documentElement.dataset.callout;
       return;
     }
-    label.textContent = dict["hype_" + callout] || "";
-    document.documentElement.dataset.callout = callout;
+    sayHype(callout || "christmas");
     if (stillMotion && stillMotion.matches) { stopHype(); return; }
     if (hypeTimer) return;                    // already touring; do not restart it
     popHype();
@@ -2403,11 +2526,13 @@ footer{
     var png = document.getElementById("mascot-png");
     var img = document.getElementById("mascot-img");
     if (!webp || !png || !img) return;
-    var want = MASCOT[state] || MASCOT.open;
-    if (mascotState !== state) {
+    var set = document.documentElement.dataset.season === "christmas" ? MASCOT_XMAS : MASCOT;
+    var want = set[state] || set.open;
+    var key = state + ":" + (document.documentElement.dataset.season || "");
+    if (mascotState !== key) {
       webp.srcset = want.webp;
       png.srcset = want.png;
-      mascotState = state;
+      mascotState = key;
     }
     img.dataset.i18nAlt = want.alt;
     var dict = I18N[lang] || I18N.en;
@@ -2455,6 +2580,8 @@ footer{
     var phase = phaseFor(now, today);
     document.documentElement.dataset.open = isOpen ? "open" : "closed";
     document.documentElement.dataset.phase = phase;
+    if (isChristmas(now)) document.documentElement.dataset.season = "christmas";
+    else delete document.documentElement.dataset.season;
     setMascot(phase, lang);
     runHype(calloutFor(now, today, isOpen), lang);
   }

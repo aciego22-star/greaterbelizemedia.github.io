@@ -87,11 +87,13 @@ assets/
   qr-path.txt             the generated path data, pasted inline into both pages
   mascot-sleep*.webp/png  the sleeping mascot, only fetched when the restaurant is shut
   mascot-coffee*.webp/png the morning mascot, only fetched during the coffee window
+  mascot-xmas*.webp/png   the three poses dressed for Christmas, December only
   mascot-qr.png           320px copy for the QR centre
   snore.mp3               6.9s, fetched only when somebody taps the sleeping mascot
 tools/extract-mascot.py   cuts the mascot out of logo-source.jpg and builds every icon
 tools/make-sleeping-mascot.py  derives the sleeping mascot from the awake one
 tools/make-coffee-mascot.py    derives the morning mascot from the awake one
+tools/make-christmas-mascot.py dresses all three poses for Christmas
 tools/mascot_lib.py            the arm, face and seam-fill machinery both share
 tools/make-qr.py          regenerates the QR (only if the URL ever changes)
 tools/make-snore.py       synthesises assets/snore.mp3
@@ -409,6 +411,63 @@ simply there, in one place, not flickering.
 
 `LAST_CALL` is the number of minutes before closing that "soon" starts, and it
 reads the hours table, so it follows if the hours change.
+
+### Christmas
+
+From **1 December to 6 January** the page puts on a coat. It switches itself on
+and off by the Belize date, so nothing has to be uploaded again in January, and
+reading the date off the same Belize clock as the hours means a visitor in
+another timezone cannot start or end the season early. January 6th rather than
+Boxing Day because Día de Reyes is when the season actually ends here.
+
+It is a **second, independent attribute**, `[data-season]`, layered over
+`[data-phase]`. The hours logic is untouched: he still wakes, takes his morning
+drink and falls asleep on schedule, just dressed for it. Three things change.
+
+**The hat is a Santa sombrero, not a Santa hat.** He is the mascot of a Mexican
+restaurant and the sombrero is most of what makes him recognisably theirs; swap
+it for a Santa hat and he is just a taco in a Santa hat. So the sombrero keeps
+its shape and gains Christmas: the brown is recoloured to Santa red, white fur
+trims the brim, the crown's point wears a pom-pom. The red and green zigzag band
+is left exactly as it was, because it was already Christmas colours.
+
+The recolour moves hue and saturation and keeps each pixel's value, so the
+illustrator's shading, highlights and black linework all survive; painting flat
+red over the mask would have killed the hat stone dead.
+
+Finding the hat takes two different tests, and that is deliberate. The brim and
+crown come from a narrow brown filter that the shell's yellow and the band's
+green both fall outside of. Widening that filter far enough to also catch the
+crown point's lit gold makes it leak straight through the forehead, so the point
+is found by position instead: above the brim there is nothing else in the
+artwork. The hat sits in the same place in all three poses, because the sleeping
+and morning poses only ever moved arms and faces, so one routine dresses all
+three.
+
+**A candy cane replaces the coffee.** Drawn, like the mug it replaces: flat
+fills inside a heavy outline, the grammar the rest of the logo uses. It goes in
+the raised right fist, which is in the same spot awake and at dawn, so one
+placement does both. The sleeping pose does not get one, because his arms are
+down and he is asleep.
+
+**Snow falls**, behind the content and in front of the ground, so it drifts
+across the sky and between the cards but never over a word of text. It is
+`position:fixed` rather than absolute: the page is several thousand pixels tall
+and a flake animated across all of that falls absurdly slowly. Under
+`prefers-reduced-motion` the snow is removed outright rather than frozen, since
+snow that cannot fall is just white dots parked on the page.
+
+The badge joins in: in December it alternates between the trading message and a
+greeting, and at night, when there is no trading message, the greeting has the
+badge to itself. It also tours only the two lower spots, because the pom-pom
+raises his silhouette into the top-left one.
+
+**One known cost.** During the season a visitor fetches the plain mascot as well
+as the festive one, about 45 KB extra, because the static HTML has to name a
+default image for crawlers and for the first paint, and the browser's preload
+scanner fetches it before any script can say it is December. Fixing it properly
+would mean the hero image no longer existing in the static HTML, which is a
+worse trade the other eleven months.
 
 ### The morning mascot
 
