@@ -2,7 +2,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  FLAVOUR CATALOGUE — edit each season. See docs/HANDOVER.md.
  *
- *  2026/27 menu supplied by the family (Nov 2026): seven flavours (Coquito
+ *  2026/27 menu supplied by the family (Nov 2026): six flavours (Coquito
  *  replaced Dark Chocolate Peppermint on 12 Nov 2026), each in a
  *  Half liter (500 mL) and a Liter (1 L) bottle, with approved BZD prices and
  *  product photography in /public/products.
@@ -35,9 +35,21 @@ function photo(base: string, flavour: string): ProductImage[] {
       base,
       src: `/products/${base}_Desktop_1600x1200.jpg`,
       mobileSrc: `/products/${base}_Mobile_1080x1350.jpg`,
-      alt: t(`Bottle of Cojac’s ${flavour} Rumpopo in front of a Christmas tree`, `Botella de rumpopo Cojac’s ${flavour} frente a un árbol de Navidad`),
+      alt: t(`A liter bottle of Cojac’s ${flavour} Rumpopo in front of white poinsettias and a Christmas tree, with its half liter and liter prices`, `Una botella de litro de rumpopo Cojac’s ${flavour} frente a flores de Pascua blancas y un árbol de Navidad, con sus precios de medio litro y litro`),
     },
   ];
+}
+
+/** The two gift-wrapped wine bottle photos supplied 18 Dec 2026. */
+function wineImage(base: string, green: boolean): ProductImage {
+  return {
+    base,
+    src: `/products/${base}_Desktop_1600x1200.jpg`,
+    mobileSrc: `/products/${base}_Mobile_1080x1350.jpg`,
+    alt: green
+      ? t('Cojac’s rumpopo in a green wine bottle with a gold top, gift wrapped with a green bow and red ribbon. Quart, $50.', 'Rumpopo Cojac’s en una botella de vino verde con tapa dorada, envuelta para regalo con un moño verde y listón rojo. Cuarto de galón, $50.')
+      : t('Cojac’s rumpopo in a premium wine bottle with a gold top, gift wrapped with a gold bow and red ribbon. Quart, $50.', 'Rumpopo Cojac’s en una botella de vino premium con tapa dorada, envuelta para regalo con un moño dorado y listón rojo. Cuarto de galón, $50.'),
+  };
 }
 
 const common = {
@@ -171,22 +183,25 @@ export const products: Product[] = [
     palette: { cream: '#B9937A', deep: '#8A6450', accent: '#7A1F2B' },
   },
   {
+    // Supplied 18 Dec 2026: rumpopo in a premium wine bottle (plain or green), quart, BZD $50, gift wrapped.
     ...common,
-    id: 'vegan',
-    slug: 'vegan',
-    name: 'Vegan Rumpopo',
-    subtitle: t('Vegan', 'Vegano'),
+    id: 'premium-wine-bottle',
+    slug: 'premium-wine-bottle',
+    name: t('Rumpopo in a Premium Wine Bottle', 'Rumpopo en botella de vino premium'),
+    subtitle: t('Gift wrapped, with sleeve and cork', 'Envuelta para regalo, con funda y corcho'),
     description: t(
-      'Cojac’s rumpopo, made vegan, so more people at the table can share the season. Like every Cojac’s rumpopo, it contains alcohol.',
-      'El rumpopo Cojac’s en versión vegana, para que más personas en la mesa puedan compartir la temporada. Como todo rumpopo Cojac’s, contiene alcohol.',
+      'Rumpopo in a premium wine bottle with a sleeve and cork, gift wrapped and ready to give. Choose the wine bottle or the green wine bottle. One quart.',
+      'Rumpopo en una botella de vino premium con funda y corcho, envuelta para regalo y lista para dar. Elige la botella de vino o la botella de vino verde. Un cuarto de galón.',
     ),
-    images: photo('Cojacs_Vegan_Rumpopo', 'Vegan'),
-    seasonalCollection: 'seasonal',
+    images: [wineImage('Cojacs_Premium_Wine_Bottle', false)],
+    seasonalCollection: 'gift',
     highlighted: false,
-    variants: sizes(25, 50),
-    dietaryLabel: t('Vegan (as named by Cojac’s). Contains alcohol.', 'Vegano (según lo nombra Cojac’s). Contiene alcohol.'),
-    editorialNotes: 'Confirm ingredients/allergens for the vegan recipe before publishing them.',
-    palette: { cream: '#E3C79C', deep: '#B8955E', accent: '#1F4A3A' },
+    variants: [
+      { variantId: 'wine-bottle', bottleSize: t('Wine bottle (quart)', 'Botella de vino (cuarto de galón)'), priceBZD: 50, availability: 'on-menu', image: wineImage('Cojacs_Premium_Wine_Bottle', false) },
+      { variantId: 'green-wine-bottle', bottleSize: t('Green wine bottle (quart)', 'Botella de vino verde (cuarto de galón)'), priceBZD: 50, availability: 'on-menu', image: wineImage('Cojacs_Premium_Green_Wine_Bottle', true) },
+    ],
+    dietaryLabel: null,
+    palette: { cream: '#F3E6C8', deep: '#D9BF8C', accent: '#7A1F2B' },
   },
   {
     // Gift pack launched 1 Dec 2026: one 8 oz can of each of the six flavours. Listed last.
@@ -229,8 +244,8 @@ export const collections: { id: string; includes: Product['seasonalCollection'][
     includes: ['classic', 'customer-favourite'],
     title: t('The Classic & Customer Favourites', 'El clásico y los favoritos de los clientes'),
     intro: t(
-      'Classic Vanilla started it all, and these are the flavours many customers now look forward to just as much as the original.',
-      'Classic Vanilla lo empezó todo, y estos son los sabores que muchos clientes ahora esperan tanto como el original.',
+      'Classic Vanilla started it all, and these are the flavours many customers now look forward to just as much as the original. Classic Vanilla also comes by the gallon.',
+      'Classic Vanilla lo empezó todo, y estos son los sabores que muchos clientes ahora esperan tanto como el original. Classic Vanilla también viene por galón.',
     ),
   },
   {
@@ -242,10 +257,10 @@ export const collections: { id: string; includes: Product['seasonalCollection'][
   {
     id: 'gifts',
     includes: ['gift'],
-    title: t('Gift Packs', 'Paquetes de regalo'),
+    title: t('Wine Bottles & Gift Packs', 'Botellas de vino y paquetes de regalo'),
     intro: t(
-      'All six flavours in one wrapped gift. Please order at least one day in advance.',
-      'Los seis sabores en un solo regalo envuelto. Haz tu pedido con al menos un día de anticipación.',
+      'Gift wrapped and ready to give: rumpopo in a premium wine bottle, and the CSR Rumpopo Flight with all six flavours (please order the Flight at least one day in advance).',
+      'Envueltos y listos para regalar: rumpopo en botella de vino premium, y el CSR Rumpopo Flight con los seis sabores (pide el Flight con al menos un día de anticipación).',
     ),
   },
 ];

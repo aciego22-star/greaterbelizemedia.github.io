@@ -174,8 +174,8 @@ export const faqs: FaqItem[] = [
     published: true,
     question: t('What bottle sizes do you offer?', '¿Qué tamaños de botella ofrecen?'),
     answer: t(
-      `Every flavour comes in two sizes: ${listText(sizeNames)}. Classic Vanilla also comes by the gallon (BZD $110), for holiday functions; ask on WhatsApp about gallons of other flavours.`,
-      `Cada sabor viene en dos tamaños: ${listText(sizeNames)}. Classic Vanilla también viene por galón (BZD $110), para tus fiestas; pregunta por WhatsApp por galones de otros sabores.`,
+      `Every flavour comes in two sizes: ${listText(sizeNames)}. Classic Vanilla also comes by the gallon (BZD $110), for holiday functions; ask on WhatsApp about gallons of other flavours. For gifts, there is rumpopo in a gift wrapped premium wine bottle (one quart, BZD $50, in a wine bottle or a green wine bottle) and the CSR Rumpopo Flight (six 8 oz cans, one of each flavour, BZD $75).`,
+      `Cada sabor viene en dos tamaños: ${listText(sizeNames)}. Classic Vanilla también viene por galón (BZD $110), para tus fiestas; pregunta por WhatsApp por galones de otros sabores. Para regalar, hay rumpopo en botella de vino premium envuelta para regalo (un cuarto de galón, BZD $50, en botella de vino o botella de vino verde) y el CSR Rumpopo Flight (seis latas de 8 oz, una de cada sabor, BZD $75).`,
     ),
   },
   {

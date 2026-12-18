@@ -8,10 +8,10 @@ Nothing below was invented. Each item is either empty in the config (so it is hi
 |---|---|---|---|
 | 1 | ~~Official WhatsApp order number~~ — **done: +501 621-8372** | `site.ts → whatsapp.orderNumber` | Send button opens WhatsApp to 5016218372. |
 | 2 | **Brand spelling** — the official logo (supplied Nov 2026) reads “Cojac’s”, matching the sitemap. Only needs a final yes from the family. | `site.ts`, `copy.ts`, `catalogue.ts` | Uses “Cojac’s” everywhere. |
-| 3 | ~~2026/27 flavour list~~ — **done**: Classic Vanilla, Peanut Delight, Pumpkin Spice, White Chocolate w/ Hazelnut, Coquito (new, replaced Dark Chocolate Peppermint on 12 Nov 2026), Snickerdeluxe, Vegan | `catalogue.ts` | Shown as “On this season’s menu” (no stock claim). |
+| 3 | ~~2026/27 flavour list~~ — **done**: Classic Vanilla, Peanut Delight, Pumpkin Spice, White Chocolate w/ Hazelnut, Coquito (new, replaced Dark Chocolate Peppermint on 12 Nov 2026), Snickerdeluxe (Vegan dropped 18 Dec 2026) | `catalogue.ts` | Shown as “On this season’s menu” (no stock claim). |
 | 4 | ~~Bottle sizes and BZD prices~~ — **done**: Half liter (500 mL) and Liter (1 L) for every flavour, BZD $17–$50 | `catalogue.ts → variants` | Live prices, subtotals and itemised WhatsApp messages. |
 | 5 | **Shipping charge** for out of district orders (delivery is set: BZD $7 anywhere in Belize City, from 12 Nov 2026; pickup is free). Also: pickup location and times, and whether alcohol may be shipped to every district | `site.ts → fulfilment.shipping.feeBZD` | Shipping shows “Charge confirmed by Cojac’s”, so no total is shown for shipping orders until the amount is entered. |
-| 6 | **Allergen and ingredient statement for each flavour** (egg, milk, peanut, hazelnut, chocolate…) — especially Peanut Delight, White Chocolate w/ Hazelnut, Snickerdeluxe, Coquito and the Vegan recipe | `catalogue.ts → allergens`, `ingredientsDisclosure` | Shows a generic “may contain egg and dairy — please ask” note on every card. |
+| 6 | **Allergen and ingredient statement for each flavour** (egg, milk, peanut, hazelnut, chocolate…) — especially Peanut Delight, White Chocolate w/ Hazelnut, Snickerdeluxe, Coquito | `catalogue.ts → allergens`, `ingredientsDisclosure` | Shows a generic “may contain egg and dairy — please ask” note on every card. |
 | 7 | **Legal age and alcohol obligations** (Belize purchasing age, any rules for selling or delivering alcohol) | `site.ts → alcohol` | No pop-up on arrival (removed 12 Nov 2026). The footer carries the small print “Alcoholic beverages will not be sold to anyone under 18.”, and the order page still asks for an 18+ tick before sending. This is not age verification. |
 | 8 | ~~Final domain~~ — **done: rumpopo.com** (live 12 Nov 2026) | `site.ts → siteUrl` | Canonical, hreflang, sitemap and structured data use `https://rumpopo.com/…/`; the old Netlify address redirects. Next steps for the owners: `docs/POST-LAUNCH-CHECKLIST.md`. |
 
@@ -34,7 +34,7 @@ Nothing below was invented. Each item is either empty in the config (so it is hi
 | # | Item | Where |
 |---|---|---|
 | 9 | ~~Logo~~ (done: official logo in `public/brand/`). Still needed: bottle label art and official brand colour codes, if any. | `global.css` |
-| 10 | ~~Product photography~~ — **done**: 14 photos (desktop 4:3 + mobile 4:5) for all seven flavours | `public/products/` |
+| 10 | ~~Product photography~~ — **done**: family’s own photos for all six flavours (replaced the AI images 18 Dec 2026), plus the wine bottles, gallon and Flight | `public/products/` |
 | 11 | ~~Gallery photos~~ — **done**: nine owner-supplied scenes (desktop 4:3 + mobile 4:5 pairs). Note: the “Chilled on ice” photo shows a bottle labelled “Piña Colada”, which is not on the current menu; confirm the family is happy to show it. | `public/gallery/`, `gallery.ts` |
 | 12 | ~~Facebook and Instagram links~~ — **done** (facebook.com/share/1EJbfQLwDq, instagram.com/cojacsumptuousrumpopo). Optional: swap the Facebook *share* link for the page’s permanent address (facebook.com/<page-name>) when known — it is a stronger signal for Google. | `site.ts → social` |
 | 13 | ~~Email~~ — **done: rumpopobze@gmail.com** (email logo beside WhatsApp, Facebook, Instagram). Public phone number still optional. | `site.ts → contact` |

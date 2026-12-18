@@ -116,7 +116,6 @@ export function FlavourCard({ product, initialVariantId }: { product: Product; i
         <div className="flavour-card__chips">
           <AvailabilityChip value={availability} />
           {variant?.illustrative && <span className="chip chip--illustrative">{t('Illustrative sizes', 'Tamaños ilustrativos')}</span>}
-          {product.dietaryLabel?.startsWith('Vegan') && <span className="chip chip--vegan">{t('Vegan', 'Vegano')}</span>}
         </div>
         <h3 className="flavour-card__name" id={`${uid}-name`}>
           {product.name}

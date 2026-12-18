@@ -206,9 +206,21 @@ for (const [lang, path] of [['en', '/flavours'], ['es', '/es/flavours']]) {
   const page = await ctx.newPage();
   await page.goto(BASE + path);
   const names = await page.locator('.collection:not([aria-labelledby="col-gifts"]) article.flavour-card h3').allInnerTexts();
-  check(`${lang}: seven flavours on the menu`, names.length === 7, names.join(', '));
+  check(`${lang}: six flavours on the menu, no Vegan`, names.length === 6 && !names.some((n) => /vegan/i.test(n)), names.join(', '));
+  check(`${lang}: Vegan removed from the page`, !/vegan/i.test(await page.content()));
+  const wineName = lang === 'es' ? 'Rumpopo en botella de vino premium' : 'Rumpopo in a Premium Wine Bottle';
   const gifts = await page.locator('.collection[aria-labelledby="col-gifts"] article.flavour-card h3').allInnerTexts();
-  check(`${lang}: Gift Packs is the last section, with the CSR Rumpopo Flight`, gifts.join() === 'CSR Rumpopo Flight' && (await page.locator('.collection').last().getAttribute('aria-labelledby')) === 'col-gifts');
+  check(`${lang}: last section is wine bottles then the CSR Rumpopo Flight`, gifts.join('|') === `${wineName}|CSR Rumpopo Flight` && (await page.locator('.collection').last().getAttribute('aria-labelledby')) === 'col-gifts', gifts.join('|'));
+  const wine = page.locator('article.flavour-card', { has: page.getByRole('heading', { name: wineName }) });
+  const wp = (await wine.locator('.size-option__price').allInnerTexts()).join(' / ');
+  check(`${lang}: wine bottle and green wine bottle at BZD $50.00`, wp === 'BZD $50.00 / BZD $50.00', wp);
+  const wsrc0 = await wine.locator('img').evaluate((img) => img.currentSrc);
+  await wine.locator('.size-option').nth(1).click();
+  await page.waitForTimeout(300);
+  const wsrc1 = await wine.locator('img').evaluate((img) => img.currentSrc);
+  check(`${lang}: choosing the green bottle shows the green photo`, /Premium_Wine_Bottle/.test(wsrc0) && /Premium_Green_Wine_Bottle/.test(wsrc1), `${wsrc0} -> ${wsrc1}`);
+  const vanSrc = await page.locator('article.flavour-card', { has: page.getByRole('heading', { name: 'Classic Vanilla Rumpopo' }) }).locator('img').evaluate((img) => img.currentSrc);
+  check(`${lang}: Classic Vanilla shows the family's photo`, /Classic_Vanilla_Rumpopo/.test(vanSrc), vanSrc);
   check(`${lang}: Dark Chocolate Peppermint removed`, !(await page.content()).includes('Peppermint'));
   const coquito = page.locator('article.flavour-card', { has: page.getByRole('heading', { name: 'Coquito Rumpopo' }) });
   const prices = (await coquito.locator('.size-option__price').allInnerTexts()).join(' / ');
@@ -217,6 +229,28 @@ for (const [lang, path] of [['en', '/flavours'], ['es', '/es/flavours']]) {
   check(`${lang}: no age pop-up`, (await page.getByRole('dialog').count()) === 0);
   const small = (await page.locator('.site-footer__age').innerText()).trim();
   check(`${lang}: under-18 small print in the footer`, small === (lang === 'es' ? 'No se venden bebidas alcohólicas a menores de 18 años.' : 'Alcoholic beverages will not be sold to anyone under 18.'), small);
+  await ctx.close();
+}
+
+// ── 3d2. Order page carries the whole menu (18 Dec 2026) ───────────────
+console.log('\n== Order page menu ==');
+for (const [lang, path] of [['en', '/order'], ['es', '/es/order']]) {
+  const ctx = await context({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(BASE + path);
+  const cards = await page.locator('#order-menu article.flavour-card h3').allInnerTexts();
+  check(`${lang}: empty order page lists the whole menu (6 flavours + wine bottle + Flight)`, cards.length === 8, cards.join(', '));
+  const sizes = await page.locator('#order-menu article.flavour-card', { has: page.getByRole('heading', { name: 'Classic Vanilla Rumpopo' }) }).locator('.size-option__size').allInnerTexts();
+  check(`${lang}: gallon offered on the order page`, sizes.some((x) => /Gal/.test(x)), sizes.join('|'));
+  await page.getByRole('link', { name: lang === 'es' ? 'Ver el menú' : 'See the menu' }).click();
+  await page.waitForTimeout(500);
+  const top = await page.locator('#order-menu').evaluate((el) => el.getBoundingClientRect().top);
+  check(`${lang}: "See the menu" scrolls to the menu, clear of the header`, top > 72 && top < 260, String(top));
+  const flight = page.locator('#order-menu article.flavour-card', { has: page.getByRole('heading', { name: 'CSR Rumpopo Flight' }) });
+  await flight.getByRole('button', { name: lang === 'es' ? 'Añadir al pedido' : 'Add to Order' }).click();
+  await page.waitForTimeout(600);
+  check(`${lang}: adding from the order page fills the order`, (await page.locator('#step-items').count()) === 1);
+  check(`${lang}: menu still offered below the order ("Add more")`, (await page.locator('#order-menu article.flavour-card').count()) === 8);
   await ctx.close();
 }
 

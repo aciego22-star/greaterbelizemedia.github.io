@@ -88,7 +88,7 @@ for (const [label, opts] of [
   check('subtotal uses approved prices (BZD $161.00)', (await page.locator('.summary-totals').innerText()).includes('BZD $161.00'));
 
   // Large quantity clamps to 99
-  const big = page.getByRole('spinbutton', { name: 'Quantity of Peanut Delight' });
+  const big = page.locator('.order-main').getByRole('spinbutton', { name: 'Quantity of Peanut Delight' });
   await big.fill('5000');
   await big.blur();
   await page.waitForTimeout(200);

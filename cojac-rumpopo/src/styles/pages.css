@@ -2557,11 +2557,6 @@
   font-weight: 700;
 }
 
-.chip--vegan {
-  background: #e8f3e4;
-  color: #2c5a22;
-  border-color: rgba(44, 90, 34, 0.25);
-}
 .story-chapter__title {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-style: italic;
@@ -3451,4 +3446,14 @@
   max-width: 440px;
   width: 100%;
   margin-inline: auto;
+}
+
+/* ── Menu on the Order page ─────────────────────────────────────────────── */
+.order-menu {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  scroll-margin-top: calc(var(--header-h, 72px) + 12px);
+}
+.order-menu__title {
+  text-align: center;
+  margin: 0 0 0.5rem;
 }

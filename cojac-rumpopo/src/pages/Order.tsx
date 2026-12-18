@@ -11,6 +11,7 @@ import { CartLines } from '../components/CartDrawer';
 import { BagIcon, CheckIcon, CopyIcon, InfoIcon, WhatsAppIcon } from '../components/Icons';
 import { PageHero } from '../components/ui';
 import { PaymentStep } from '../components/PaymentStep';
+import { MenuCollections } from '../components/Menu';
 import { effectivePayment, findBank } from '../lib/payments';
 import { t } from '../i18n/lang';
 
@@ -92,19 +93,20 @@ export default function Order() {
       <section className="section section--paper order-section">
         <div className="container">
           {resolved.length === 0 ? (
+            <>
             <div className="order-empty card">
               <BagIcon size={44} />
               <h2 className="display-m">{t('Your order request is empty', 'Tu pedido está vacío')}</h2>
               <p>
                 {t(
-                  'Choose your flavours and quantities first, then come back here to send everything in one WhatsApp message.',
-                  'Primero elige tus sabores y cantidades, y luego vuelve aquí para enviarlo todo en un solo mensaje de WhatsApp.',
+                  'Choose from the menu below: flavours, Classic Vanilla by the gallon, wine bottles and the Rumpopo Flight. Everything you add appears here, ready to send in one WhatsApp message.',
+                  'Elige del menú de abajo: sabores, Classic Vanilla por galón, botellas de vino y el Rumpopo Flight. Todo lo que añadas aparece aquí, listo para enviarlo en un solo mensaje de WhatsApp.',
                 )}
               </p>
               <div className="btn-row" style={{ justifyContent: 'center' }}>
-                <Link to={routes.flavours.path} className="btn">
-                  {routes.flavours.nav}
-                </Link>
+                <a href="#order-menu" className="btn">
+                  {t('See the menu', 'Ver el menú')}
+                </a>
                 {generalEnquiryUrl() && (
                   <a href={generalEnquiryUrl()!} target="_blank" rel="noopener noreferrer" className="btn btn--ghost-dark">
                     <WhatsAppIcon /> {t('Just send us a question', 'Solo envíanos una pregunta')}
@@ -112,16 +114,21 @@ export default function Order() {
                 )}
               </div>
             </div>
+            <div className="order-menu" id="order-menu">
+              <MenuCollections />
+            </div>
+            </>
           ) : (
+            <>
             <div className="order-grid">
               <div className="order-main">
                 <section className="order-step card" aria-labelledby="step-items">
                   <div className="order-step__head">
                     <span className="order-step__num">1</span>
                     <h2 id="step-items">{t('Your flavours', 'Tus sabores')}</h2>
-                    <Link to={routes.flavours.path} className="text-link order-step__aside">
+                    <a href="#order-menu" className="text-link order-step__aside">
                       {t('+ Add more', '+ Añadir más')}
-                    </Link>
+                    </a>
                   </div>
                   <CartLines />
                   <button type="button" className="drawer__clear" onClick={clear}>
@@ -401,6 +408,13 @@ export default function Order() {
                 </p>
               </aside>
             </div>
+            <section className="order-menu" id="order-menu" aria-labelledby="order-menu-title">
+              <h2 id="order-menu-title" className="display-m order-menu__title">
+                {t('Add more to your order', 'Añade más a tu pedido')}
+              </h2>
+              <MenuCollections level={3} />
+            </section>
+            </>
           )}
         </div>
       </section>

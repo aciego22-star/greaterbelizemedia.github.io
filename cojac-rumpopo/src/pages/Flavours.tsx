@@ -1,12 +1,12 @@
-import { useEffect, type CSSProperties } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import routes from '../content/routes';
-import { collections, getCatalogue } from '../content/catalogue';
+import { getCatalogue } from '../content/catalogue';
 import { buildFlags } from '../content/site';
 import { usePageMeta } from '../lib/usePageMeta';
 import { isAcceptingOrders } from '../lib/season';
 import { generalEnquiryUrl } from '../lib/whatsapp';
-import { FlavourCard } from '../components/FlavourCard';
+import { MenuCollections } from '../components/Menu';
 import { InfoIcon, WhatsAppIcon } from '../components/Icons';
 import { PageHero, Reveal, SectionHead } from '../components/ui';
 import { Sparkle } from '../components/Art';
@@ -66,27 +66,7 @@ export default function Flavours() {
             </Reveal>
           )}
 
-          {collections.map((c) => {
-            const items = catalogue.filter((p) => c.includes.includes(p.seasonalCollection));
-            if (!items.length) return null;
-            return (
-              <section key={c.id} className="collection" aria-labelledby={`col-${c.id}`}>
-                <Reveal className="collection__head">
-                  <h2 id={`col-${c.id}`} className="display-m">
-                    {c.title}
-                  </h2>
-                  <p>{c.intro}</p>
-                </Reveal>
-                <div className={`flavour-grid ${items.length === 1 ? 'flavour-grid--single' : ''}`} style={{ '--cols': Math.min(items.length, 4) } as CSSProperties}>
-                  {items.map((p, i) => (
-                    <Reveal key={p.id} delay={i * 90} id={p.slug} className="flavour-grid__item">
-                      <FlavourCard product={p} />
-                    </Reveal>
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+          <MenuCollections />
 
           <Reveal className="discover-tile">
             <Sparkle size={22} className="discover-tile__spark" />

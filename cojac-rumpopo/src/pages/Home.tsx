@@ -172,8 +172,8 @@ function FeaturedFlavours() {
         <Reveal className="featured__foot">
           <p>
             {t(
-              'Seven flavours this season, every one in a half liter (500 mL) or liter (1 L) bottle.',
-              'Siete sabores esta temporada, cada uno en botella de medio litro (500 mL) o de litro (1 L).',
+              'Six flavours this season, each in a half liter (500 mL) or liter (1 L) bottle, plus Classic Vanilla by the gallon, gift wrapped wine bottles and the Rumpopo Flight.',
+              'Seis sabores esta temporada, cada uno en botella de medio litro (500 mL) o de litro (1 L), además de Classic Vanilla por galón, botellas de vino envueltas para regalo y el Rumpopo Flight.',
             )}
           </p>
           <Link to={routes.flavours.path} className="btn btn--ghost-dark">
