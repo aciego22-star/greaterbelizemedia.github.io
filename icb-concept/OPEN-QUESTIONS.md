@@ -642,10 +642,11 @@ Smaller things raised earlier and not yet answered.
 
 - **The Bee page's privacy section is a draft.** It needs ICB's
   sign-off before launch. Flagged at the top of `js/data/bee.js`.
-- **The `noindex` comes off on launch day.** One line in `index.html`.
-  It is the only thing keeping the site out of Google, and it matters
-  more now that every page names ICB's domain as its own while being
-  served from the agency subdomain.
+- **The `noindex`: DONE in the production build of 18 Dec 2026.** The
+  line is out of `index.html` and the 56 pages are indexable once that
+  build is live on www. It must therefore go up only on the live site,
+  after www answers with a valid certificate. DEPLOY.md, "Launch day,
+  21 December 2026", has the order, and "Rollback" the way back.
 - **The hurricane form's name.** Its own title page reads "PROPERTY
   CATASTROPHE CLAIM FORM"; ICB's published claims listing calls it the
   Hurricane Claim Form. The listing name is on the button, because that

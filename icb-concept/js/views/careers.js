@@ -74,11 +74,44 @@ ICB.views = ICB.views || {};
   var TO = "icb@icbinsurance.com";
   var SUBJECT = "Careers";
 
-  /* The host's form handler rejects anything larger, and an applicant
-     should learn that here rather than after waiting for an upload to
-     fail. Comfortable for a CV and a letter; a portfolio belongs in a
-     link. */
-  var MAX_MB = 8;
+  /* The size limit, which is the WHOLE REQUEST, not each file.
+
+     The host's form handler refuses any submission larger than 8 MB,
+     and it counts everything in the post: both files, every typed
+     answer, and the multipart wrapping round each of them. The first
+     version of this page checked each file against 8 MB on its own, so
+     a 5 MB CV and a 5 MB letter passed here and failed at the host.
+
+     So the copy promises 7 MB for the two files together, and the
+     check enforces it in binary megabytes (7 x 1024 x 1024 bytes).
+     That makes the promise true whichever way the applicant's computer
+     counts: Windows shows binary megabytes, so a pair it calls 7.0 MB
+     passes, and a Mac shows decimal ones, so a pair it calls 7.3 MB
+     still passes. At most the files come to 7,340,032 bytes, which
+     leaves about 650 KB under the host's ceiling (taken as decimal
+     8,000,000, the stricter reading) for the typed answers and the
+     wrapping.
+
+     REQUEST_MAX is the second check, on the estimated size of the
+     whole post. It only bites if somebody pastes a book into the
+     message box, but it is what makes the arithmetic above hold for
+     every applicant rather than nearly all of them. PART_OVERHEAD is a
+     generous allowance for the boundary and headers round each field;
+     the real figure is under 200 bytes.
+
+     A comfortable size for a CV and a letter; a portfolio belongs in a
+     link. Change LIMIT_MB and the copy follows, in both languages. */
+  var LIMIT_MB = 7;
+  var FILES_MAX = LIMIT_MB * 1024 * 1024;
+  var REQUEST_MAX = 7900000;
+  var PART_OVERHEAD = 256;
+
+  /* What a page of THIS site looks like from the inside. Every page
+     the build writes, the 404 included, loads both of these, and the
+     host's own confirmation of a submission loads neither. See the
+     note at the fetch below for why it matters; check/careers.js
+     fails the build's check if any page stops carrying them. */
+  var OUR_PAGE = /js\/router\.js|css\/site\.css/;
 
   function field(opts) {
     var id = "cr-" + opts.id;
@@ -143,11 +176,11 @@ ICB.views = ICB.views || {};
 
           '<div class="careers-grid">' +
             field({ id: "cv", label: T("Your CV", "Su CV"), type: "file", required: true,
-                    help: T("PDF or Word, up to " + MAX_MB + " MB.",
-                            "PDF o Word, hasta " + MAX_MB + " MB.") }) +
+                    help: T("PDF or Word. Up to " + LIMIT_MB + " MB for both files together.",
+                            "PDF o Word. Hasta " + LIMIT_MB + " MB entre los dos archivos.") }) +
             field({ id: "letter", label: T("Cover letter", "Carta de presentación"), type: "file",
-                    help: T("PDF or Word, up to " + MAX_MB + " MB.",
-                            "PDF o Word, hasta " + MAX_MB + " MB.") }) +
+                    help: T("PDF or Word. Up to " + LIMIT_MB + " MB for both files together.",
+                            "PDF o Word. Hasta " + LIMIT_MB + " MB entre los dos archivos.") }) +
           "</div>" +
 
           '<p class="help" data-careers-error hidden></p>' +
@@ -281,6 +314,41 @@ ICB.views = ICB.views || {};
         fallback.focus();
       }
 
+      function showDone() {
+        if (panel) panel.hidden = true;
+        done.hidden = false;
+        done.setAttribute("tabindex", "-1");
+        done.focus();
+      }
+
+      /* The size of the two files, and an estimate of the whole post
+         that errs high: every field the form will send, typed answers
+         in UTF-8 with line breaks counted as the two bytes they become
+         in transit, plus PART_OVERHEAD for each part's wrapping. */
+      function bytesOf(text) {
+        var n = typeof TextEncoder === "function" ?
+          new TextEncoder().encode(text).length : text.length * 3;
+        return n + (text.match(/\n/g) || []).length;
+      }
+      function measure() {
+        var files = 0;
+        var request = PART_OVERHEAD;
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (!el.name || el.disabled) return;
+          request += PART_OVERHEAD + bytesOf(el.name);
+          if (el.type === "file") {
+            var f = el.files && el.files[0];
+            if (f) {
+              files += f.size;
+              request += f.size + bytesOf(f.name) + (f.type || "").length;
+            }
+          } else {
+            request += bytesOf(el.value || "");
+          }
+        });
+        return { files: files, request: request };
+      }
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         say("");
@@ -292,14 +360,19 @@ ICB.views = ICB.views || {};
           form.reportValidity();
           return;
         }
-        var tooBig = Array.prototype.filter.call(
-          form.querySelectorAll('input[type="file"]'),
-          function (input) {
-            return input.files && input.files[0] && input.files[0].size > MAX_MB * 1024 * 1024;
-          });
-        if (tooBig.length) {
-          say(T("That file is larger than " + MAX_MB + " MB. Please attach a smaller one.",
-                "Ese archivo pesa más de " + MAX_MB + " MB. Adjunte uno más pequeño."));
+        /* Measured before anything is sent, so nobody waits through
+           an upload the host was always going to refuse. Both
+           messages point at ICB's address below the form, which takes
+           files of any size the applicant's own email will carry. */
+        var size = measure();
+        if (size.files > FILES_MAX) {
+          say(T("Your CV and cover letter come to more than " + LIMIT_MB + " MB together, which is more than this form can send. Please attach smaller files, or email them to ICB at the address below.",
+                "Su CV y su carta de presentación suman más de " + LIMIT_MB + " MB, más de lo que este formulario puede enviar. Adjunte archivos más pequeños o envíelos por correo a ICB a la dirección de abajo."));
+          return;
+        }
+        if (size.request > REQUEST_MAX) {
+          say(T("Your application is too large for this form to send. Please shorten your message, or email ICB at the address below.",
+                "Su solicitud es demasiado grande para enviarla con este formulario. Acorte su mensaje o escriba a ICB a la dirección de abajo."));
           return;
         }
 
@@ -334,24 +407,51 @@ ICB.views = ICB.views || {};
            emailed nobody, which is the exact failure this file was
            written to make impossible.
 
-           The dashboard count is the only real proof, and it is the
-           thing to check after any change here. Do not take a 200 at
-           face value again. */
+           So the answer is read, not just its status. Success needs
+           all three of these, and anything else goes to the email
+           route:
+
+           1. A 2xx status. A 404 means the form was never registered,
+              which is what happens on any host that is not the one this
+              is built for, and on the local server this is developed
+              against. A 413 is a request over the host's size limit.
+
+           2. A response from THIS site's own origin (type "basic").
+              The browser follows redirects on its own and turns a
+              redirected POST into a GET, which drops the application.
+              A redirect to another host, such as the domain redirect
+              from the review subdomain, ends at a page this script may
+              not read, or fails outright: either way, not a success.
+
+           3. A body that is NOT one of this site's pages. This is the
+              test that catches the sub-path failure above, and any
+              redirect that lands back on the site: both end at an
+              ordinary page, which answers 200 and carries OUR_PAGE.
+              The handler's own confirmation is a small page of the
+              host's, which does not.
+
+           What 3 deliberately does NOT do is refuse every redirect.
+           The host's documentation says a visitor who submits is
+           "redirected" to its confirmation page without giving the
+           status code, so a redirect that ends at that page may be how
+           a genuine success arrives. Refusing it would tell every real
+           applicant their application failed, and ICB would get each
+           one twice. That reading is confirmed only by a live
+           submission: DEPLOY.md, "Live test, after every deploy that
+           changes the form".
+
+           The dashboard count is still the only real proof, and it is
+           the thing to check after any change here. */
         fetch("/", { method: "POST", body: new FormData(form) })
           .then(function (res) {
+            if (!res || !res.ok || res.type !== "basic") return false;
+            return res.text().then(function (body) {
+              return !OUR_PAGE.test(body);
+            });
+          })
+          .then(function (accepted) {
             restore();
-            /* ONLY a response the handler accepted counts. A 404 means
-               the form was never registered, which is what happens on
-               any host that is not the one this is built for, and on
-               the local server this is developed against. */
-            if (res && res.ok) {
-              if (panel) panel.hidden = true;
-              done.hidden = false;
-              done.setAttribute("tabindex", "-1");
-              done.focus();
-            } else {
-              toFallback();
-            }
+            if (accepted) showDone(); else toFallback();
           })
           .catch(function () {
             restore();

@@ -13,28 +13,28 @@
        under ICB's own name in a search result. -->
   <title>ICB | Protecting Belize since 1981</title>
   <meta name="description" content="Insurance Corporation of Belize Ltd. has insured Belize since 1981: property, motor, marine, cargo and liability cover, with branches and agencies countrywide.">
-  <!-- LAUNCH SWITCH. This single line is the only thing keeping the site
-       out of Google, and it stays until the day it goes live on ICB's own
-       domain.
+  <!-- LAUNCH SWITCH: THROWN for the production build of 18 Dec 2026.
 
-       IT IS ALSO WHAT KEEPS ICB'S ICON OUT OF SEARCH RESULTS. Google
-       only shows a favicon for a page it has indexed, so every icon
-       below is correct and none of them can appear while this line is
-       here. Deleting it on launch day is the whole of that job; there
-       is nothing else to do for the icon.
+       A robots meta tag reading "noindex, nofollow" sat here for the
+       whole review period and kept every page, and ICB's icon, out of
+       search results. It was removed for the build that goes live on
+       www.icbinsurance.com. Nothing else needed to change for indexing:
+       robots.txt allows every crawler, the sitemap is generated with the
+       live host, and the icons are at the paths Google expects.
 
-       It matters more now than it did as a concept. Every page names
-       www.icbinsurance.com in its canonical, its hreflang and its
-       structured data, while the review copy is served from the agency
-       subdomain. A page on one host claiming to be a page on another is
-       not something to put in front of a crawler, and the canonical
-       would hand ICB's own domain a set of pages that are not there yet.
+       Its exact markup is deliberately not quoted in this comment.
+       build/build-static.js looks for that attribute to decide whether
+       the 404 page already has a robots tag, and a quoted copy here made
+       it skip the 404's own noindex.
 
-       Delete this line on launch day. Nothing else needs to change for
-       indexing: robots.txt allows every crawler, the sitemap is
-       generated with the live host, and the icons are at the paths
-       Google expects. -->
-  <meta name="robots" content="noindex, nofollow">
+       Do NOT put it back for a build that is served on
+       www.icbinsurance.com. Pages that still carry a noindex on purpose
+       carry it in their own files: the 404 page (added by the build),
+       __forms.html and assets/ana/quote.html.
+
+       To make a review copy for some other host, restore the tag here
+       and rebuild; the review build of 16 Dec is tagged
+       pre-launch-backup-2026-12-18 (commit 5aa124d). -->
 
   <!-- Icons. Google reads the home page for a site's favicon, needs to be
        able to crawl both, and asks for a square whose side is a multiple

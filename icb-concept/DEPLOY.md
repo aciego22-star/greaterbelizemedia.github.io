@@ -1,4 +1,11 @@
-# Deploying the ICB concept
+# Deploying the ICB website
+
+Production address: **https://www.icbinsurance.com**. Go-live: **Monday,
+21 December 2026**, when ICB's IT points `www` at the Netlify site
+(DNS work starts about 10:00 a.m. Belize time). Until then the site is
+reviewed on `icb.austereautomations.com`. The full order of events is
+under "Launch day, 21 December 2026" below, and the way back under
+"Rollback".
 
 The site is a fully self-contained static folder. No build step, no
 server, and no external requests until someone taps Talk to Bee. Any
@@ -14,7 +21,19 @@ writes `dist/site`. That is the website. Drag that folder onto Netlify.
 
     python3 -m http.server 8123        # in another terminal
     node check/assistant.js                                  # the folder
-    node check/assistant.js https://icb.austereautomations.com   # the site
+    node check/assistant.js https://www.icbinsurance.com     # the live site
+
+THE FOLDER RUN NOW STOPS SHORT OF THE CHAT, ON PURPOSE. Since mid
+December the chat service only lets three sites frame Bee:
+`https://www.icbinsurance.com`, `https://icbinsurance.com` and
+`https://icb.austereautomations.com` (read from the frame's own
+`frame-ancestors` header on 18 Dec 2026). A local server is none of
+them, so on the folder run every line passes except "the frame loaded
+the chat document", and the browser shows "refused to connect" inside
+the panel. That is the allowlist working, not a fault. The full check
+belongs on the live site. If Bee ever moves to another address, that
+address has to be added to the list in the chat service's settings
+first, or the panel will be empty there.
 
 Thirty seconds. It opens the site the way a visitor does, taps the
 pill, and looks inside the frame for a working chat.
@@ -163,10 +182,7 @@ form is not registered, and the fix is to deploy again.
 6. Send it to `icb@icbinsurance.com`. In the subject line put
    `Careers`, which is the word ICB asked applicants to use, so these
    sort the same way whichever route they came by.
-7. Save, then open the live Careers page and send yourself a test
-   application with a small PDF attached. The email should arrive with
-   the file on it. Open the submission in the dashboard too and check
-   the CV downloads: a submission can be recorded without its file.
+7. Save, then run the live test below.
 8. ICB'S ADDRESS NEEDS CONFIRMING, AND ONLY ICB CAN DO IT. An address
    that is not on the hosting account's team is not trusted on sight.
    The host emails it asking whether it wants these notifications, and
@@ -184,10 +200,88 @@ form is not registered, and the fix is to deploy again.
    a confirmed address of your own on the notification as well until
    ICB's goes green, so somebody is watching in the meantime.
 
-If the test application shows the email fallback instead of a thank
-you, the form is not registered: detection was off when that deploy
-went out. Deploy again with it on. Nothing was lost, because the
-fallback is what the applicant would have been given too.
+### Live test, after every deploy that changes the form
+
+Nothing on this machine can stand in for the real handler, so this is
+the one check that has to be done by hand, on the live site, once the
+production ZIP is up.
+
+1. Point the notification at an address of your own for the test (or
+   keep yours on it alongside ICB's), so ICB is not sent a fake CV.
+2. Open https://www.icbinsurance.com/careers and send an application
+   with your own name and a small real PDF as the CV.
+3. The page should say **"Your application is with ICB."** Note which
+   panel appeared.
+4. In Netlify, **Forms > careers**: the count should have gone up by
+   one, and the CV should download from the submission. Check the
+   spam list too; a test is the likeliest thing of all to be flagged.
+5. Read the two results together:
+   - Thank you shown, count up: working. Done.
+   - Email route shown, count NOT up: the form is not registered.
+     Detection was off when that deploy went out; deploy again with it
+     on. Nothing was lost, because the applicant was told to email.
+   - **Email route shown, count UP: tell the developer the same day.**
+     The handler took it, but the page did not recognise the handler's
+     answer as a confirmation (see "How the page decides" below).
+     Applicants would be told to email something ICB already has,
+     which is honest but means duplicates. Optional but useful: in the
+     browser's developer tools, Network tab, the POST to `/` shows the
+     status and the response the page saw; a screenshot of that is
+     all that is needed to fix it.
+   - Thank you shown, count NOT up: should be impossible now; stop and
+     report it.
+6. Point the notification back at `icb@icbinsurance.com` (step 6 above)
+   if you changed it.
+
+### How the page decides an application went through
+
+The first live test, on 15 December 2026, showed an applicant "Your
+application is with ICB" for a post the handler never saw: it went to
+`/careers`, the CDN answered with the page itself and a 200, and the
+page took the 200 at its word. The post now goes to `/`, and since 18
+December the page also reads the answer rather than just its status.
+It shows the thank you only when all three hold:
+
+1. the status is 2xx;
+2. the answer came from the site's own address, not another host
+   reached by a redirect;
+3. the answer is not one of the site's own pages. Every page the build
+   writes loads `/js/router.js` and `/css/site.css`; the handler's own
+   confirmation is a small page of the host's that loads neither.
+
+So an ordinary page answering 200, a redirect that lands back on the
+site (the browser quietly turns a redirected POST into a GET, which
+drops the application), a redirect to another host, a 404, a 413, a
+500 and a dropped connection all give the email route. A redirect that
+ends at the handler's own confirmation still counts as success, because
+the host's documentation says a submitter is "redirected" to that page
+without saying how, and refusing it could turn every real application
+into a false failure. The live test above is what settles that.
+
+`check/careers-submit.js` drives every one of those answers against a
+local stand-in for the handler, plus the size limits below:
+
+    node build/build-static.js && node check/careers-submit.js
+
+### Size limit
+
+The host refuses a form request over 8 MB, and that is the whole
+request: both files, the typed answers and the wrapping round each.
+The page promises applicants **7 MB for the two files together**, in
+both languages, and checks it before anything is sent, so nobody waits
+through an upload that was always going to fail. It counts in binary
+megabytes, which keeps the promise true on Windows and on a Mac alike;
+the largest application it allows comes to about 7.34 million bytes,
+comfortably under the ceiling. A second check on the estimated size of
+the whole post catches the one case the first cannot, a very long
+message on top of 7 MB of files. Either way the applicant is told why
+and pointed at ICB's address below the form, which takes files of any
+size their own email allows.
+
+The host also gives an upload 30 seconds. A 7 MB pair needs a
+connection of about 2 Mbit/s upload to make it; on a slower one the
+host gives up, the page shows the email route, and the applicant is
+told plainly. Nothing claims success that did not happen.
 
 Two things worth knowing before this goes to ICB.
 
@@ -217,13 +311,16 @@ email ICB receives links to it. So the host holds applicants' CVs and
 their contact details, not just ICB. That is ordinary for a careers
 form and it is how every hosted form works, but it is ICB's decision
 to make rather than ours to assume, and it is the sort of thing their
-IT will ask about. The free tier covers 100 submissions a month and
+IT will ask about. The free tier was documented as 100 submissions a month and
 10 MB of uploads; past that, submissions are rejected rather than
 queued, which is the one case where an applicant would be told to
-email instead.
+email instead. CHECK THE ACCOUNT'S CURRENT ALLOWANCE BEFORE LAUNCH:
+at 10 MB a month, two applications with large CVs would use it up, and
+on a credit-based plan a site that runs out of credits is paused.
 
 **What happens if the handler does not answer.** The page never tells
-anybody their application went through unless the handler accepted it.
+anybody their application went through unless the handler accepted it
+(see "How the page decides" above).
 If the upload fails for any reason, including this setting never being
 made, the applicant is told plainly and handed an email addressed to
 `icb@icbinsurance.com` with the subject line `Careers` and their own
@@ -237,7 +334,17 @@ form as well, so somebody who would rather just write an email can.
 ## Pointing a domain at it
 
 The site is built for `www.icbinsurance.com`, which is where it goes
-live. Review happens on `icb.austereautomations.com` in the meantime.
+live on 21 December 2026. Review happens on `icb.austereautomations.com`
+until then; from the production deploy on, that address answers with a
+permanent redirect to the same page on www (see "Launch day" below).
+
+ICB's DNS stays where it is. Only the `www` record changes, to a CNAME
+for the site's `*.netlify.app` hostname. The nameservers, the mail
+records (MX, SPF, DKIM, DMARC), the verification TXT records and every
+other subdomain are not touched. The bare domain is not pointed at
+Netlify; whether it keeps forwarding to `www` once the domain is
+disconnected from the old site is a question for the old host's
+support, in OPEN-QUESTIONS.md.
 
 Netlify first, DNS second. Netlify has to be told to answer for a
 hostname before it can route that Host header or get a certificate for
@@ -267,10 +374,95 @@ Two things to get right on the live domain:
 Record every existing record before changing anything, and lower the
 TTL a day ahead so a rollback takes minutes rather than hours.
 
+## Launch day, 21 December 2026
+
+In this order. "Netlify first, DNS second" (above) is the reason for it.
+
+Before Monday:
+
+- In Netlify, `www.icbinsurance.com` is added to the site's domains,
+  so Netlify is ready to answer for it and issue its certificate the
+  moment DNS points there.
+- Forms detection is on (it is; the review deploys registered the
+  `careers` form).
+- The account's Forms allowance and credits are checked (see "Where the
+  files sit").
+- The chat service already lets www frame Bee (checked 18 Dec 2026).
+- ICB's IT have written down every existing DNS record and lowered the
+  TTL on `www`, so a rollback of the DNS change takes minutes.
+
+Monday, from about 10:00 a.m. Belize time:
+
+1. ICB's IT change the `www` record to a CNAME for the site's
+   `*.netlify.app` hostname. Nothing else in the zone changes.
+2. Wait until https://www.icbinsurance.com shows the new site with a
+   padlock (a valid certificate) on more than one network, a phone on
+   mobile data included. At this point www is serving the review build,
+   which still has its noindex: harmless for an hour.
+3. Only then, Netlify > Deploys, drag the production ZIP
+   (`icb-concept-netlify-PRODUCTION.zip`) onto the deploy area. Not the
+   review ZIP (`icb-concept-netlify-REVIEW.zip`), which is the rollback
+   copy. This one deploy
+   switches on indexing and the review subdomain redirect together.
+4. Checks, straight after:
+   - https://www.icbinsurance.com/ and /es/ load; the page source has no
+     robots noindex.
+   - https://icb.austereautomations.com/claims?x=1 lands on
+     https://www.icbinsurance.com/claims?x=1.
+   - An old address: https://www.icbinsurance.com/products lands on
+     /insurance, /home on /.
+   - Talk to Bee opens and answers on www.
+   - The careers live test above.
+   - /careers: does the address bar stay at `/careers` or become
+     `/careers/`? The canonicals use the form without the slash (the
+     Spanish home is `/es/`). If Netlify adds the slash, tell the
+     developer before anything is changed: it is a site-wide URL
+     decision, not a quick fix.
+   - The ANA quote opens on /insurance/mexican/quote.
+5. Optional, if ICB has Google Search Console: add the www property and
+   submit https://www.icbinsurance.com/sitemap.xml.
+
+## Rollback
+
+The site can go back to any earlier deploy in about a minute, without
+touching DNS.
+
+1. Netlify > the site > **Deploys**.
+2. Find the deploy to return to. The review build that was live before
+   launch is the last one published before 21 December (uploaded 16
+   December 2026).
+3. Open it and press **Publish deploy**. It is live at once, on every
+   domain the site answers for.
+
+What that undoes: the production deploy's changes all go together, so
+the site returns to noindex, the review subdomain stops redirecting,
+and the Careers page returns to its earlier wording and checks. The
+`careers` form stays registered (the earlier deploy carried it too) and
+its submissions are kept. To go forward again, publish the production
+deploy the same way; nothing has to be re-uploaded.
+
+If the problem is the DNS change rather than the site, ICB's IT put
+the `www` record back to the value they wrote down. With the TTL
+lowered beforehand, that takes effect within minutes.
+
+Copies kept outside Netlify: the review build's source is commit
+`5aa124d` on branch `claude/icb-website-redesign-t75bf5`, tagged
+`pre-launch-backup-2026-12-18` in the working copy, and its exact ZIP
+(SHA-256 `29b71e63...aca52`) was kept alongside the production ZIP.
+
 ## Updating the site
 
-Re-drop a new ZIP on the same Netlify site (Deploys > drag and drop),
-or connect the Git repository for automatic deploys from a branch.
+Re-drop a new ZIP on the same Netlify site (Deploys > drag and drop).
+The site is not connected to the Git repository, and pushing to the
+repository deploys nothing.
+
+## What is in the ZIP
+
+Only what `SHIP` in `build/build-static.js` lists: the 56 pages and the
+404, `css`, `js`, `assets`, the favicon and manifest, `robots.txt`,
+`sitemap.xml`, `llms.txt`, `_redirects` and `__forms.html`. The
+documentation, `check/`, `build/` and any local backups are not in it, and the build strips developer comments from the
+code it ships.
 
 ## Notes
 
@@ -287,15 +479,19 @@ or connect the Git repository for automatic deploys from a branch.
   one-file version of the whole site for preview surfaces that need a
   single document.
 
-## Launch day: two switches
+## Launch day: three switches
+
+All three are already set in the production build of 18 December 2026.
+They are listed so that anyone rebuilding knows what they are.
 
 ### 1. The date on the launch announcement
 
 `js/data/news.js` marks one entry `launchDay: true`:
 **icb-belize-new-website-launch**, the article announcing the
-redesigned site. It is dated **Monday, 23 November 2026**, in three
+redesigned site. It is dated **Monday, 21 December 2026**, in three
 places in that entry: `published`, and the `iso` and `text` inside
-`dated`.
+`dated`. Checked against the build on 18 December 2026: the article
+reads "Monday, December 21, 2026" and "Lunes 21 de diciembre de 2026".
 
 That article is only true once the site is actually live on ICB's own
 domain. If the cutover happens on a different day, change all three to
@@ -306,19 +502,24 @@ that day before you ship. To find them:
 The flag is inert in the build. It is a marker for a person, not a
 switch: an entry hidden from the preview is an entry nobody reviews.
 
-### 2. The one that keeps the site out of Google
+### 2. The one that kept the site out of Google: REMOVED
 
-`index.html` carries
+Through the review period `index.html` carried a robots meta tag set to
+`noindex, nofollow`, which kept every page out of Google. It was removed
+for the production build of 18 December 2026, so all 56 pages (28
+English, 28 Spanish) are indexable from the moment that build is live.
 
-    <meta name="robots" content="noindex, nofollow">
+Three files keep a noindex on purpose, each in its own markup: the 404
+page (the build adds it), `__forms.html` (the form registration file)
+and `assets/ana/quote.html` (the frame for ANA's quote tool). Nothing
+else limits indexing: there is no `_headers` file, no `X-Robots-Tag`,
+`robots.txt` allows every crawler and names the sitemap on www, and the
+sitemap lists exactly the 56 pages.
 
-and that single line is the only thing keeping the site out of Google.
-It is deliberate while the concept lives on the agency subdomain, because
-a speculative ICB site should not be indexed under anyone else's domain.
-
-Delete the line when the site goes live on ICB's own domain. Nothing else
-needs to change for indexing: `robots.txt` already allows crawling,
-`sitemap.xml` is in place, and the icons are at the paths Google expects.
+DO NOT DEPLOY THE PRODUCTION BUILD ANYWHERE BUT THE LIVE SITE. Without
+the tag, any host serving it is serving pages that tell Google they
+are www.icbinsurance.com. To make a review copy for some other host,
+put the tag back in `index.html` and rebuild.
 
 **This line is also why ICB's icon is not in search results.** Google
 only shows a favicon for a page it has indexed, so the question "why
@@ -338,6 +539,28 @@ rather than relative ones, so they resolve from `/es/insurance/motor`
 as readily as from `/`, and nothing in `robots.txt` blocks them. Google
 reads the home page for a site's icon and may take a few crawls to pick
 it up after launch.
+
+### 3. The review subdomain redirect
+
+The first rule in `_redirects`:
+
+    https://icb.austereautomations.com/*   https://www.icbinsurance.com/:splat   301!
+
+sends every address on the review subdomain to the same path on www,
+permanently. The path comes along through `:splat`, the host keeps the
+query string, and the browser keeps any `#fragment`. The `!` makes it
+apply even though a real file exists at every path. It cannot loop:
+it only fires for the review host, and the target is a different host.
+The old site's paths below it still apply on www, so an old address on
+the review host takes two hops, which is fine.
+
+It is live the moment a ZIP containing it is deployed. That is why the
+production ZIP goes up only after www is answering with a valid
+certificate: deployed earlier, it would send review visitors to the old
+site. No other domain is redirected (not the `netlify.app` address, not
+the bare domain) without ICB's approval.
+
+### The host name in the build
 
 The host itself needs no edit. It is set in one place, at the top of
 `build/build-static.js`, and the build writes it into every canonical,
@@ -428,8 +651,9 @@ ships no `node_modules`; it is looked up wherever it is installed:
 
     npm install -g playwright
 
-Set `ICB_ORIGIN` to the live host before a real deploy. It is written
-into every canonical, every hreflang, the sitemap and llms.txt:
+The live host is the default, so a plain build is a production build.
+`ICB_ORIGIN` overrides it, for a staging host only. It is written into
+every canonical, every hreflang, the sitemap and llms.txt:
 
     ICB_ORIGIN=https://www.icbinsurance.com node build/build-static.js
 
@@ -439,7 +663,7 @@ into every canonical, every hreflang, the sitemap and llms.txt:
 - A canonical on every page, and `hreflang` naming the English page, the
   Spanish page and `x-default`, reciprocally. Google ignores hreflang
   that does not point back.
-- `sitemap.xml` with all 36 URLs and their language pairs.
+- `sitemap.xml` with all 56 URLs and their language pairs.
 - JSON-LD on every page: the organisation, the website, the page, its
   breadcrumbs, the twenty-one branches as entities with their addresses,
   phones, emails and hours, and each insurance product as a service.

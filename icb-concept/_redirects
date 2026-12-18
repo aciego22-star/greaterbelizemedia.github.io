@@ -1,3 +1,26 @@
+https://icb.austereautomations.com/*   https://www.icbinsurance.com/:splat   301!
+# PRODUCTION DOMAIN REDIRECT. Must stay the first rule in this file.
+#
+# Added for the production build of 18 Dec 2026. Every address on the
+# review subdomain answers with a permanent redirect to the same path
+# on www.icbinsurance.com. :splat carries the path; Netlify keeps the
+# query string on its own; a browser keeps the #fragment. The ! makes
+# it apply even where a file exists at the path, which on this site is
+# every page.
+#
+# No loop: the rule only fires for the review host, and its target is
+# a different host. The path rules below then apply on www as usual, so
+# an old Wix address on the review host takes two hops (review host to
+# www, then www's own rule), which is correct, only not optimal.
+#
+# It is live the moment a ZIP containing it is deployed, so that ZIP
+# goes up only after www.icbinsurance.com is connected and its HTTPS
+# certificate is issued. Before that, the redirect would send review
+# visitors to the old Wix site. DEPLOY.md, "Launch day", has the order.
+#
+# This is the only domain redirect. Do not add others (the netlify.app
+# address, the bare domain) without ICB's approval.
+
 # Redirects for the move from the Wix site to this one.
 #
 # Built from the eight pages ICB's IT department listed on 27 Oct 2026,
